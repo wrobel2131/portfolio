@@ -17,7 +17,7 @@
 }
 .about-intro p { font-size: clamp(14px, 1.45vw, 16px); }
 .about-content .about-background h3 { font-size: clamp(24px, 4vw, 54px); }
-.about-intro img { display: block; width: min(100%, var(--portrait-width)); height: auto; }
+.about-intro img { display: block; width: min(100%, var(--portrait-width)); height: auto; margin-bottom: 24px; }
 .about-content h3 {
   font-size: clamp(28px, 4.8vw, 57px); letter-spacing: -.075em; line-height: 1; margin: 0 0 20px;
 }
@@ -102,7 +102,6 @@
   position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden;
 }
 @media (max-width: 650px) {
-  .about-intro img { margin-bottom: 24px; }
   .about-panel { --about-header-height: 86px; }
   .about-overview { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .about-education { margin-top: 56px; }
