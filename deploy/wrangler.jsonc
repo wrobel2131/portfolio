@@ -7,6 +7,6 @@
     "directory": "../journey-mockup"
   },
   "routes": [
-    { "pattern": "wrobel.dev", "custom_domain": true }
+    { "pattern": "dwrobel.dev", "custom_domain": true }
   ]
 }

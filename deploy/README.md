@@ -4,8 +4,8 @@ GitHub Actions wdraża wyłącznie statyczną zawartość katalogu `journey-mock
 
 ## Przed pierwszym wydaniem
 
-1. Potwierdź dostęp do domeny wskazanej w [wrangler.jsonc](wrangler.jsonc) i aktywną strefę DNS na swoim koncie Cloudflare. Przy zmianie domeny popraw pole `routes[0].pattern` przed oznaczeniem wersji. Sprawdź, czy pod adresem nie działa już inna usługa.
-2. W ustawieniach repozytorium GitHub, w Secrets and variables → Actions, dodaj dwa sekrety repozytorium. `CLOUDFLARE_ACCOUNT_ID` to identyfikator konta ze strefą domeny. `CLOUDFLARE_API_TOKEN` to token do wdrażania Workers i obsługi domeny niestandardowej. Ogranicz go do właściwego konta i strefy. Zobacz [instrukcję Cloudflare dla GitHub Actions](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/) i [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
+1. Potwierdź dostęp do domeny `dwrobel.dev` wskazanej w [wrangler.jsonc](wrangler.jsonc) i aktywną strefę DNS na swoim koncie Cloudflare. Przy zmianie domeny popraw pole `routes[0].pattern` przed oznaczeniem wersji. Sprawdź, czy pod adresem nie działa już inna usługa.
+2. W ustawieniach repozytorium GitHub, w Secrets and variables → Actions, dodaj dwa sekrety repozytorium. `CLOUDFLARE_ACCOUNT_ID` to identyfikator konta ze strefą domeny. `CLOUDFLARE_API_TOKEN` utwórz z szablonu `Edit Cloudflare Workers` w sekcji Account API Tokens. Ogranicz go do właściwego konta i strefy. Zobacz [instrukcję Cloudflare dla GitHub Actions](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/) i [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
 3. Umieść workflow i stronę na GitHubie. Warto ograniczyć możliwość tworzenia tagów `website-v*` do osób wydających wersję. Nie włączaj równolegle automatycznych wdrożeń gałęzi z panelu Cloudflare.
 
 ## Kontrola lokalna
