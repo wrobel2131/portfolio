@@ -292,8 +292,11 @@
             <p data-copy="Riri, my Rottweiler, just turned two. She loves training, chasing her ball, and belly rubs.">Riri, my Rottweiler, just turned two. She loves training, chasing her ball, and belly rubs.</p>
           </div>
           <div class="about-photos">
-            <figure class="photo-print"><img src="david-portrait.jpg" alt="Dawid wearing sunglasses and a white T-shirt" data-copy-alt="Dawid wearing sunglasses and a white T-shirt" width="505" height="650"></figure>
-            <figure class="photo-print"><img src="david-and-dog.jpg" alt="Dawid and his Rottweiler taking a break by a park bench" data-copy-alt="Dawid and his Rottweiler taking a break by a park bench" width="800" height="1067"></figure>
+            <button class="photo-print" type="button" aria-describedby="photo-help"><img draggable="false" src="david-portrait.jpg" alt="Dawid wearing sunglasses and a white T-shirt" data-copy-alt="Dawid wearing sunglasses and a white T-shirt" width="505" height="650"></button>
+            <button class="photo-print" type="button" aria-describedby="photo-help"><img draggable="false" src="david-gaming.webp" alt="Playing Counter-Strike in front of a crowd" data-copy-alt="Playing Counter-Strike in front of a crowd" width="853" height="1844"></button>
+            <button class="photo-print" type="button" aria-describedby="photo-help"><img draggable="false" src="david-and-dog.jpg" alt="Dawid and his Rottweiler taking a break by a park bench" data-copy-alt="Dawid and his Rottweiler taking a break by a park bench" width="800" height="1067"></button>
+            <span id="photo-help" data-copy="Drag photos or use arrow keys">Drag photos or use arrow keys</span>
+            <button class="photo-reset" type="button" data-copy="Reset photos" hidden>Reset photos</button>
           </div>
           <div class="fetch-yard">
             <canvas class="fetch-aim" aria-hidden="true"></canvas>
@@ -349,6 +352,7 @@
 <script src="vendor/lenis-1.3.30.min.js"></script>
 <script src="motion.js"></script>
 <script src="pixel-objects.js"></script>
+<script src="photo-prints.js"></script>
 <script src="fetch.js"></script>
 <script src="case-process.js"></script>
 <script src="case-visuals.js"></script>
@@ -473,6 +477,7 @@
 
   showHashSection({ instant: true });
   portfolioPreferences.initialize();
+  initializePrints(document.querySelector('.about-photos'));
   initializeFetch(document.querySelector('.about-panel'));
 
   window.addEventListener('hashchange', () => showHashSection());
