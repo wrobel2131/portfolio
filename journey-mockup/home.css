@@ -92,7 +92,7 @@
 @media (prefers-reduced-motion: reduce) {
   .hover-preview.visible { animation: none; }
 }
-.project-preview, .portrait-preview, .contact-preview {
+.project-preview, .portrait-preview, .contact-preview, .company-preview {
   --frame-border: #34372d;
   border: 3px solid var(--frame-border);
   border-radius: 0;
