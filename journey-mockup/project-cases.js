@@ -71,17 +71,34 @@ function renderCasePhotos(items, className) {
 function renderEquipment(items) {
   const section = makeCaseElement('div', null, 'case-equipment-section');
   section.append(makeCaseElement('h4', 'Equipment'));
-  for (const {src, label, description} of items) {
-    const row = makeCaseElement('section', null, 'case-equipment-row');
-    const image = new Image(720, 540);
-    image.src = src;
+  const field = makeCaseElement('div', null, 'case-equipment-field');
+  const controls = makeCaseElement('div', null, 'hotspots');
+  const previews = makeCaseElement('div', null, 'previews');
+  for (const {device, label, description} of items) {
+    const button = makeCaseElement('button', null, 'hotspot');
+    button.type = 'button';
+    button.dataset.widget = device;
+    const art = makeCaseElement('span', null, 'hotspot-art');
+    const image = new Image();
+    image.src = 'projects/dogklejki/' + device + '.webp';
     image.alt = '';
+    image.draggable = false;
     image.loading = 'lazy';
-    const details = makeCaseElement('div');
-    details.append(makeCaseElement('h5', label), makeCaseElement('p', description));
-    row.append(image, details);
-    section.append(row);
+    art.append(image);
+    button.append(art, makeCaseElement('strong', label));
+    const details = makeCaseElement('div', null, 'hover-preview contact-preview');
+    details.dataset.preview = device;
+    details.setAttribute('role', 'tooltip');
+    details.id = 'equipment-' + device;
+    details.append(makeCaseElement('strong', label), makeCaseElement('span', description));
+    button.setAttribute('aria-describedby', details.id);
+    controls.append(button);
+    previews.append(details);
   }
+  field.append(controls, previews);
+  section.append(field);
+  // The field needs its parent panel, which is attached after rendering the chapters.
+  queueMicrotask(() => installWidgetField(field, previews, matchMedia('(prefers-reduced-motion: reduce)')));
   return section;
 }
 

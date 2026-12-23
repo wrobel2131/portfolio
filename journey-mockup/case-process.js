@@ -36,19 +36,6 @@ function renderProcess(steps) {
     item.style.setProperty('--step', i);
     list.append(item);
   });
-  const replay = makeCaseElement('button', 'Replay');
-  replay.type = 'button';
-  replay.onclick = () => {
-    list.classList.remove('is-playing');
-    void list.offsetWidth;
-    list.classList.add('is-playing');
-  };
-  process.append(caption, replay, list);
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    list.classList.add('is-playing');
-    observer.disconnect();
-  }, {threshold:.12});
-  observer.observe(process);
+  process.append(caption, list);
   return process;
 }

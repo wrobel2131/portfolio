@@ -83,15 +83,15 @@ const dogklejkiProject = {
     sources: [{ href: 'https://www.orafol.com/en/europe/products/oraguard-215', label: 'ORAFOL technical data' }],
     equipment: [
       {
-        src: 'projects/dogklejki/epson-et2850.webp', label: 'Epson EcoTank ET-2850',
+        device: 'epson-et2850', label: 'Epson EcoTank ET-2850',
         description: 'I chose it for its price and low ink consumption when printing test sheets and full sets.',
       },
       {
-        src: 'projects/dogklejki/vevor-cold.webp', label: 'VEVOR cold laminator',
+        device: 'vevor-cold', label: 'VEVOR cold laminator',
         description: 'I wanted firm, even pressure and cold lamination. This manual model was easy to use and fit my budget.',
       },
       {
-        src: 'projects/dogklejki/silhouette-cameo-4.webp', label: 'Silhouette Cameo 4',
+        device: 'silhouette-cameo-4', label: 'Silhouette Cameo 4',
         description: 'I chose it because it was easy to use for cutting the stickers to shape.',
       },
     ],
@@ -99,10 +99,10 @@ const dogklejkiProject = {
     id: 'print-tests',
     title: 'Paper and print tests',
     photos: [
-      { label: 'Paper samples', placeholder: 'The same design on different papers' },
-      { label: 'First prints', placeholder: 'The first sheets from the Epson' },
-      { label: 'Lamination tests', placeholder: 'A print before and after lamination' },
-      { label: 'First cuts', placeholder: 'A close-up of the sticker edges' },
+      { label: 'Paper samples', placeholder: 'The same design on different papers', hideCaption: true },
+      { label: 'First prints', placeholder: 'The first sheets from the Epson', hideCaption: true },
+      { label: 'Lamination tests', placeholder: 'A print before and after lamination', hideCaption: true },
+      { label: 'First cuts', placeholder: 'A close-up of the sticker edges', hideCaption: true },
     ],
   }],
 };
