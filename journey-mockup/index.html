@@ -435,6 +435,11 @@
     contactWidgets.hidePreview();
     const destination = panels[index];
     destination.inert = false;
+    // Keep the safe area independent of the animated camera in iOS Safari.
+    for (const mode of ['light', 'dark']) {
+      const color = destination.style.getPropertyValue('--case-background-' + mode);
+      document.documentElement.style.setProperty('--edge-' + mode, color);
+    }
     const animation = destination.querySelector('[data-case-animation]');
     if (animation) animation.src = animation.dataset.caseAnimation;
     destination.scrollTop = 0;

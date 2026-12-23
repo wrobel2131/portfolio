@@ -87,7 +87,10 @@
 }
 @media (max-width: 650px) {
   .about-panel { --about-header-height: 86px; }
-  .about-overview { grid-template-columns: minmax(0, 1fr); }
+  .about-overview { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .about-education { margin-top: 56px; }
+  .about-content { gap: 80px; }
+  .about-personal { padding-top: 0; }
   .about-portrait { width: min(100%, var(--portrait-width)); }
   .about-header h2 { font-size: clamp(36px, 10vw, 62px); }
 }

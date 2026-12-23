@@ -14,7 +14,8 @@ description: Dodawaj i aktualizuj projekty w portfolio Dawida. Stosuj wspólny s
 
 ## Wspólny układ
 
-- **Otwarcie.** Na desktopie daj po lewej wspólne logo z widżetu, dużą nazwę, krótki opis i główny link, po prawej duży materiał. Na telefonie pokaż produkt jako pierwszy. Dla aplikacji wybierz trzy różne pełne ekrany w ramkach iPhone’a, np. onboarding, główny widok i rezultat. Dla strony lub sklepu pokaż krótki przebieg korzystania. Link do GitHub dodaj tylko przy publicznym kodzie.
+- **Otwarcie.** Na desktopie daj po lewej wspólne logo z widżetu, dużą nazwę, krótki opis i główny link, po prawej duży materiał. Na telefonie pokaż produkt jako pierwszy. W układzie pionowym zachowaj wspólne 44 px odstępu między materiałem a blokiem z nazwą, opisem i przyciskiem. Dla aplikacji wybierz trzy różne pełne ekrany w ramkach iPhone’a, np. onboarding, główny widok i rezultat. Dla strony lub sklepu pokaż krótki przebieg korzystania. Link do GitHub dodaj tylko przy publicznym kodzie.
+- **Strzałki i gesty.** Użyj wspólnego `renderGuide` i uporządkuj `points` w kolejności czytania. Na wąskim ekranie połącz strzałkę ze środkiem podpisu. Przesunięcie w lewo pokazuje kolejną wskazówkę, w prawo poprzednią. Zachowaj też przyciski i pionowe przewijanie strony.
 - **Metadane.** Po wyraźnej przerwie pokaż rolę, okres, platformę i status. Technologie z nazwami i gładkimi ikonami umieść poniżej. Stosuj wspólne odstępy `--chapter-gap` między otwarciem, metadanymi i rozdziałami. Unikaj separatorów i osobnych kafelków.
 - **Problem i rozwiązanie.** Dwie krótkie kolumny tekstu, na telefonie jedna pod drugą. W aplikacjach zostaw tę sekcję bez zdjęć. W sklepie można pod nią pokazać widoki desktopowe oraz mobilne.
 - **Mój wkład.** Opisz 1–3 konkretne decyzje, funkcje lub części produktu dostarczone przez Dawida.
