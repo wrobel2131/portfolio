@@ -217,15 +217,21 @@ function renderGuide({src, label, points}) {
         const y = Math.round(top + height * point.y / 100);
         const edge = right ? left + phoneWidth : left;
         const rail = edge - sign * (compact ? 23 : 27);
-        const startX = compact ? Math.round(width * (right ? .78 : .22)) : right ? note.offsetLeft - 10 : note.offsetLeft + note.offsetWidth + 10;
-        const startY = compact ? controls.offsetTop - 8 : Math.round(n.start + n.h / 2);
+        // On mobile the caption sits below the phone. Start directly above
+        // its first line, then turn towards the outer edge of the device.
+        const startX = compact ? Math.round(status.offsetLeft + status.offsetWidth / 2)
+          : right ? note.offsetLeft - 10 : note.offsetLeft + note.offsetWidth + 10;
+        const startY = compact ? status.offsetTop - 9 : Math.round(n.start + n.h / 2);
+        const origin = compact
+          ? `M${startX - 3} ${startY - 3}h6v6h-6Z M${startX} ${startY}V${controls.offsetTop - 23}`
+          : `M${startX} ${startY}`;
         // Pixel arrowhead, drawn on the same centreline as the unframed caption.
         const vertical = point.vertical && point.at != null;
         const entryY = vertical ? (compact ? Math.round(top + height * point.at / 100) : startY) : y;
         const dx = vertical ? 0 : sign;
         const dy = vertical ? Math.sign(y - entryY) : 0;
         const bezel = device.offsetLeft + (right ? device.offsetWidth : 0);
-        path.setAttribute('d', `M${startX} ${startY}H${rail}V${entryY}H${bezel}`);
+        path.setAttribute('d', `${origin}H${rail}V${entryY}H${bezel}`);
         let line = `M${bezel} ${entryY}H${x - dx * 6}`;
         if (vertical) line += 'V' + (y - dy * 6);
         for (const s of [-1, 1]) {

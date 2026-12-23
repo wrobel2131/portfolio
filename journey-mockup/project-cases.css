@@ -171,9 +171,9 @@
 @container (max-width: 670px) {
   .case-guide .case-device { width: min(75%, 265px); padding: min(1.5%, 6px); }
   .case-note { display: none; }
-  .case-guide-controls { display: flex; align-items: center; gap: 8px; margin-top: 20px; font-size: .9rem; line-height: 1.5; font-weight: 400; }
+  .case-guide-controls { display: flex; align-items: flex-start; gap: 8px; margin-top: 38px; font-size: .9rem; line-height: 1.5; font-weight: 400; }
   .case-guide-controls button { border: 0; background: transparent; padding: 0; font-size: 20px; min-width: 38px; min-height: 44px; }
-  .case-guide-controls span { flex: 1; text-align: center; }
+  .case-guide-controls span { flex: 1; text-align: center; text-wrap: balance; }
 }
 .case-table-frame {
   margin: 42px 0; padding: 2px; background: var(--ink);
