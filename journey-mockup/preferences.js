@@ -261,6 +261,21 @@ const portfolioPreferences = (() => {
     step();
   }
 
+  // Run before the parser reaches any home content or waits for footer scripts.
+  function showLoader() {
+    const loader = document.querySelector('.entry-loader');
+    const label = loader.querySelector('[data-copy]');
+    label.textContent = translate(label.dataset.copy);
+    loader.hidden = false;
+
+    // Release the overlay if a later script fails before starting the animation.
+    document.addEventListener('DOMContentLoaded', dismissLoader, { once: true });
+  }
+
+  function dismissLoader() {
+    document.querySelector('.entry-loader').hidden = true;
+  }
+
   function enterPortfolio() {
     const loader = document.querySelector('.entry-loader');
     const viewport = document.querySelector('.viewport');
@@ -276,8 +291,6 @@ const portfolioPreferences = (() => {
       enter();
       return;
     }
-    loader.hidden = false;
-    viewport.inert = true;
     const bar = loader.querySelector('.loader-track span');
     const percent = loader.querySelector('.loader-percent');
     const greeting = new Image();
@@ -305,6 +318,8 @@ const portfolioPreferences = (() => {
     }
 
     requestAnimationFrame(paint);
+    viewport.inert = true;
+    document.removeEventListener('DOMContentLoaded', dismissLoader);
   }
 
   function changeLanguage(next) {
@@ -392,5 +407,5 @@ const portfolioPreferences = (() => {
     enterPortfolio();
   }
 
-  return { copy, setImage, translate, initialize };
+  return { copy, setImage, translate, showLoader, initialize };
 })();
