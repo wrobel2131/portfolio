@@ -7,8 +7,12 @@ function initializeCareer(panel) {
     const anchor = active.getBoundingClientRect();
     const left = row.left - card.offsetWidth - 10;
     const beside = left >= 14;
-    const above = anchor.top - card.offsetHeight - 10;
-    const top = beside ? row.top : above >= 14 ? above : anchor.bottom + 12;
+    const above = anchor.top - 24;
+    const below = innerHeight - anchor.bottom - 26;
+    card.style.maxHeight = beside ? '' : Math.max(above, below) + 'px';
+    const top = beside ? row.top : above >= below
+      ? anchor.top - card.offsetHeight - 10
+      : anchor.bottom + 12;
     card.style.left = (beside ? left : (innerWidth - card.offsetWidth) / 2) + 'px';
     card.style.top = Math.max(12, Math.min(top, innerHeight - card.offsetHeight - 14)) + 'px';
   }
@@ -40,6 +44,7 @@ function initializeCareer(panel) {
 
   for (const button of panel.querySelectorAll('.company')) {
     const preview = document.getElementById(button.getAttribute('aria-controls'));
+    preview.tabIndex = -1;
     button.addEventListener('pointerenter', event => {
       if (!pinned && event.pointerType !== 'touch') show(button);
     });
