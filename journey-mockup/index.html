@@ -76,9 +76,7 @@
     display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px max(16px, calc((100% - 1120px) / 2));
   }
   .project-bar button, .end-actions button { padding: 8px 11px; background: transparent; border: 1px solid transparent; font: 700 11px/1.2 var(--mono); min-height: 38px }
-  .project-bar button:hover, .project-bar button[aria-current], .end-actions button { border-color: var(--ink) }
-  .project-bar button[aria-current] { background: var(--accent) }
-  .project-nav { display: flex; gap: 3px }
+  .project-bar button:hover, .end-actions button { border-color: var(--ink) }
   .article { width: min(calc(100% - 36px), 1120px); margin-inline: auto; padding: clamp(22px, 5vw, 58px) 0 54px }
   .cover { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 28px; padding: clamp(24px, 5vw, 68px); background: var(--accent); border: 1px solid var(--ink); min-height: min(530px, 65dvh) }
   .cover h2 { font-size: clamp(40px, 7vw, 100px); letter-spacing: -.085em; line-height: .93; margin: 0 0 16px }
@@ -163,7 +161,10 @@
           <span class="greeting-part" aria-hidden="true"><span class="greeting-base" data-copy="Hi, I’m">Hi, I’m</span><span class="greeting-ink"></span></span>
           <span class="greeting-part greeting-name" aria-hidden="true"><span class="greeting-base">Dawid.</span><span class="greeting-ink"></span></span>
         </h1>
-        <p data-copy="I’m a software engineer.">I’m a software engineer.</p>
+        <p class="greeting-subtitle">
+          <span class="greeting-base" data-copy="I’m a software engineer.">I’m a software engineer.</span>
+          <span class="greeting-ink" aria-hidden="true"></span>
+        </p>
       </div>
       <nav class="hotspots home-links" aria-label="About and contact" data-copy-label="About and contact">
         <button class="hotspot david" data-go="4" data-preview-side="right"><span class="hotspot-art"><img class="david-idle" src="widgets/flat-david.png" alt="" fetchpriority="high" draggable="false"><span class="david-greeting" aria-hidden="true"></span></span><strong data-copy="About me">About me</strong></button>
@@ -194,7 +195,6 @@
   <section class="panel project project-case" inert>
     <div class="project-bar">
       <button data-go="0" data-copy="← Home">← Home</button>
-      <nav class="project-nav" aria-label="Projects" data-copy-label="Projects"></nav>
     </div>
     <article class="article case-layout">
       <div class="case-content">
@@ -225,7 +225,6 @@
   <section class="panel project" inert>
     <div class="project-bar">
       <button data-go="0" data-copy="← Home">← Home</button>
-      <nav class="project-nav" aria-label="Projects" data-copy-label="Projects"></nav>
     </div>
     <article class="article">
       <header class="cover">
@@ -465,15 +464,6 @@
       widget.querySelector('.hotspot-art').append(logo);
       widget.querySelector('strong').textContent = project.title;
     }
-    projects.forEach((destination, i) => {
-      const button = document.createElement('button');
-      button.dataset.go = i + 1;
-      button.textContent = String(i + 1).padStart(2, '0');
-      button.setAttribute('aria-label', destination.title);
-      if (i === index) button.setAttribute('aria-current', 'location');
-      panel.querySelector('.project-nav').append(button);
-    });
-
     track.append(panel);
   });
 
@@ -507,7 +497,7 @@
     if (project.slug) {
       const image = new Image();
       image.className = 'case-preview-image';
-      image.src = project.media.src;
+      image.src = project.media.poster ?? project.media.src;
       image.alt = '';
       preview.append(image);
     } else {
@@ -548,12 +538,16 @@
   function moveTo(index, { instant = false } = {}) {
     if (index === active || !panels[index]) return;
     if (active === 0) homeTrigger = document.activeElement;
+    const previousAnimation = panels[active].querySelector('[data-case-animation]');
+    if (previousAnimation) previousAnimation.src = previousAnimation.dataset.casePoster;
     panels[active].inert = true;
     active = index;
     homeWidgets.hidePreview();
     contactWidgets.hidePreview();
     const destination = panels[index];
     destination.inert = false;
+    const animation = destination.querySelector('[data-case-animation]');
+    if (animation) animation.src = animation.dataset.caseAnimation;
     destination.scrollTop = 0;
     activateSectionScroll(index === 0 ? null : destination);
     const [x, y] = positions[index];

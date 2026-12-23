@@ -49,7 +49,6 @@ body { background: var(--paper); color: var(--ink); }
 .project .sample-row span:last-child { background: transparent; color: var(--ink); }
 .project .sample-row + .sample-row { border-color: var(--line); }
 .project .sample .icon { color: #222222; }
-.project-nav button[aria-current] { background: var(--surface-raised); }
 .project-preview, .portrait-preview, .contact-preview {
   background: var(--surface-raised);
   color: var(--ink);
@@ -138,8 +137,6 @@ body { background: var(--paper); color: var(--ink); }
 }
 @media (max-width: 350px) {
   .project-bar { padding-right: 106px; }
-  .project-nav { gap: 0; }
-  .project-nav button { padding-inline: 8px; }
 }
 
 .hero .greeting-part { display: block; position: relative; width: fit-content; }
@@ -147,6 +144,9 @@ body { background: var(--paper); color: var(--ink); }
 .greeting-ink { display: none !important; color: inherit !important; }
 .typing .greeting-base { visibility: hidden; }
 .typing .greeting-ink { display: inline !important; position: absolute; inset: 0 auto auto 0; white-space: pre; }
+.hero .greeting-subtitle { position: relative; }
+.typing .greeting-subtitle .greeting-base { visibility: visible; opacity: 0; }
+.typing .greeting-subtitle .greeting-ink { inset: 0; white-space: normal; }
 .typing-active::after {
   content: ""; display: inline-block; width: .075em; height: .81em;
   margin-left: .09em; background: var(--identity); vertical-align: -.04em;

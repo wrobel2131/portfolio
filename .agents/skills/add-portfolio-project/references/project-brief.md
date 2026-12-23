@@ -11,12 +11,14 @@ Wypełnij ją na podstawie informacji od Dawida, projektu działającego pod wsk
 | Rola Dawida | Funkcja i zakres odpowiedzialności. Zaznacz, gdzie zaczynał się zakres zespołu, jeśli ma to znaczenie. |
 | Okres | Daty lub wiarygodny przedział prac. |
 | Platformy | Na przykład web, iOS, Android, API, CLI. |
-| Technologie i narzędzia | Krótka lista elementów istotnych dla tego projektu. |
+| Technologie i narzędzia | Najważniejsze nazwy z odpowiadającymi im gładkimi ikonami. |
+| Tło projektu | Kolor pasujący do projektu w wersji jasnej i ciemnej. Sprawdź czytelność tekstu i nawigacji. |
 | Link główny | Adres działającego demo lub aplikacji oraz etykieta PL/EN. Podaj go, jeśli jest dostępny. |
 | GitHub | Opcjonalny URL publicznego repozytorium. |
 | Problem PL/EN | Potrzeba użytkownika lub ograniczenie techniczne oraz jego konsekwencje. |
 | Rozwiązanie PL/EN | Jak działa produkt i którą część problemu rozwiązuje. |
 | Mój wkład PL/EN | Od jednej do trzech pozycji opisujących działania Dawida. |
-| Rozdziały dodatkowe | Lista w kolejności wyświetlania. Dla każdego podaj tytuł, treść, ewentualne media i podpisy PL/EN. |
+| Materiały rozdziałów | Zaplanuj zdjęcia, zrzuty, nagrania lub diagramy dla każdego głównego rozdziału. Dla brakującego ujęcia zapisz temat, podpis PL/EN i planowany kadr. |
+| Rozdziały dodatkowe | Lista w kolejności wyświetlania. Dla każdego podaj tytuł, treść, media i podpisy PL/EN. |
 
 Dopasuj rozdziały do tego, co warto pokazać. Backend często skorzysta na schemacie architektury i krótkiej demonstracji endpointu. Aplikacja użytkowa może zyskać na nagraniu jednego pełnego przepływu. Spis treści buduj z głównych rozdziałów, które faktycznie są na stronie.

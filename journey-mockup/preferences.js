@@ -12,7 +12,6 @@ const portfolioPreferences = (() => {
     'About me.': 'O mnie.',
     'Contact': 'Kontakt',
     'My Projects': 'Moje projekty',
-    'Projects': 'Projekty',
     'Meet Dawid': 'Poznaj Dawida',
     'Get in touch': 'Skontaktuj się',
     'Email · LinkedIn · GitHub · Instagram': 'E-mail · LinkedIn · GitHub · Instagram',
@@ -58,7 +57,8 @@ const portfolioPreferences = (() => {
     'Contents': 'Spis treści',
     'Overview': 'Przegląd',
     'Problem and solution': 'Problem i rozwiązanie',
-    'The solution': 'Rozwiązanie',
+    'What the shop needed': 'Co było potrzebne',
+    'How the shop works': 'Jak działa sklep',
     'My contribution': 'Mój wkład',
     'Role': 'Rola',
     'Period': 'Okres',
@@ -70,12 +70,20 @@ const portfolioPreferences = (() => {
     'Visit the site': 'Otwórz stronę',
     'An online shop with illustrated sticker sets for dog lovers, organized by breed.':
       'Sklep internetowy z zestawami ilustrowanych naklejek dla miłośników psów, uporządkowanymi według ras.',
-    'Illustration of a Doberman from a Dogklejki sticker set':
-      'Ilustracja dobermana z zestawu naklejek Dogklejki',
+    'A tour of Dogklejki, from the homepage and information pages through the shop to checkout':
+      'Przejście przez stronę główną Dogklejek i podstrony informacyjne, a następnie przez sklep do kasy',
+    'Featured sets on the homepage': 'Polecane zestawy na stronie głównej',
+    'Doberman product page': 'Karta zestawu Doberman',
+    'About the shop': 'O nas',
+    'Help with us': 'Pomagaj z nami',
+    'Sticker catalog': 'Katalog naklejek',
+    'Checkout and order summary': 'Kasa i podsumowanie zamówienia',
+    'Paper samples and print tests': 'Próbki papieru i wydruki testowe',
+    'Sticker sets ready to pack': 'Zestawy gotowe do pakowania',
+    'Workshop photo coming later': 'Miejsce na zdjęcie z pracowni',
     'Product imagery is provisional while the shop is in development.':
       'Zdjęcia produktowe w sklepie są na razie poglądowe.',
-    'Website and shop operations, sticker design and production':
-      'Strona i prowadzenie sklepu, projektowanie i produkcja naklejek',
+    'Shop development and operations': 'Tworzenie i prowadzenie sklepu',
     'Late 2025 – present': 'Koniec 2025 – obecnie',
     'Someone looking for stickers of their dog’s breed needs an easy way to find the right set and see what it includes.':
       'Kto szuka naklejek ze swoją ulubioną rasą psa, powinien łatwo znaleźć odpowiedni zestaw i zobaczyć jego zawartość.',
@@ -86,6 +94,17 @@ const portfolioPreferences = (() => {
     'I design, produce and pack the sticker sets.':
       'Projektuję, produkuję i pakuję zestawy naklejek.',
     'The catalog': 'Katalog zestawów',
+    'Sticker production': 'Produkcja naklejek',
+    'Learning to make the stickers took several rounds of test prints. I tried papers mostly from Amazon and suppliers in China. Plenty looked fine at first, but fell short on durability, color or print quality. After comparing the results, I settled on a paper that met all three criteria.':
+      'Zanim nauczyłem się robić naklejki tak, jak chciałem, zrobiłem kilka rund próbnych wydruków. Testowałem papiery głównie z Amazona i od dostawców z Chin. Sporo z nich wyglądało dobrze na pierwszy rzut oka, ale odpadało przy porównaniu trwałości, kolorów albo jakości wydruku. Dopiero po tych próbach wybrałem papier, który sprawdził się pod każdym z tych względów.',
+    'I finish the prints with ORAGUARD 215, a 75 µm polymeric PVC overlaminate with UV protection. ORAFOL also lists resistance to water in its room-temperature tests.':
+      'Wydruki zabezpieczam laminatem ORAGUARD 215. To folia z polimerowego PVC o grubości 75 µm, która chroni przed promieniowaniem UV. ORAFOL podaje też odporność folii na wodę w testach w temperaturze pokojowej.',
+    'ORAFOL technical data': 'Karta techniczna ORAFOL',
+    'Once a design is ready, I print it on an Epson EcoTank ET-2850. I laminate the sheet and cut around each illustration with a Silhouette Cameo 4, then put the finished stickers into sets and pack them for shipping.':
+      'Gotowy projekt drukuję na Epsonie EcoTank ET-2850. Nakładam laminat i wycinam ilustracje po obrysie na Silhouette Cameo 4. Na koniec kompletuję naklejki w zestawy i pakuję je do wysyłki.',
+    'Equipment': 'Sprzęt',
+    'Reference photos. The laminator is an example from Leroy Merlin.':
+      'Zdjęcia poglądowe. Laminator to przykładowy model z Leroy Merlin.',
     'The homepage highlights featured and recently added sets. Each product page shows the set and a gallery of examples, such as a sticker on a laptop, water bottle or notebook.':
       'Na stronie głównej można zobaczyć polecane i ostatnio dodane zestawy. Karty produktów pokazują zawartość zestawu i przykłady, jak naklejka wygląda na laptopie, bidonie czy notesie.',
     'Dog walk journal': 'Dziennik spacerów z psem',
@@ -132,6 +151,7 @@ const portfolioPreferences = (() => {
   let savedTheme = read('theme');
   let theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : systemDark.matches ? 'dark' : 'light';
   let typingTimer;
+  let subtitleTimer;
   let entered = false;
   root.lang = language;
   root.dataset.theme = theme;
@@ -161,23 +181,35 @@ const portfolioPreferences = (() => {
 
   function finishGreeting() {
     clearTimeout(typingTimer);
-    const heading = document.getElementById('home-title');
-    heading.classList.remove('typing');
-    for (const part of heading.querySelectorAll('.greeting-ink')) part.classList.remove('typing-active');
+    clearTimeout(subtitleTimer);
+    const hero = document.querySelector('.home .hero');
+    hero.classList.remove('typing');
+    for (const part of hero.querySelectorAll('.greeting-ink')) part.classList.remove('typing-active');
   }
 
   function typeGreeting() {
     finishGreeting();
     if (reducedMotion.matches) return;
-    const heading = document.getElementById('home-title');
-    const parts = [...heading.querySelectorAll('.greeting-part')].map(part => ({
+    const hero = document.querySelector('.home .hero');
+    const parts = [...hero.querySelectorAll('.greeting-part')].map(part => ({
       text: Array.from(part.querySelector('.greeting-base').textContent),
       output: part.querySelector('.greeting-ink'),
     }));
-    parts.forEach(({ output }) => { output.textContent = ''; });
-    heading.classList.add('typing');
+    const subtitle = hero.querySelector('.greeting-subtitle');
+    const subtitleText = Array.from(subtitle.querySelector('.greeting-base').textContent);
+    const subtitleOutput = subtitle.querySelector('.greeting-ink');
+    for (const { output } of parts) output.textContent = '';
+    subtitleOutput.textContent = '';
+    hero.classList.add('typing');
     let index = 0;
     let length = 0;
+
+    function typeSubtitle(length = 1) {
+      subtitleOutput.textContent = subtitleText.slice(0, length).join('');
+      if (length < subtitleText.length) {
+        subtitleTimer = setTimeout(() => typeSubtitle(length + 1), 52);
+      }
+    }
 
     function step() {
       const part = parts[index];
@@ -192,7 +224,9 @@ const portfolioPreferences = (() => {
         length = 0;
         typingTimer = setTimeout(step, 80);
       } else {
-        typingTimer = setTimeout(finishGreeting, 2250);
+        const subtitleDelay = 80;
+        subtitleTimer = setTimeout(typeSubtitle, subtitleDelay);
+        typingTimer = setTimeout(finishGreeting, Math.max(2250, subtitleDelay + 52 * subtitleText.length));
       }
     }
     step();
