@@ -5,7 +5,7 @@ const dogklejkiProject = {
   status: 'In progress',
   summary: 'An online shop with illustrated sticker sets for dog lovers, organized by breed.',
   logo: 'projects/dogklejki/logo.png',
-  background: { light: '#e5f2eb', dark: '#142620' },
+  background: { light: '#f5e6b8', dark: '#241a14' },
   media: {
     src: 'projects/dogklejki/shop-flow.gif',
     poster: 'projects/dogklejki/shop-home.webp',
