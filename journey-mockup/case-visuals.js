@@ -146,9 +146,18 @@ function renderGuide({src, label, points}) {
     const note = makeCaseElement('span', point.text, 'case-note');
     note.classList.add(right ? 'from-right' : 'from-left');
     const path = document.createElementNS(arrows.namespaceURI, 'path');
-    arrows.append(path);
+    // Keep the theme-coloured connector separate from the screenshot's fixed colours.
+    const halo = path.cloneNode();
+    const tip = path.cloneNode();
+    halo.classList.add('case-arrow-halo');
+    tip.classList.add('case-arrow-tip');
+    if (point.darkTarget) {
+      halo.classList.add('on-dark');
+      tip.classList.add('on-dark');
+    }
+    arrows.append(path, halo, tip);
     guide.append(note);
-    return { point, note, right, path };
+    return { point, note, right, path, halo, tip };
   });
 
   // On narrow screens show one direct callout at a time, keeping the capture legible.
@@ -197,10 +206,10 @@ function renderGuide({src, label, points}) {
         cursor = n.start - 18;
       }
       for (const n of side) {
-        const {point, note, path} = n;
+        const {point, note, path, halo, tip} = n;
         note.style.top = Math.round(n.start) + 'px';
         if (compact && n !== notes[current]) {
-          path.removeAttribute('d');
+          for (const part of [path, halo, tip]) part.removeAttribute('d');
           continue;
         }
         const sign = right ? -1 : 1;
@@ -211,21 +220,20 @@ function renderGuide({src, label, points}) {
         const startX = compact ? Math.round(width * (right ? .78 : .22)) : right ? note.offsetLeft - 10 : note.offsetLeft + note.offsetWidth + 10;
         const startY = compact ? controls.offsetTop - 8 : Math.round(n.start + n.h / 2);
         // Pixel arrowhead, drawn on the same centreline as the unframed caption.
-        let line = 'M' + startX + ' ' + startY;
-        let dx = sign, dy = 0;
-        if (point.vertical && point.at != null) {
-          dx = 0;
-          if (compact) line += 'H' + rail + 'V' + Math.round(top + height * point.at / 100);
-          dy = Math.sign(y - (top + height * point.at / 100));
-          line += 'H' + x + 'V' + (y - dy * 6);
-        } else {
-          line += 'H' + rail + 'V' + y + 'H' + (x - sign * 6);
-        }
+        const vertical = point.vertical && point.at != null;
+        const entryY = vertical ? (compact ? Math.round(top + height * point.at / 100) : startY) : y;
+        const dx = vertical ? 0 : sign;
+        const dy = vertical ? Math.sign(y - entryY) : 0;
+        const bezel = device.offsetLeft + (right ? device.offsetWidth : 0);
+        path.setAttribute('d', `M${startX} ${startY}H${rail}V${entryY}H${bezel}`);
+        let line = `M${bezel} ${entryY}H${x - dx * 6}`;
+        if (vertical) line += 'V' + (y - dy * 6);
         for (const s of [-1, 1]) {
           line += 'M' + (x - dx * 6) + ' ' + (y - dy * 6);
           for (let i = 0; i < 3; i++) line += 'l' + (-2 * dx) + ' ' + (-2 * dy) + 'l' + (2 * s * dy) + ' ' + (2 * s * dx);
         }
-        path.setAttribute('d', line);
+        halo.setAttribute('d', line);
+        tip.setAttribute('d', line);
       }
     }
   }

@@ -159,8 +159,11 @@
 .case-mobile-gallery:has(.case-tier) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .case-guide { position: relative; margin: clamp(52px, 7vw, 94px) 0 0; }
 .case-guide .case-device { width: min(36%, 290px); margin-inline: auto; padding: min(.72%, 6px); }
-.case-guide svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: difference; }
-.case-guide path { stroke: white; stroke-width: 2; fill: none; shape-rendering: crispEdges; }
+.case-guide svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.case-guide path { stroke: var(--ink); stroke-width: 2; fill: none; shape-rendering: crispEdges; }
+.case-guide .case-arrow-tip, .case-guide .case-arrow-halo.on-dark { stroke: #151515; }
+.case-guide .case-arrow-halo, .case-guide .case-arrow-tip.on-dark { stroke: white; }
+.case-guide .case-arrow-halo { stroke-width: 4; opacity: .65; }
 .case-note { position: absolute; width: calc(32% - 58px); font-size: clamp(14px, 1.15vw, 16px); line-height: 1.47; font-weight: 400; text-wrap: pretty; }
 .case-note.from-left { left: 0; text-align: right; }
 .case-note.from-right { right: 0; }

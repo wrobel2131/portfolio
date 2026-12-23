@@ -88,8 +88,8 @@ const spooveProject = {
         ...spooveScreen('welcome', 'Sign-in options', 'Metody logowania'),
         points: [
           { x: 65, y: 70, text: spooveCopy('Use your Apple Account.', 'Zaloguj się kontem Apple.') },
-          { x: 14, y: 78, text: spooveCopy('Choose a Google account.', 'Wybierz konto Google.') },
-          { x: 65, y: 86, text: spooveCopy('Request a code by email.', 'Poproś o kod na e-mail.') },
+          { x: 14, y: 78, darkTarget: true, text: spooveCopy('Choose a Google account.', 'Wybierz konto Google.') },
+          { x: 65, y: 86, darkTarget: true, text: spooveCopy('Request a code by email.', 'Poproś o kod na e-mail.') },
         ],
       },
     }, {
@@ -113,9 +113,9 @@ const spooveProject = {
       guide: {
         ...spooveScreen('details', 'Training habits', 'Preferencje treningowe'),
         points: [
-          { x: 92, y: 39, text: spooveCopy('Select your skill level.', 'Wybierz poziom zaawansowania.') },
-          { x: 9, y: 47, text: spooveCopy('How often do you train?', 'Jak często trenujesz?') },
-          { x: 92, y: 55, text: spooveCopy('Pick a time of day.', 'Wskaż ulubioną porę dnia.') },
+          { x: 92, y: 39, darkTarget: true, text: spooveCopy('Select your skill level.', 'Wybierz poziom zaawansowania.') },
+          { x: 9, y: 47, darkTarget: true, text: spooveCopy('How often do you train?', 'Jak często trenujesz?') },
+          { x: 92, y: 55, darkTarget: true, text: spooveCopy('Pick a time of day.', 'Wskaż ulubioną porę dnia.') },
         ],
       },
     }, {
@@ -130,12 +130,12 @@ const spooveProject = {
         points: [
           { x: 6, y: 10, text: spooveCopy('Check your location or change city with Elite.', 'Sprawdź lokalizację lub zmień miasto w Elite.') },
           { x: 94, y: 10, text: spooveCopy('Filter profiles.', 'Filtruj profile.') },
-          { x: 22, y: 74.5, at: 57, vertical: true, text: spooveCopy('View the bio and sports.', 'Zobacz opis i dyscypliny.') },
-          { x: 11, y: 82, at: 77, text: spooveCopy('Undo a swipe with Elite.', 'Cofnij ruch w Elite.') },
-          { x: 30, y: 84.5, at: 89, vertical: true, text: spooveCopy('Pass on this profile.', 'Pomiń profil.') },
-          { x: 50, y: 78, at: 60, vertical: true, text: spooveCopy('Propose a sports challenge.', 'Zaproponuj sportowe wyzwanie.') },
-          { x: 70, y: 84.5, at: 89, vertical: true, text: spooveCopy('Like the profile. A mutual like opens a chat.', 'Polub profil. Wzajemne polubienie otwiera czat.') },
-          { x: 89, y: 82, at: 77, text: spooveCopy('React to a photo with a message.', 'Dodaj wiadomość do zdjęcia.') },
+          { x: 22, y: 74.5, at: 57, vertical: true, darkTarget: true, text: spooveCopy('View the bio and sports.', 'Zobacz opis i dyscypliny.') },
+          { x: 11, y: 82, at: 77, darkTarget: true, text: spooveCopy('Undo a swipe with Elite.', 'Cofnij ruch w Elite.') },
+          { x: 30, y: 84.5, at: 89, vertical: true, darkTarget: true, text: spooveCopy('Pass on this profile.', 'Pomiń profil.') },
+          { x: 50, y: 78, at: 60, vertical: true, darkTarget: true, text: spooveCopy('Propose a sports challenge.', 'Zaproponuj sportowe wyzwanie.') },
+          { x: 70, y: 84.5, at: 89, vertical: true, darkTarget: true, text: spooveCopy('Like the profile. A mutual like opens a chat.', 'Polub profil. Wzajemne polubienie otwiera czat.') },
+          { x: 89, y: 82, at: 77, darkTarget: true, text: spooveCopy('React to a photo with a message.', 'Dodaj wiadomość do zdjęcia.') },
         ],
       },
     }, {
@@ -152,7 +152,7 @@ const spooveProject = {
         ...spooveScreen('visits', 'Profile activity tabs', 'Zakładki aktywności na profilu'),
         points: [
           { x: 27, y: 17, text: spooveCopy('Likes, reactions and challenges.', 'Polubienia, reakcje i wyzwania.') },
-          { x: 73, y: 17, text: spooveCopy('People who viewed your profile.', 'Osoby, które odwiedziły Twój profil.') },
+          { x: 73, y: 17, darkTarget: true, text: spooveCopy('People who viewed your profile.', 'Osoby, które odwiedziły Twój profil.') },
           { x: 80, y: 25, text: spooveCopy('Visit count and most recent visit.', 'Liczba wizyt i czas ostatnich odwiedzin.') },
         ],
       },
@@ -169,7 +169,7 @@ const spooveProject = {
           { x: 11, y: 24, text: spooveCopy('Choose a sport.', 'Wybierz dyscyplinę.') },
           { x: 80, y: 36, text: spooveCopy('Set the date and time.', 'Ustal termin i godzinę.') },
           { x: 46, y: 53, text: spooveCopy('Pin the meeting point.', 'Zaznacz miejsce zbiórki.') },
-          { x: 78, y: 77, text: spooveCopy('Set the skill level.', 'Określ poziom zaawansowania.') },
+          { x: 78, y: 77, darkTarget: true, text: spooveCopy('Set the skill level.', 'Określ poziom zaawansowania.') },
           { x: 10, y: 95, text: spooveCopy('Describe the route and pace.', 'Opisz trasę i tempo.') },
         ],
       },
@@ -216,7 +216,7 @@ const spooveProject = {
         points: [
           { x: 89, y: 11, text: spooveCopy('Open settings.', 'Otwórz ustawienia.') },
           { x: 14, y: 75, text: spooveCopy('View profile photos.', 'Zobacz zdjęcia na profilu.') },
-          { x: 87, y: 85, text: spooveCopy('Edit your profile.', 'Edytuj profil.') },
+          { x: 87, y: 85, darkTarget: true, text: spooveCopy('Edit your profile.', 'Edytuj profil.') },
         ],
       },
     }, {
