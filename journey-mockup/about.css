@@ -123,7 +123,7 @@
 .company:is(:hover, :focus-visible, [aria-expanded=true]) { text-decoration: underline; text-underline-offset: .18em; }
 .company-preview {
   position: fixed; inset: auto; margin: 0; padding: 18px; width: min(390px, 100vw - 32px);
-  max-height: 80dvh; overflow: auto; overscroll-behavior: contain;
+  max-height: none; overflow: visible;
   font-size: 15px; line-height: 1.45; text-align: left;
 }
 .company-preview ul { padding-left: 1.2em; margin: 12px 0 16px; }
@@ -137,3 +137,14 @@
 }
 .company-stack { display: flex; flex-wrap: wrap; gap: 10px; }
 .company-stack img { object-fit: contain; background: white; border-radius: 4px; padding: 2px; }
+
+@media (max-width: 650px), (max-height: 500px) {
+  .company-preview { font-size: 14px; line-height: 1.35; padding: 12px; }
+  .company-preview ul { margin-block: 8px; }
+  .company-preview li + li { margin-top: 4px; }
+  .company-stack { gap: 6px; }
+  .stack-title { margin-bottom: 6px; padding-top: 8px; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .company-preview { width: min(560px, 100vw - 32px); }
+}

@@ -5,16 +5,22 @@ function initializeCareer(panel) {
     if (!active) return;
     const row = active.closest('li').getBoundingClientRect();
     const anchor = active.getBoundingClientRect();
-    const left = row.left - card.offsetWidth - 10;
+    // Keep the entire card visible even in a short landscape viewport.
+    card.style.zoom = '';
+    if (card.offsetHeight > innerHeight - 48) {
+      card.style.zoom = (innerHeight - 48) / card.offsetHeight;
+    }
+    const { width, height } = card.getBoundingClientRect();
+    const left = row.left - width - 10;
     const beside = left >= 14;
     const above = anchor.top - 24;
     const below = innerHeight - anchor.bottom - 26;
-    card.style.maxHeight = beside ? '' : Math.max(above, below) + 'px';
     const top = beside ? row.top : above >= below
-      ? anchor.top - card.offsetHeight - 10
+      ? anchor.top - height - 10
       : anchor.bottom + 12;
-    card.style.left = (beside ? left : (innerWidth - card.offsetWidth) / 2) + 'px';
-    card.style.top = Math.max(12, Math.min(top, innerHeight - card.offsetHeight - 14)) + 'px';
+    const zoom = Number(card.style.zoom) || 1;
+    card.style.left = (beside ? left : (innerWidth - width) / 2) / zoom + 'px';
+    card.style.top = Math.max(24, Math.min(top, innerHeight - height - 24)) / zoom + 'px';
   }
 
   function close(restore = false) {
@@ -45,7 +51,7 @@ function initializeCareer(panel) {
 
   for (const button of panel.querySelectorAll('.company')) {
     const preview = document.getElementById(button.getAttribute('aria-controls'));
-    preview.tabIndex = 0;
+    preview.tabIndex = -1;
     button.addEventListener('pointerenter', event => {
       if (!pinned && event.pointerType !== 'touch') show(button);
     });
