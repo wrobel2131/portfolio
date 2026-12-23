@@ -96,7 +96,7 @@
   .about-header h2 { font-size: clamp(36px, 10vw, 62px); }
 }
 @media (max-width: 850px) {
-  .about-personal { grid-template-columns: 1fr; padding-bottom: 128px; }
+  .about-personal { grid-template-columns: 1fr; padding-bottom: 172px; }
   .about-story { grid-column: auto; padding-bottom: 0; }
   .about-photos { grid-area: auto; width: min(100%, 490px); justify-self: center; }
 }
