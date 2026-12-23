@@ -7,19 +7,6 @@ function pixelObject(id) {
   };
 }
 
-const barbell = pixelObject('rep-art');
-barbell('#292c28', 3, 24, 66, 8);
-barbell('#e3dccc', 5, 25, 62, 3);
-for (const x of [10, 48]) {
-  barbell('#262b25', x + 3, 7, 11, 42);
-  barbell('#262b25', x, 12, 17, 32);
-  barbell('#505c36', x + 2, 14, 13, 28);
-  barbell('#8ba658', x + 3, 15, 5, 25);
-  barbell('#bdcf83', x + 5, 10, 6, 4);
-  barbell('#333d2b', x + 11, 18, 3, 23);
-  barbell('#c9dc8c', x + 3, 24, 6, 3);
-}
-
 const diary = pixelObject('walk-art');
 diary('#3a2925', 8, 5, 42, 51);
 diary('#3a2925', 12, 56, 38, 4);
@@ -60,7 +47,7 @@ envelope('#9b4c39', 26, 24, 12, 8);
 envelope('#b96049', 28, 22, 8, 12);
 envelope('#f29a70', 29, 24, 4, 2);
 
-for (const id of ['rep-art', 'walk-art', 'deploy-art', 'mail-art']) {
+for (const id of ['walk-art', 'deploy-art', 'mail-art']) {
   const canvas = document.getElementById(id);
   const context = canvas.getContext('2d');
   const pixels = context.getImageData(0, 0, canvas.width, canvas.height);

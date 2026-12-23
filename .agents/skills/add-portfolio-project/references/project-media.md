@@ -1,0 +1,9 @@
+# Pozyskiwanie materiałów z aplikacji lub kodu
+
+1. **Podany link.** Otwórz stronę lub publiczne demo i znajdź widok albo przepływ, który najczytelniej pokazuje produkt. Zrób zrzut w przeglądarce lub nagraj krótką, reprezentatywną interakcję, jeśli narzędzie obsługuje nagrywanie. Skorzystaj z danych demonstracyjnych. Przed utrwaleniem ujęcia usuń z kadru prywatne dane i zbędne elementy przeglądarki. Jeśli dostęp wymaga logowania lub wykracza poza to, co użytkownik udostępnił, skorzystaj z dostępnego demo albo kodu i wskaż, czego nie udało się potwierdzić.
+2. **Podany kod źródłowy.** Przeczytaj README, konfigurację uruchomienia oraz odpowiednią część aplikacji. Jeśli można ją uruchomić lokalnie z danymi testowymi, uruchom ją i wykonaj realne ujęcia. Dla backendu pokaż jeden reprezentatywny przepływ API w lokalnym lub udostępnionym demie, np. zanonimizowane żądanie i odpowiedź. Użyj danych testowych i omiń operacje modyfikujące produkcję.
+3. **Diagram.** Gdy kod nie uruchamia się lokalnie, aplikacja nie ma interfejsu albo diagram lepiej wyjaśnia działanie, zbuduj go na podstawie widocznych komponentów i potwierdzonych przepływów w kodzie lub dokumentacji. Oznacz grafikę jako diagram. Jeśli nie da się uzyskać wiarygodnej reprezentacji z żadnego źródła, wskaż brakujący dostęp lub materiał.
+
+Wybierz obraz dla jednego widoku, a film tam, gdzie ruch pokazuje zachowanie produktu. Dla wideo przygotuj krótki, domyślnie wyciszony klip i statyczny plakat. Przy preferencji ograniczonego ruchu pokaż plakat z możliwością ręcznego odtworzenia. Podpisy i opisy tekstowe przygotuj w PL i EN.
+
+Zapisz gotowe materiały lokalnie z zasobami tego projektu w `journey-mockup/`. Używaj nazw opisujących zawartość, proporcji pasujących do nagranego produktu i rozmiarów wygodnych do załadowania na telefonie. Sprawdź finalny kadr, czytelność i to, czy mockup poprawnie ładuje pliki.

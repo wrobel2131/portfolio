@@ -25,6 +25,7 @@ const portfolioPreferences = (() => {
     'What comes next': 'Co dalej',
     'Project type': 'Typ projektu',
     'Focus': 'Obszar',
+    'Software engineering': 'Inżynieria oprogramowania',
     'Experience': 'Doświadczenie',
     'Warsaw · Remote': 'Warszawa · Praca zdalna',
     'Kraków · Hybrid': 'Kraków · Praca hybrydowa',
@@ -54,18 +55,39 @@ const portfolioPreferences = (() => {
     'Say hello.': 'Napisz do mnie.',
     'Email': 'E-mail',
     'Open your email app': 'Otwórz aplikację pocztową',
-    'Training tracker': 'Dziennik treningowy',
-    'Example · In progress': 'Przykład · W trakcie',
-    'A lifting journal for logging sets and spotting progress over time.':
-      'Dziennik treningu siłowego do zapisywania serii i śledzenia postępów.',
-    'Bench press': 'Wyciskanie na ławce',
-    'Set 01': 'Seria 01', 'Set 02': 'Seria 02', 'Set 03': 'Seria 03',
-    'At the rack, logging a set should be as quick as writing it down. Later, the harder part is finding the sessions worth comparing.':
-      'Na siłowni zapisanie serii powinno być tak szybkie jak notatka na papierze. Później trudniej znaleźć treningi, które warto porównać.',
-    'The logger keeps weight and reps on one screen. A history view groups sets by lift so you can pull up the last bench session before starting the next one.':
-      'Ciężar i liczba powtórzeń są na jednym ekranie. Historia grupuje serie według ćwiczenia, więc przed treningiem łatwo sprawdzić ostatnie wyciskanie.',
-    'A useful next step would be a progress view that shows top sets and training volume over time.':
-      'Następnym krokiem mógłby być widok najlepszych serii i objętości treningu w czasie.',
+    'Contents': 'Spis treści',
+    'Overview': 'Przegląd',
+    'Problem and solution': 'Problem i rozwiązanie',
+    'The solution': 'Rozwiązanie',
+    'My contribution': 'Mój wkład',
+    'Role': 'Rola',
+    'Period': 'Okres',
+    'Platform': 'Platforma',
+    'Technologies': 'Technologie',
+    'Status': 'Status',
+    'In progress': 'W trakcie',
+    'Online shop': 'Sklep internetowy',
+    'Visit the site': 'Otwórz stronę',
+    'An online shop with illustrated sticker sets for dog lovers, organized by breed.':
+      'Sklep internetowy z zestawami ilustrowanych naklejek dla miłośników psów, uporządkowanymi według ras.',
+    'Illustration of a Doberman from a Dogklejki sticker set':
+      'Ilustracja dobermana z zestawu naklejek Dogklejki',
+    'Product imagery is provisional while the shop is in development.':
+      'Zdjęcia produktowe w sklepie są na razie poglądowe.',
+    'Website and shop operations, sticker design and production':
+      'Strona i prowadzenie sklepu, projektowanie i produkcja naklejek',
+    'Late 2025 – present': 'Koniec 2025 – obecnie',
+    'Someone looking for stickers of their dog’s breed needs an easy way to find the right set and see what it includes.':
+      'Kto szuka naklejek ze swoją ulubioną rasą psa, powinien łatwo znaleźć odpowiedni zestaw i zobaczyć jego zawartość.',
+    'Dogklejki organizes sets by breed and gives each set its own product page with a gallery, availability and an option to add the set to the cart.':
+      'Dogklejki grupują zestawy według ras. Karta każdego zestawu pokazuje galerię, dostępność i pozwala dodać go do koszyka.',
+    'I’m responsible for building and running the online shop.':
+      'Odpowiadam za stworzenie strony i prowadzenie sklepu internetowego.',
+    'I design, produce and pack the sticker sets.':
+      'Projektuję, produkuję i pakuję zestawy naklejek.',
+    'The catalog': 'Katalog zestawów',
+    'The homepage highlights featured and recently added sets. Each product page shows the set and a gallery of examples, such as a sticker on a laptop, water bottle or notebook.':
+      'Na stronie głównej można zobaczyć polecane i ostatnio dodane zestawy. Karty produktów pokazują zawartość zestawu i przykłady, jak naklejka wygląda na laptopie, bidonie czy notesie.',
     'Dog walk journal': 'Dziennik spacerów z psem',
     'Example · Concept': 'Przykład · Koncepcja',
     'A small journal for favorite routes, quiet spots, and long walks.':
