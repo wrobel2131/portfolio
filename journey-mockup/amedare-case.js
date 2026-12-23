@@ -255,7 +255,7 @@ const amedareProject = {
     },
     {
       id: 'website',
-      title: amedareText('Website · amedare.app', 'Strona internetowa · amedare.app'),
+      title: amedareText('Website', 'Strona internetowa'),
       paragraphs: [amedareText(
         'I carried the squared paper and pencil illustrations over to the website. Visitors can preview the notebook, switch between English and Polish, and check store availability and find support.',
         'Na stronie zachowałem papier w kratkę i ołówkowe ilustracje z aplikacji. Można podejrzeć zeszyt, przełączyć język między polskim i angielskim oraz sprawdzić dostępność aplikacji w sklepach i znaleźć pomoc.',
