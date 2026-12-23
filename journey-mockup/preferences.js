@@ -21,7 +21,7 @@ const portfolioPreferences = (() => {
     'My Projects': 'Moje projekty',
     'Meet Dawid': 'Poznaj Dawida',
     'Get in touch': 'Skontaktuj się',
-    'Email · LinkedIn · GitHub · Instagram': 'E-mail · LinkedIn · GitHub · Instagram',
+    'Email LinkedIn GitHub Instagram': 'E-mail LinkedIn GitHub Instagram',
     '← Home': '← Strona główna',
     'Contact ↗': 'Kontakt ↗',
     'About me ↗': 'O mnie ↗',
