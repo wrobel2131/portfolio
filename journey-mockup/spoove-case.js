@@ -10,16 +10,12 @@ function spooveCopy(en, pl) {
   return en;
 }
 
-function spooveScreen(name, en, pl, poster) {
-  const base = 'projects/spoove/';
-  const label = spooveCopy(en, pl);
-  if (poster) return { src: base + name + '.gif', poster: base + poster + '.webp', label, duration: name === 'pay' ? 5150 : 4290 };
-  return { src: base + name + '.webp', label };
+function spooveScreen(name, en, pl) {
+  return { src: 'projects/spoove/' + name + '.webp', label: spooveCopy(en, pl) };
 }
 
-function spooveSequence(en, pl, ...names) {
-  const frames = names.map(name => 'projects/spoove/' + name + '.webp');
-  return {src: frames[0], frames, label: spooveCopy(en, pl)};
+function spooveDemo(video, poster, en, pl) {
+  return { ...spooveScreen(poster, en, pl), video: 'projects/spoove/' + video + '.mp4' };
 }
 
 const spooveStaging = {
@@ -79,8 +75,8 @@ const spooveProject = {
     id: 'features',
     title: spooveCopy('App features', 'Funkcje aplikacji'),
     paragraphs: [spooveCopy(
-      'These previews use the iOS app components with sample profiles and conversations.',
-      'Na ekranach z symulatora iOS widać przykładowe profile i rozmowy.',
+      'These demos combine iOS screen recordings with simulated interactions. Profiles and conversations use sample data.',
+      'W demonstracjach połączyłem nagrania z symulatora iOS z symulacjami interakcji. Profile i rozmowy zawierają przykładowe dane.',
     )],
     features: [{
       title: spooveCopy('Signing in', 'Logowanie'),
@@ -88,9 +84,6 @@ const spooveProject = {
         'Sign in with Apple or Google, or enter an email address. Spoove sends a one-time code to that address.',
         'Można zalogować się przez Apple lub Google albo podać adres e-mail. Spoove wysyła na ten adres jednorazowy kod.',
       )],
-      phones: [
-        spooveSequence('Signing in with email', 'Logowanie e-mailem', 'welcome', 'email'),
-      ],
       guide: {
         ...spooveScreen('welcome', 'Sign-in options', 'Metody logowania'),
         points: [
@@ -112,10 +105,10 @@ const spooveProject = {
         ),
       ],
       phones: [
-        spooveSequence('Introductions', 'Podstawowe informacje', 'first', 'preferences'),
-        spooveSequence('Sport and training', 'Sport i treningi', 'sport', 'details'),
-        spooveSequence('Search and notifications', 'Wyszukiwanie i powiadomienia', 'setup', 'permissions'),
-        spooveSequence('Bio and intentions', 'Opis i oczekiwania', 'bio', 'relationship'),
+        spooveDemo('name', 'first', 'Entering a name and choosing who to meet', 'Wpisanie imienia i wybór osób do poznania'),
+        spooveDemo('sport', 'sport', 'Choosing a sport and training habits', 'Wybór dyscypliny i preferencji treningowych'),
+        spooveDemo('search', 'setup', 'Setting the search radius and age range', 'Ustawienie zasięgu i przedziału wieku'),
+        spooveDemo('bio', 'bio', 'Writing a bio and selecting a relationship goal', 'Wpisanie opisu i wybór celu znajomości'),
       ],
       guide: {
         ...spooveScreen('details', 'Training habits', 'Preferencje treningowe'),
@@ -131,7 +124,7 @@ const spooveProject = {
         'Swipe right to like someone, left to pass or up to start a sports challenge. Tap the sides of the photo to browse the gallery.',
         'Przesuń kartę w prawo, żeby polubić profil, w lewo, żeby go pominąć, lub w górę, żeby wybrać sportowe wyzwanie. Dotknij krawędzi zdjęcia, żeby przejrzeć galerię.',
       )],
-      phones: [spooveScreen('motion', 'Liking and passing on a profile', 'Polubienie i pominięcie profilu', 'swipe')],
+      phones: [spooveDemo('discover', 'swipe', 'Swiping, reacting to a photo, sending a challenge and undoing a like', 'Przesuwanie kart, reakcja na zdjęcie, wysłanie wyzwania i cofnięcie polubienia')],
       guide: {
         ...spooveScreen('swipe', 'Profile controls', 'Przyciski na karcie profilu'),
         points: [
@@ -152,8 +145,8 @@ const spooveProject = {
         'W zakładce z okiem widać wizyty na profilu i ich liczbę. Pod sercem znajdziesz polubienia, reakcje na zdjęcia i wyzwania. W darmowym planie zdjęcia są rozmyte, a imiona ukryte. W Elite możesz otwierać profile z obu zakładek.',
       )],
       phones: [
-        spooveSequence('Free · Visits and likes', 'Plan darmowy · Wizyty i polubienia', 'visitsFree', 'likesFree'),
-        spooveSequence('Elite · Visits and likes', 'Elite · Wizyty i polubienia', 'visits', 'likes'),
+        { ...spooveDemo('visitsFree', 'visitsFree', 'Visits and likes on the free plan', 'Wizyty i polubienia w planie darmowym'), tier: 'Free' },
+        { ...spooveDemo('visits', 'visits', 'Visits and likes with Elite', 'Wizyty i polubienia w Elite'), tier: 'Elite' },
       ],
       guide: {
         ...spooveScreen('visits', 'Profile activity tabs', 'Zakładki aktywności na profilu'),
@@ -169,7 +162,7 @@ const spooveProject = {
         'Anyone planning a run can choose the sport, date, time, meeting point and skill level, then describe the route and pace. People nearby can ask to join without a dating match.',
         'Planując wspólny bieg, wybierasz dyscyplinę, datę, godzinę, miejsce zbiórki i poziom zaawansowania. W opisie możesz podać trasę i tempo. Osoby z okolicy mogą poprosić o dołączenie bez wcześniejszego dopasowania.',
       )],
-      phones: [spooveSequence('A 5 km run in Warsaw', 'Bieg na 5 km w Warszawie', 'activity-start', 'activity-sport', 'activity-date', 'activity')],
+      phones: [spooveDemo('activity', 'activity', 'Planning a 5 km run in Warsaw', 'Planowanie biegu na 5 km w Warszawie')],
       guide: {
         ...spooveScreen('activity', 'Activity form', 'Formularz aktywności'),
         points: [
@@ -187,7 +180,7 @@ const spooveProject = {
         'Nad listą rozmów pojawiają się nowe dopasowania. Na czacie można ustalić godzinę i miejsce spotkania, nagrać wiadomość głosową albo odpowiedzieć na konkretną wiadomość.',
       )],
       phones: [
-        spooveSequence('Making plans for tennis', 'Umawianie się na tenisa', 'chats', 'thread'),
+        spooveDemo('messages', 'chats', 'Opening a chat, sending a message, recording a voice note and reacting to a reply', 'Otwieranie czatu, wysyłanie wiadomości, nagranie głosowe i reakcja na odpowiedź'),
       ],
       guide: {
         ...spooveScreen('chats', 'Matches and conversations', 'Dopasowania i rozmowy'),
@@ -216,7 +209,7 @@ const spooveProject = {
         'Ołówek otwiera edycję zdjęć, opisu i dyscyplin. Pod ikoną koła zębatego są ustawienia konta, subskrypcji, języka, wyglądu, prywatności i powiadomień.',
       )],
       phones: [
-        spooveSequence('From profile to settings', 'Z profilu do ustawień', 'profile', 'settings'),
+        spooveDemo('account', 'profile', 'From profile to settings', 'Z profilu do ustawień'),
       ],
       guide: {
         ...spooveScreen('profile', 'My profile', 'Mój profil'),
@@ -246,8 +239,7 @@ const spooveProject = {
       'Dopasowania i rozmowy są bezpłatne. Subskrypcję Spoove Elite można wykupić na tydzień, miesiąc lub rok. W podglądzie widać przykładowe ceny. Ostateczną cenę podaje sklep.',
     )],
     phones: [
-      spooveSequence('Opening a hidden like brings up Elite', 'Próba otwarcia ukrytego polubienia wyświetla ofertę Elite', 'likesFree', 'paymonthly'),
-      spooveScreen('pay', 'Choosing a billing period', 'Wybór okresu rozliczeniowego', 'paymonthly'),
+      spooveDemo('subscription', 'paymonthly', 'Opening a hidden like and comparing Elite billing periods', 'Otwarcie ukrytego polubienia i porównanie okresów subskrypcji Elite'),
     ],
     comparison: {
       headers: [spooveCopy('Feature', 'Funkcja'), spooveCopy('Free', 'Plan darmowy'), 'Spoove Elite'],
@@ -262,16 +254,20 @@ const spooveProject = {
       ],
     },
   }, {
-    id: 'staging',
-    title: spooveCopy('Staging and API testing', 'Staging i testy API'),
-    paragraphs: [spooveCopy(
-      'The staging site requires an email access code. In a separate local web app, I can test the same backend operations the mobile client uses and inspect the API request and response for each step.',
-      'Dostęp do strony stagingowej wymaga kodu z e-maila. W osobnej lokalnej aplikacji internetowej mogę testować operacje backendu używane przez aplikację mobilną i sprawdzać treść żądań oraz odpowiedzi API.',
-    )],
+    id: 'api-testing',
+    title: spooveCopy('API testing', 'Testowanie API'),
+    paragraphs: [
+      spooveCopy(
+        'I use a local React app built with Vite to test the Supabase backend. For example, I can request an email code, verify it and inspect the request and response at each step.',
+        'Backend w Supabase testuję w lokalnej aplikacji napisanej w React i uruchamianej przez Vite. Mogę na przykład poprosić o kod logowania, zweryfikować go i na każdym etapie sprawdzić żądanie oraz odpowiedź serwera.',
+      ),
+      spooveCopy(
+        'I can repeat the same requests in Postman. A Deno script checks the Postman collection against the OpenAPI specifications for the client and service APIs.',
+        'Te same żądania mogę powtórzyć w Postmanie. Skrypt w Deno sprawdza zgodność kolekcji Postmana ze specyfikacjami OpenAPI dla aplikacji i usług serwerowych.',
+      ),
+    ],
     photos: [
-      spooveScreen('staging', 'Spoove staging · Access screen', 'Spoove staging · Ekran dostępu'),
       spooveScreen('reference', 'Local API test panel', 'Lokalny panel do testowania API'),
     ],
-    sources: [spooveStaging],
   }],
 };
