@@ -56,6 +56,7 @@ const portfolioPreferences = (() => {
     'Portrait of Dawid': 'Portret Dawida',
     'Playing Counter-Strike in front of a crowd': 'Gra w Counter-Strike przed publicznością',
     'Dawid wearing sunglasses and a white T-shirt': 'Dawid w okularach przeciwsłonecznych i białym T-shircie',
+    'Rottweiler lying on a wooden floor with a ball in his mouth': 'Rottweiler leży na drewnianej podłodze z piłką w pysku',
     'Dawid and his Rottweiler taking a break by a park bench': 'Dawid i jego rottweiler odpoczywają przy ławce w parku',
     'Drag the ball to play': 'Przeciągnij piłkę, żeby się pobawić',
     'Throw the tennis ball': 'Rzuć piłkę tenisową',
