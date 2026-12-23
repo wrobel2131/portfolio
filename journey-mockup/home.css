@@ -25,7 +25,7 @@
   position: absolute; z-index: 3; transform: translate(-50%, -50%);
   display: grid; justify-items: center; gap: clamp(5px, 1.1cqh, 12px);
   border: 0; border-radius: 7px; padding: 5px 8px 8px;
-  pointer-events: auto; background: transparent; touch-action: none;
+  pointer-events: auto; background: transparent; -webkit-touch-callout: none;
   cursor: grab; -webkit-user-select: none; user-select: none;
 }
 .hotspot strong {
@@ -46,9 +46,16 @@
   content: ""; position: absolute; width: 56%; height: 6%; left: 22%; bottom: -3%;
   background: #2f3a292c; filter: blur(3px); border-radius: 50%; z-index: -1;
 }
-.hotspot:hover .hotspot-art, .hotspot:focus-visible .hotspot-art { transform: translateY(-9px) scale(1.065); }
+@media (hover: hover) { .hotspot:hover .hotspot-art { transform: translateY(-9px) scale(1.065); } }
+.hotspot:focus-visible .hotspot-art { transform: translateY(-9px) scale(1.065); }
 .hotspot.dragging { cursor: grabbing; z-index: 5; }
 .hotspot.dragging .hotspot-art { transform: translateY(-5px) scale(1.045); }
+
+.hotspot.lifted .hotspot-art {
+  transform: translateY(-12px) scale(1.12);
+  filter: drop-shadow(0 8px 4px #241a1444);
+  transition-duration: 140ms;
+}
 
 .hotspot.david { top: 50%; left: 30%; }
 .david .hotspot-art {

@@ -169,6 +169,7 @@
 .case-note.from-right { right: 0; }
 .case-guide-controls { display: none; }
 @container (max-width: 670px) {
+  .case-guide { touch-action: pan-y pinch-zoom; }
   .case-guide .case-device { width: min(75%, 265px); padding: min(1.5%, 6px); }
   .case-note { display: none; }
   .case-guide-controls { display: flex; align-items: flex-start; gap: 8px; margin-top: 38px; font-size: .9rem; line-height: 1.5; font-weight: 400; }

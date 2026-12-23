@@ -241,6 +241,7 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
     drag.x = x;
     drag.y = y;
     object.style.translate = x + 'px ' + y + 'px';
+    if (drag.touch) return;
     movePreview(object, { left: bounds.left + x, right: bounds.right + x,
       top: bounds.top + y, bottom: bounds.bottom + y },
       { x: drag.startX + x, y: drag.startY + y });
@@ -294,11 +295,17 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
     object.addEventListener('pointerleave', () => {
       if (!drag && hoverTarget === object) hidePreview();
     });
+    const canDrag = enableTouchHold(object, () => {
+      if (drag?.object !== object) return;
+      drag.moved = true;
+      object.classList.add('dragging');
+      hidePreview();
+    });
     object.addEventListener('pointerdown', event => {
       if (event.button !== 0 || drag) return;
       suppressedWidget = null;
       const bounds = object.getBoundingClientRect();
-      drag = { object, bounds, field: fieldElement.getBoundingClientRect(), id: event.pointerId,
+      drag = { object, bounds, touch: event.pointerType === 'touch', field: fieldElement.getBoundingClientRect(), id: event.pointerId,
         startX: event.clientX, startY: event.clientY, dx: 0, dy: 0, moved: false };
       object.setPointerCapture(event.pointerId);
     });
@@ -309,6 +316,7 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
         }
         return;
       }
+      if (!canDrag(event)) return;
       drag.dx = event.clientX - drag.startX;
       drag.dy = event.clientY - drag.startY;
       if (!drag.moved && Math.hypot(drag.dx, drag.dy) < 5) return;

@@ -18,6 +18,7 @@ function initializePrints(gallery) {
   }
 
   for (const print of prints) {
+    const canDrag = enableTouchHold(print, () => select(print));
     print.addEventListener('click', () => select(print));
     print.addEventListener('pointerdown', event => {
       if (!event.isPrimary || event.button !== 0 || drag) return;
@@ -25,7 +26,7 @@ function initializePrints(gallery) {
       drag = { id: event.pointerId, x: event.clientX - print.offsetLeft, y: event.clientY - print.offsetTop };
     });
     print.addEventListener('pointermove', event => {
-      if (drag?.id !== event.pointerId) return;
+      if (drag?.id !== event.pointerId || !canDrag(event)) return;
       if (!print.classList.contains('selected')) select(print);
       move(print, event.clientX - drag.x, event.clientY - drag.y);
     });

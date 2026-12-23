@@ -165,19 +165,36 @@ function renderGuide({src, label, points}) {
   const controls = makeCaseElement('div', null, 'case-guide-controls');
   const status = makeCaseElement('span');
   status.setAttribute('aria-live', 'polite');
+  function step(direction) {
+    current = (current + direction + notes.length) % notes.length;
+    draw();
+  }
   function button(label, symbol, direction) {
     const action = makeCaseElement('button');
     action.type = 'button';
     action.textContent = symbol;
     action.dataset.copyLabel = label;
-    action.onclick = () => {
-      current = (current + direction + notes.length) % notes.length;
-      draw();
-    };
+    action.onclick = () => step(direction);
     return action;
   }
   controls.append(button('Previous hint', '←', -1), status, button('Next hint', '→', 1));
   guide.append(controls);
+
+  let swipe;
+  guide.addEventListener('touchstart', event => {
+    swipe = controls.offsetWidth && event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  guide.addEventListener('touchcancel', () => { swipe = null; });
+  guide.addEventListener('touchend', event => {
+    if (!swipe) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - swipe.clientX;
+    const dy = end.clientY - swipe.clientY;
+    swipe = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    if (event.cancelable) event.preventDefault();
+    step(dx < 0 ? 1 : -1);
+  }, { passive: false });
 
   function draw() {
     const width = guide.clientWidth;
