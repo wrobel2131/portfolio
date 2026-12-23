@@ -33,7 +33,7 @@ const portfolioPreferences = (() => {
     'Focus': 'Obszar',
     'Software engineering': 'Inżynieria oprogramowania',
     'I’m a Java backend engineer with experience designing, building, and maintaining microservices for the financial sector.': 'Jako Java Backend Engineer projektuję, tworzę i utrzymuję mikroserwisy, głównie w sektorze finansowym.',
-    'I started my career writing code without AI assistance. Today, AI is part of my everyday workflow. In my spare time, I explore AI engineering through side projects, where I can experiment with new ways to build software.': 'Kiedy zaczynałem karierę, pisałem kod bez pomocy AI. Dziś korzystam z niej na co dzień. Po godzinach rozwijam własne projekty. Uczę się w ten sposób budować systemy oparte na AI i testuję nowe sposoby tworzenia oprogramowania.',
+    'I started my career writing code without AI assistance. Today, AI is part of my everyday workflow. In my spare time, I explore AI engineering through side projects, where I can experiment with new ways to build software.': 'Kiedy zaczynałem karierę, pisałem kod bez pomocy AI. Dziś korzystam z niej na co dzień. Po godzinach rozwijam własne projekty i eksperymentuję w nich z AI.',
     'Tech stack': 'Technologie',
     'Built, deployed, and maintained services in production.': 'Tworzyłem, wdrażałem i utrzymywałem usługi na produkcji.',
     'Set up monitoring dashboards and alerts for new and existing services.': 'Skonfigurowałem panele monitoringu i alerty dla nowych oraz istniejących usług.',
