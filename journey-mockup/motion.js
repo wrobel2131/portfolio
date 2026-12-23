@@ -125,6 +125,13 @@ function spreadWidgets(items, field, gap = 9) {
   return items;
 }
 
+function previewOffset(point, midX, midY) {
+  return {
+    offsetX: Math.max(-13, Math.min(13, (point.x - midX) * .28)),
+    offsetY: Math.max(-11, Math.min(11, (point.y - midY) * .28))
+  };
+}
+
 function installWidgetField(fieldElement, previews, reducedMotion, heading) {
   const panel = fieldElement.closest('.panel');
   const hotspots = [...fieldElement.querySelectorAll('.hotspot')];
@@ -173,8 +180,7 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
     const gap = 9;
     const midX = (target.left + target.right) / 2;
     const midY = (target.top + target.bottom) / 2;
-    const offsetX = Math.max(-13, Math.min(13, (point.x - midX) * .28));
-    const offsetY = Math.max(-11, Math.min(11, (point.y - midY) * .28));
+    const { offsetX, offsetY } = previewOffset(point, midX, midY);
     const options = [
       ['right', target.right + gap, midY - height / 2],
       ['left', target.left - width - gap, midY - height / 2],
@@ -241,7 +247,6 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
     drag.x = x;
     drag.y = y;
     object.style.translate = x + 'px ' + y + 'px';
-    if (drag.touch) return;
     movePreview(object, { left: bounds.left + x, right: bounds.right + x,
       top: bounds.top + y, bottom: bounds.bottom + y },
       { x: drag.startX + x, y: drag.startY + y });
@@ -299,13 +304,13 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
       if (drag?.object !== object) return;
       drag.moved = true;
       object.classList.add('dragging');
-      hidePreview();
+      showCenteredPreview();
     });
     object.addEventListener('pointerdown', event => {
       if (event.button !== 0 || drag) return;
       suppressedWidget = null;
       const bounds = object.getBoundingClientRect();
-      drag = { object, bounds, touch: event.pointerType === 'touch', field: fieldElement.getBoundingClientRect(), id: event.pointerId,
+      drag = { object, bounds, field: fieldElement.getBoundingClientRect(), id: event.pointerId,
         startX: event.clientX, startY: event.clientY, dx: 0, dy: 0, moved: false };
       object.setPointerCapture(event.pointerId);
     });

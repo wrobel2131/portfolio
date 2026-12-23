@@ -114,7 +114,7 @@
 .fetch-yard.busy .fetch-hint { opacity: 0; }
 
 .career > li { position: relative; }
-.company, .close-preview { padding: 0; border: 0; background: transparent; letter-spacing: inherit; }
+.company { padding: 0; border: 0; background: transparent; letter-spacing: inherit; }
 /* Extend the same button over the logo without adding a second tab stop. */
 .company::before {
   content: ""; position: absolute; left: 0; top: clamp(12px, 1.8vw, 20px);
@@ -128,6 +128,12 @@
 }
 .company-preview ul { padding-left: 1.2em; margin: 12px 0 16px; }
 .company-preview li + li { margin-top: 7px; }
-.close-preview { float: right; font-size: 24px; line-height: 32px; width: 32px; margin: -6px -6px 0 0; }
-.company-stack { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: no-preference) {
+  .company-preview.visible { transition: translate 180ms ease-out; }
+}
+.stack-title {
+  display: block; padding-top: 12px; margin-bottom: 10px;
+  border-top: 1px solid var(--line); font: 700 13px var(--mono);
+}
+.company-stack { display: flex; flex-wrap: wrap; gap: 10px; }
 .company-stack img { object-fit: contain; background: white; border-radius: 4px; padding: 2px; }

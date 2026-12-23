@@ -24,6 +24,7 @@ function initializeCareer(panel) {
     active.setAttribute('aria-expanded', 'false');
     card.classList.remove('visible');
     card.hidePopover();
+    card.style.translate = '';
     active = card = null;
     pinned = false;
   }
@@ -44,7 +45,7 @@ function initializeCareer(panel) {
 
   for (const button of panel.querySelectorAll('.company')) {
     const preview = document.getElementById(button.getAttribute('aria-controls'));
-    preview.tabIndex = -1;
+    preview.tabIndex = 0;
     button.addEventListener('pointerenter', event => {
       if (!pinned && event.pointerType !== 'touch') show(button);
     });
@@ -53,7 +54,13 @@ function initializeCareer(panel) {
       if (active === button && pinned) close();
       else show(button, true);
     });
-    preview.querySelector('button').addEventListener('click', () => close(true));
+    button.addEventListener('pointermove', event => {
+      if (pinned || active !== button || event.pointerType === 'touch') return;
+      const logo = button.closest('li').querySelector('.organization-logo').getBoundingClientRect();
+      const name = button.getBoundingClientRect();
+      const { offsetX, offsetY } = previewOffset(event, (logo.left + name.right) / 2, (logo.top + logo.bottom) / 2);
+      card.style.translate = offsetX + 'px ' + offsetY + 'px';
+    });
     preview.addEventListener('pointerenter', () => clearTimeout(timer));
     for (const node of [button, preview]) {
       node.addEventListener('pointerleave', () => {
