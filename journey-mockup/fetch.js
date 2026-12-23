@@ -82,7 +82,8 @@ function fetchFlightPoint(path, time, lift = true) {
 
 function initializeFetch(panel) {
   const yard = panel.querySelector('.fetch-yard');
-  const article = panel.querySelector('.personal-article');
+  const personal = panel.querySelector('.about-personal');
+  const story = panel.querySelector('.about-story');
   const toolbar = panel.querySelector('.project-bar');
   const player = panel.querySelector('.fetch-player');
   const dog = panel.querySelector('.fetch-dog');
@@ -161,10 +162,13 @@ function initializeFetch(panel) {
   }
 
   function layout() {
-    const compact = article.clientWidth < 570;
-    const gutter = (yard.clientWidth - article.clientWidth) / 2;
-    handler = { x: gutter + article.clientWidth * (compact ? .74 : .77),
-      y: panel.querySelector('.about-header').offsetTop + (compact ? 114 : 162) };
+    const compact = matchMedia('(max-width: 850px)').matches;
+    const bounds = (compact ? personal : story).getBoundingClientRect();
+    const world = yard.getBoundingClientRect();
+    handler = {
+      x: bounds.left - world.left + bounds.width * (compact ? .36 : .32),
+      y: bounds.bottom - world.top - 22,
+    };
     home = { x: Math.min(yard.clientWidth - dog.offsetWidth / 2 - 9, handler.x + (compact ? 60 : 94)), y: handler.y + 13 };
     place(player, handler.x - player.offsetWidth / 2, handler.y - player.offsetHeight);
     if (mode === 'ready') ready(status.dataset.copy || status.textContent);
@@ -349,36 +353,19 @@ function initializeFetch(panel) {
     aimAt(limit(target.x + direction[0], target.y + direction[1]));
   });
 
-  new ResizeObserver(() => {
+  const observer = new ResizeObserver(() => {
     aim.width = Math.max(1, Math.round(yard.clientWidth / 4));
     aim.height = Math.max(1, Math.round(yard.clientHeight / 4));
     layout();
     drawAim();
-  }).observe(yard);
+  });
+  observer.observe(yard);
+  observer.observe(story);
+  observer.observe(personal);
   layout();
   setInterval(() => {
     if (panel.inert || mode !== 'ready' || reducedMotion.matches) return;
     looking = !looking;
     dogAt(home, -1, looking ? sprites.watch : sprites.sit);
   }, 920);
-
-  const photos = panel.querySelector('.about-photos');
-  photos.addEventListener('pointermove', event => {
-    if (event.pointerType === 'touch' || reducedMotion.matches) return;
-    const bounds = photos.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width;
-    const y = (event.clientY - bounds.top) / bounds.height - .5;
-    [...photos.children].forEach((photo, index) => {
-      const direction = index === 0 ? -1 : 1;
-      const proximity = index === 0 ? 1 - x : x;
-      photo.style.setProperty('--photo-x', direction * (4 + 8 * proximity) + 'px');
-      photo.style.setProperty('--photo-y', y * 7 * proximity + 'px');
-    });
-  });
-  photos.addEventListener('pointerleave', () => {
-    for (const photo of photos.children) {
-      photo.style.removeProperty('--photo-x');
-      photo.style.removeProperty('--photo-y');
-    }
-  });
 }

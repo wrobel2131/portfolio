@@ -231,14 +231,6 @@
       <header class="about-header">
         <h2 tabindex="-1" id="about-title" data-copy="About me.">About me.</h2>
       </header>
-      <div class="fetch-yard">
-        <canvas class="fetch-aim" aria-hidden="true"></canvas>
-        <img class="fetch-player" src="widgets/fetch-david-idle.png" alt="" draggable="false">
-        <img class="fetch-dog" src="widgets/fetch-dog-sit-chunky.png" alt="" draggable="false">
-        <span class="fetch-hint" id="fetch-instructions" data-copy="Drag the ball to play">Drag the ball to play</span>
-        <button class="fetch-ball" type="button" aria-label="Throw the tennis ball" data-copy-label="Throw the tennis ball" aria-describedby="fetch-instructions"></button>
-      </div>
-      <p class="fetch-status" role="status" data-copy="Ready to fetch.">Ready to fetch.</p>
       <div class="about-content">
         <div class="about-overview">
           <figure class="about-portrait">
@@ -294,13 +286,23 @@
           </div>
         </div>
         <section class="about-personal" aria-labelledby="outside-title">
-          <h3 id="outside-title" data-copy="Away from the desk">Away from the desk</h3>
-          <p data-copy="After work, you’ll usually find me at the gym or out with my dog. My goal for 2026 was to bench press 180 kg. I got it on December 21, which felt like a pretty good way to wrap up the year.">After work, you’ll usually find me at the gym or out with my dog. My goal for 2026 was to bench press 180 kg. I got it on December 21, which felt like a pretty good way to wrap up the year.</p>
-          <p data-copy="Riri, my Rottweiler, just turned two. She loves training, chasing her ball, and belly rubs.">Riri, my Rottweiler, just turned two. She loves training, chasing her ball, and belly rubs.</p>
+          <div class="about-story">
+            <h3 id="outside-title" data-copy="Away from the desk">Away from the desk</h3>
+            <p data-copy="After work, you’ll usually find me at the gym or out with my dog. My goal for 2026 was to bench press 180 kg. I got it on December 21, which felt like a pretty good way to wrap up the year.">After work, you’ll usually find me at the gym or out with my dog. My goal for 2026 was to bench press 180 kg. I got it on December 21, which felt like a pretty good way to wrap up the year.</p>
+            <p data-copy="Riri, my Rottweiler, just turned two. She loves training, chasing her ball, and belly rubs.">Riri, my Rottweiler, just turned two. She loves training, chasing her ball, and belly rubs.</p>
+          </div>
           <div class="about-photos">
             <figure class="photo-print"><img src="david-portrait.jpg" alt="Dawid wearing sunglasses and a white T-shirt" data-copy-alt="Dawid wearing sunglasses and a white T-shirt" width="505" height="650"></figure>
             <figure class="photo-print"><img src="david-and-dog.jpg" alt="Dawid and his Rottweiler taking a break by a park bench" data-copy-alt="Dawid and his Rottweiler taking a break by a park bench" width="800" height="1067"></figure>
           </div>
+          <div class="fetch-yard">
+            <canvas class="fetch-aim" aria-hidden="true"></canvas>
+            <img class="fetch-player" src="widgets/fetch-david-idle.png" alt="" draggable="false">
+            <img class="fetch-dog" src="widgets/fetch-dog-sit-chunky.png" alt="" draggable="false">
+            <span class="fetch-hint" id="fetch-instructions" data-copy="Drag the ball to play">Drag the ball to play</span>
+            <button class="fetch-ball" type="button" aria-label="Throw the tennis ball" data-copy-label="Throw the tennis ball" aria-describedby="fetch-instructions"></button>
+          </div>
+          <p class="fetch-status" role="status" data-copy="Ready to fetch.">Ready to fetch.</p>
         </section>
       </div>
     </article>
