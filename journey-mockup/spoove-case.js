@@ -220,6 +220,31 @@ const spooveProject = {
         ],
       },
     }, {
+      title: spooveCopy('Edit your profile', 'Edycja profilu'),
+      guide: {
+        ...spooveScreen('edit-photos', 'Profile completion and photo editor', 'Kompletność profilu i edycja zdjęć'),
+        points: [
+          { x: 9, y: 12, text: spooveCopy('Back to your profile.', 'Wróć do profilu.') },
+          { x: 89, y: 12, text: spooveCopy('Save your changes.', 'Zapisz zmiany.') },
+          { x: 17, y: 22, text: spooveCopy('Check what’s missing from your profile.', 'Sprawdź, czego brakuje w profilu.') },
+          { x: 82, y: 47, darkTarget: true, text: spooveCopy('Drag photos to reorder them. The first is your cover.', 'Przeciągaj zdjęcia, żeby zmienić kolejność. Pierwsze jest zdjęciem głównym.') },
+          { x: 20, y: 70, text: spooveCopy('Add a photo in an empty slot.', 'Dodaj zdjęcie w wolnym miejscu.') },
+        ],
+      },
+    }, {
+      title: spooveCopy('Training and bio', 'Trening i opis'),
+      guide: {
+        ...spooveScreen('edit-details', 'Profile details, training preferences and bio', 'Dane profilu, preferencje treningowe i opis'),
+        points: [
+          { x: 7, y: 30, text: spooveCopy('Name, birth date and gender are read-only.', 'Imię, data urodzenia i płeć są tylko do odczytu.') },
+          { x: 88, y: 49.7, text: spooveCopy('Choose what you’re looking for.', 'Wybierz, jakiej znajomości szukasz.') },
+          { x: 7, y: 61.2, text: spooveCopy('Pick your main sport.', 'Wybierz główną dyscyplinę.') },
+          { x: 91, y: 68, text: spooveCopy('Set your level, weekly frequency and time of day.', 'Ustaw poziom, liczbę treningów w tygodniu i porę dnia.') },
+          { x: 7, y: 74.6, text: spooveCopy('Add other sports you enjoy.', 'Dodaj inne dyscypliny.') },
+          { x: 89, y: 91, text: spooveCopy('Write a short bio of up to 220 characters.', 'Napisz o sobie w maksymalnie 220 znakach.') },
+        ],
+      },
+    }, {
       title: spooveCopy('Settings', 'Ustawienia'),
       guide: {
         ...spooveScreen('settings', 'Settings menu', 'Menu ustawień'),
@@ -227,7 +252,10 @@ const spooveProject = {
           { x: 10, y: 25, text: spooveCopy('Manage Elite, language and theme.', 'Zarządzaj Elite, językiem i motywem.') },
           { x: 84, y: 38, text: spooveCopy('Change notification preferences.', 'Dostosuj powiadomienia.') },
           { x: 10, y: 46, text: spooveCopy('Review privacy settings.', 'Sprawdź ustawienia prywatności.') },
+          { x: 10, y: 59, text: spooveCopy('Choose a topic and contact support.', 'Wybierz temat i napisz do pomocy technicznej.') },
+          { x: 90, y: 67, text: spooveCopy('Read the terms and privacy policy.', 'Otwórz regulamin i politykę prywatności.') },
           { x: 85, y: 80, text: spooveCopy('Sign out on this device.', 'Wyloguj się na tym urządzeniu.') },
+          { x: 87, y: 89.5, text: spooveCopy('See Elite benefits and pricing.', 'Sprawdź korzyści i ceny Elite.') },
         ],
       },
     }],
@@ -268,6 +296,7 @@ const spooveProject = {
     ],
     photos: [
       spooveScreen('reference', 'Local API test panel', 'Lokalny panel do testowania API'),
+      spooveScreen('reference-session', 'API panel after sign-in · Simulated local session and responses', 'Panel API po zalogowaniu · Symulowana sesja lokalna i odpowiedzi serwera'),
     ],
   }, {
     id: 'website',
