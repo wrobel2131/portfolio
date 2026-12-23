@@ -1,5 +1,17 @@
+/* Animate the palette once so inherited text and directly styled labels stay in sync. */
+@property --paper { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --surface { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --surface-raised { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --subtle { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --identity { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --frame-ink { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --pixel-shadow { syntax: "<color>"; inherits: true; initial-value: transparent; }
+
 :root {
   color-scheme: light;
+  --theme-duration: 140ms;
   --paper: #f7f7f5;
   --surface: #ffffff;
   --surface-raised: #e9e9e7;
@@ -84,7 +96,7 @@ body { background: var(--paper); color: var(--ink); }
   width: calc(50% - 2px); z-index: -1;
   background: var(--ink); border-radius: 999px;
   transform: translateX(var(--language-thumb, 0%));
-  transition: transform 230ms cubic-bezier(.2,.8,.2,1), background-color 240ms;
+  transition: transform 230ms cubic-bezier(.2,.8,.2,1);
 }
 [lang='pl'] .language-switch { --language-thumb: 100%; }
 .language-switch.dragging::before { transition-duration: 0s; }
@@ -96,7 +108,7 @@ body { background: var(--paper); color: var(--ink); }
 }
 .language-switch button {
   min-width: 31px; padding: 4px; border-radius: 999px;
-  transition: color 170ms, scale 170ms;
+  transition: scale 170ms;
 }
 .language-switch button[aria-pressed='true'] { color: var(--surface); }
 .language-switch.dragging button { color: var(--ink); }
@@ -106,29 +118,26 @@ body { background: var(--paper); color: var(--ink); }
 .theme-switch {
   width: 34px; min-height: 34px; border-radius: 50%; border: 1px solid var(--line);
   display: grid; place-items: center; background: var(--surface);
-  font-size: 19px; transition: background-color 300ms, border-color 300ms, scale 180ms;
+  font-size: 19px; transition: scale 180ms;
 }
 .theme-switch:hover { scale: 1.07; }
 .theme-light, .theme-dark {
-  grid-area: 1 / 1; transition: opacity 270ms ease, transform 330ms cubic-bezier(.18,.8,.26,1);
+  grid-area: 1 / 1; transition: opacity var(--theme-duration) ease-out, transform var(--theme-duration) ease-out;
 }
 .theme-light { opacity: 0; transform: rotate(-22deg) scale(.72); }
 .theme-dark { opacity: 1; transform: rotate(0) scale(1); }
 [data-theme='dark'] .theme-light { opacity: 1; transform: rotate(0) scale(1); }
 [data-theme='dark'] .theme-dark { opacity: 0; transform: rotate(22deg) scale(.72); }
 @media (prefers-reduced-motion: no-preference) {
-  body, .viewport, .track::before, .home, .project, .project-bar, .project .cover,
-  .project .sample, .project-preview, .project-preview .preview-screen, .portrait-preview,
-  .contact-preview, .fetch-hint, .fetch-hint::after, .language-switch, .site-settings {
-    transition: background-color 320ms ease, color 290ms ease, border-color 320ms ease, box-shadow 320ms ease;
+  :root {
+    transition-property: --paper, --surface, --surface-raised, --ink, --subtle,
+      --line, --identity, --frame-ink, --pixel-shadow;
+    transition-duration: var(--theme-duration);
+    transition-timing-function: ease-out;
   }
-  .hero h1, .hero p, .hero .greeting-name, .home-projects h2, .hotspot strong,
-  .preview-caption, .preview-caption span, .contact-preview span, .project .sample-row span:last-child {
-    transition: color 290ms ease;
-  }
-  .hover-preview, .hover-preview.visible {
-    transition: opacity 180ms, visibility 180ms, background-color 320ms ease,
-      color 290ms ease, border-color 320ms ease, box-shadow 320ms ease;
+  /* Project backgrounds switch between two fixed brand colours. */
+  .project.project-case, .project-case .project-bar, .case-comparison {
+    transition: background-color var(--theme-duration) ease-out;
   }
 }
 .project-bar { padding-right: calc(max(12px, (100% - 1120px) / 2) + 115px); }
