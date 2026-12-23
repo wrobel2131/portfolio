@@ -62,13 +62,6 @@
 .about-layout h3 { margin: 0 0 10px }
 .about-layout p { color: var(--subtle); line-height: 1.55 }
 .about-layout picture img { max-width: 100%; image-rendering: pixelated }
-.contact-list { padding: 0; list-style: none }
-.contact-list li {
-  border-top: 1px solid var(--line); padding: 20px 0; display: flex; justify-content: space-between;
-  align-items: center; gap: 10px;
-}
-.contact-list strong { font-size: clamp(19px, 3.2vw, 34px) }
-.contact-list span { color: var(--subtle); font-size: 12px }
 
 @media (max-width: 650px) {
   .about-layout { grid-template-columns: 1fr }

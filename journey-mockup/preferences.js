@@ -5,7 +5,7 @@ const portfolioPreferences = (() => {
     'Dark mode': 'Tryb ciemny',
     'Loading portfolio': 'Ładowanie portfolio',
     'Hi, I’m': 'Cześć, tu',
-    'Hi, I’m David.': 'Cześć, tu David.',
+    'Hi, I’m Dawid.': 'Cześć, tu Dawid.',
     'I’m a software engineer.': 'Jestem inżynierem oprogramowania.',
     'About and contact': 'O mnie i kontakt',
     'About me': 'O mnie',
@@ -13,9 +13,9 @@ const portfolioPreferences = (() => {
     'Contact': 'Kontakt',
     'My Projects': 'Moje projekty',
     'Projects': 'Projekty',
-    'Meet David': 'Poznaj Davida',
+    'Meet Dawid': 'Poznaj Dawida',
     'Get in touch': 'Skontaktuj się',
-    'Email · LinkedIn · Socials': 'E-mail · LinkedIn · Media społecznościowe',
+    'Email · LinkedIn · GitHub · Instagram': 'E-mail · LinkedIn · GitHub · Instagram',
     '← Home': '← Strona główna',
     'Contact ↗': 'Kontakt ↗',
     'About me ↗': 'O mnie ↗',
@@ -25,16 +25,26 @@ const portfolioPreferences = (() => {
     'What comes next': 'Co dalej',
     'Project type': 'Typ projektu',
     'Focus': 'Obszar',
-    'Software engineering': 'Inżynieria oprogramowania',
-    'July 2022 – December 2024': 'Lipiec 2022 – grudzień 2024',
-    'January – December 2025': 'Styczeń – grudzień 2025',
-    'Present · Backend software engineer': 'Obecnie · Inżynier backendu',
+    'Experience': 'Doświadczenie',
+    'Warsaw · Remote': 'Warszawa · Praca zdalna',
+    'Kraków · Hybrid': 'Kraków · Praca hybrydowa',
+    'January 2026 – present': 'Styczeń 2026 – obecnie',
+    'January 2025 – January 2026': 'Styczeń 2025 – styczeń 2026',
+    'Full Stack Developer': 'Programista Full Stack',
+    'September 2022 – January 2025': 'Wrzesień 2022 – styczeń 2025',
+    'IT Intern': 'Stażysta w dziale IT',
+    'July – September 2022': 'Lipiec – wrzesień 2022',
+    'Education': 'Wykształcenie',
+    'Cracow University of Technology': 'Politechnika Krakowska im. Tadeusza Kościuszki',
+    'Engineering degree in Computer Science · 2019–2023': 'Inżynier, informatyka · 2019–2023',
     'Away from the desk': 'Poza pracą',
-    'My bench press is 180 kg. On walks with my Rottweiler, the tennis ball usually comes with us.':
-      'Wyciskam 180 kg na ławce. Na spacery z moim rottweilerem zwykle zabieramy piłkę tenisową.',
-    'Portrait of David': 'Portret Davida',
-    'David wearing sunglasses and a white T-shirt': 'David w okularach przeciwsłonecznych i białym T-shircie',
-    'David and his Rottweiler taking a break by a park bench': 'David i jego rottweiler odpoczywają przy ławce w parku',
+    'After work, you’ll usually find me at the gym or out with my dog. My goal for 2026 was to bench press 180 kg. I got it on December 21, which felt like a pretty good way to wrap up the year.':
+      'Po pracy najczęściej można mnie znaleźć na siłowni albo na spacerze z psem. Na 2026 rok postawiłem sobie za cel wycisnąć 180 kg na ławce. Udało się 21 grudnia. Całkiem fajny sposób na zakończenie roku.',
+    'Riri, my Rottweiler, just turned two. She loves training, chasing her ball, and belly rubs.':
+      'Moja rottweilerka Riri skończyła właśnie dwa lata. Uwielbia treningi, gonienie za piłką i głaskanie po brzuchu.',
+    'Portrait of Dawid': 'Portret Dawida',
+    'Dawid wearing sunglasses and a white T-shirt': 'Dawid w okularach przeciwsłonecznych i białym T-shircie',
+    'Dawid and his Rottweiler taking a break by a park bench': 'Dawid i jego rottweiler odpoczywają przy ławce w parku',
     'Drag the ball to play': 'Przeciągnij piłkę, żeby się pobawić',
     'Throw the tennis ball': 'Rzuć piłkę tenisową',
     'Ready to fetch.': 'Gotowy do aportowania.',
@@ -43,10 +53,7 @@ const portfolioPreferences = (() => {
     'Drag to aim, then release.': 'Przeciągnij, żeby wycelować, i puść.',
     'Say hello.': 'Napisz do mnie.',
     'Email': 'E-mail',
-    'Address to add': 'Adres do uzupełnienia',
-    'Profile to add': 'Profil do uzupełnienia',
-    'Profiles to add': 'Profile do uzupełnienia',
-    'Socials': 'Media społecznościowe',
+    'Open your email app': 'Otwórz aplikację pocztową',
     'Training tracker': 'Dziennik treningowy',
     'Example · In progress': 'Przykład · W trakcie',
     'A lifting journal for logging sets and spotting progress over time.':
@@ -118,7 +125,7 @@ const portfolioPreferences = (() => {
 
   function renderLanguage() {
     root.lang = language;
-    document.title = translate('Hi, I’m David.');
+    document.title = translate('Hi, I’m Dawid.');
     for (const node of document.querySelectorAll('[data-copy]')) node.textContent = translate(node.dataset.copy);
     for (const node of document.querySelectorAll('[data-copy-label]')) node.setAttribute('aria-label', translate(node.dataset.copyLabel));
     for (const node of document.querySelectorAll('[data-copy-alt]')) node.alt = translate(node.dataset.copyAlt);
@@ -163,7 +170,7 @@ const portfolioPreferences = (() => {
         length = 0;
         typingTimer = setTimeout(step, 80);
       } else {
-        typingTimer = setTimeout(finishGreeting, 750);
+        typingTimer = setTimeout(finishGreeting, 2250);
       }
     }
     step();

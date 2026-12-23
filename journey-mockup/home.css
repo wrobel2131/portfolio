@@ -231,3 +231,44 @@
 }
 .hotspot-art img, .hotspot-art canvas { position: absolute; inset: 0; }
 .home .previews { z-index: 2; }
+
+.contact-panel {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+}
+.contact-panel .project-bar { flex: none; z-index: 7; }
+.contact-panel .personal-article {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  width: 100%;
+  min-height: 340px;
+}
+.contact-panel .personal-article > h2 {
+  font-size: clamp(38px, 8.5cqw, 108px);
+  margin-bottom: .28em;
+  margin-inline: max(18px, calc((100% - 1120px) / 2));
+  width: fit-content;
+}
+.contact-field, .contact-links, .contact-previews { position: absolute; inset: 0; }
+.contact-field { pointer-events: none; }
+.contact-previews { z-index: 6; pointer-events: none; }
+.contact-link { text-decoration: none; }
+.contact-link strong { font-size: clamp(12px, 1.65cqw, 18px); }
+.contact-link .hotspot-art {
+  width: clamp(64px, 11cqw, 142px);
+  height: clamp(64px, 11cqw, 142px);
+}
+.contact-link[data-widget="email"] { left: 16%; top: 61%; }
+.contact-link[data-widget="linkedin"] { left: 38%; top: 51%; }
+.contact-link[data-widget="github"] { left: 62%; top: 68%; }
+.contact-link[data-widget="instagram"] { left: 84%; top: 54%; }
+.contact-previews .contact-preview { width: max-content; max-width: calc(100% - 24px); }
+.contact-previews .contact-preview span { overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  .contact-link[data-widget="email"] { left: 27%; top: 45%; }
+  .contact-link[data-widget="linkedin"] { left: 72%; top: 41%; }
+  .contact-link[data-widget="github"] { left: 29%; top: 80%; }
+  .contact-link[data-widget="instagram"] { left: 74%; top: 76%; }
+}

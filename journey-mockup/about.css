@@ -16,7 +16,7 @@
   align-items: start;
 }
 .about-portrait { margin: 0; width: 100%; }
-.about-content .about-engineering h3 { font-size: clamp(24px, 4vw, 54px); }
+.about-content .about-background h3 { font-size: clamp(24px, 4vw, 54px); }
 .about-portrait img { display: block; width: 100%; height: auto; }
 .about-content h3 {
   font-size: clamp(28px, 4.8vw, 57px); letter-spacing: -.075em; line-height: 1; margin: 0 0 20px;
@@ -24,12 +24,18 @@
 .about-content h4 { font-size: clamp(18px, 2.4vw, 30px); letter-spacing: -.045em; margin: 0; }
 .about-content p { color: var(--subtle); line-height: 1.55; }
 .career { list-style: none; margin: 0; padding: 0; max-width: 780px; }
-.career li {
-  padding: clamp(13px, 2vw, 23px) 0; border-top: 1px solid #aeb8a4;
-  display: grid; align-items: baseline; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px;
+.career li, .education-entry {
+  padding: clamp(12px, 1.8vw, 20px) 0; border-top: 1px solid var(--line);
+  display: grid; align-items: start; grid-template-columns: auto minmax(0, 1fr); gap: 12px;
 }
-.career li:last-child { border-bottom: 1px solid #aeb8a4; }
-.career p { margin: 0; font-size: clamp(11px, 1.45vw, 16px); overflow-wrap: anywhere; }
+.career li:last-child, .education-entry { border-bottom: 1px solid var(--line); }
+.organization-logo { display: block; width: clamp(36px, 5vw, 48px); height: auto; border-radius: 4px; background: #fff; }
+.organization-details h4 { font-size: clamp(15px, 1.8vw, 23px); overflow-wrap: anywhere; }
+.organization-details p { margin: 0; font-size: clamp(11px, 1.45vw, 15px); overflow-wrap: anywhere; }
+.career-roles { display: grid; gap: 8px; margin-top: 7px; }
+.career-roles strong { color: var(--ink); }
+.career-roles span { display: block; }
+.about-education { margin-top: clamp(24px, 4vw, 48px); }
 .about-personal > p { max-width: 62ch; }
 .about-photos {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start;
@@ -73,7 +79,6 @@
   .about-overview { grid-template-columns: minmax(0, 1fr); }
   .about-portrait { width: min(100%, var(--portrait-width)); }
   .about-header h2 { font-size: clamp(36px, 10vw, 62px); }
-  .career li { grid-template-columns: minmax(0, 1fr); }
   .about-photos { padding-inline: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

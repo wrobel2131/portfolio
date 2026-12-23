@@ -124,3 +124,263 @@ function spreadWidgets(items, field, gap = 9) {
   }
   return items;
 }
+
+function installWidgetField(fieldElement, previews, reducedMotion, heading) {
+  const panel = fieldElement.closest('.panel');
+  const hotspots = [...fieldElement.querySelectorAll('.hotspot')];
+  let hoverTarget;
+  let previewState;
+  let previewFrame = 0;
+
+  function hidePreview() {
+    hoverTarget = null;
+    previewState?.element.classList.remove('visible');
+    previewState = null;
+    cancelAnimationFrame(previewFrame);
+    previewFrame = 0;
+  }
+
+  function paintPreview(time) {
+    previewFrame = 0;
+    const state = previewState;
+    if (!state) return;
+    const step = state.time ? Math.min(time - state.time, 34) : 16;
+    const distance = Math.hypot(state.toX - state.x, state.toY - state.y);
+    const blend = distance < .15 || reducedMotion.matches ? 1 : 1 - Math.exp(-step / 63);
+    state.x += (state.toX - state.x) * blend;
+    state.y += (state.toY - state.y) * blend;
+    state.element.style.translate = state.x + 'px ' + state.y + 'px';
+    if (blend < 1) {
+      state.time = time;
+      previewFrame = requestAnimationFrame(paintPreview);
+    } else state.time = 0;
+  }
+
+  function movePreview(widget, target, point) {
+    if (panel.inert) return;
+    const fresh = previewState?.widget !== widget;
+    if (fresh) {
+      hidePreview();
+      const element = [...previews.children].find(card => card.dataset.preview === (widget.dataset.widget || widget.dataset.go));
+      if (!element) return;
+      previewState = { widget, element, field: fieldElement.getBoundingClientRect(),
+        heading: heading?.getBoundingClientRect(), width: element.offsetWidth, height: element.offsetHeight,
+        neighbors: hotspots.filter(item => item !== widget).map(item => item.getBoundingClientRect()), time: 0 };
+    }
+    const state = previewState;
+    const { field, heading: headingBounds, width, height, neighbors } = state;
+    const inset = 9;
+    const gap = 9;
+    const midX = (target.left + target.right) / 2;
+    const midY = (target.top + target.bottom) / 2;
+    const offsetX = Math.max(-13, Math.min(13, (point.x - midX) * .28));
+    const offsetY = Math.max(-11, Math.min(11, (point.y - midY) * .28));
+    const options = [
+      ['right', target.right + gap, midY - height / 2],
+      ['left', target.left - width - gap, midY - height / 2],
+      ['above', midX - width / 2, target.top - height - gap],
+      ['below', midX - width / 2, target.bottom + gap],
+    ];
+    let best;
+    let current;
+    let preferred;
+    const preferredSide = widget.dataset.previewSide || 'above';
+    for (const [side, left, top] of options) {
+      const proposedX = left + offsetX;
+      const proposedY = top + offsetY;
+      const x = Math.max(field.left + inset, Math.min(field.right - width - inset, proposedX));
+      const y = Math.max(field.top + inset, Math.min(field.bottom - height - inset, proposedY));
+      const rect = { left: x, right: x + width, top: y, bottom: y + height };
+      const primaryShift = side === 'right' || side === 'left' ? Math.abs(x - proposedX) : Math.abs(y - proposedY);
+      const headingCover = headingBounds ? intersectionArea(rect, headingBounds) : 0;
+      const widgetCover = intersectionArea(rect, target);
+      const obstruction = headingCover * .035 + widgetCover * .07;
+      const crowding = neighbors.reduce((total, item) => total + intersectionArea(rect, item), 0);
+      const score = primaryShift * 2 + obstruction + crowding * .002 + Math.hypot(x + width / 2 - midX, y + height / 2 - midY) * .12;
+      const candidate = { side, x, y, score, primaryShift, headingCover };
+      if (side === state.side) current = candidate;
+      if (side === preferredSide && primaryShift < 12 && headingCover < 250 && widgetCover === 0) {
+        preferred = candidate;
+      }
+      if (!best || score < best.score) best = candidate;
+    }
+    if (fresh && preferred) best = preferred;
+    // Hold on to the chosen side through small movements and borderline fits.
+    if (current && ((current.primaryShift < 23 && current.headingCover < 700) || current.score < best.score + 34)) best = current;
+    state.side = best.side;
+    state.toX = best.x - field.left;
+    state.toY = best.y - field.top;
+    if (fresh) {
+      state.x = state.toX;
+      state.y = state.toY;
+      state.element.dataset.enterFrom = best.side;
+      state.element.style.translate = state.x + 'px ' + state.y + 'px';
+      state.element.classList.add('visible');
+    } else if (reducedMotion.matches) {
+      paintPreview(0);
+    } else if (!previewFrame) previewFrame = requestAnimationFrame(paintPreview);
+    hoverTarget = widget;
+  }
+
+  let drag;
+  let queuedFrame = 0;
+  let suppressedWidget;
+  let suppressUntil = 0;
+
+  function intersectionArea(a, b) {
+    return Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left)) *
+      Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+  }
+
+  function applyDrag() {
+    queuedFrame = 0;
+    if (!drag?.moved) return;
+    const { object, bounds, field, dx, dy } = drag;
+    const x = Math.max(field.left - bounds.left, Math.min(field.right - bounds.right, dx));
+    const y = Math.max(field.top - bounds.top, Math.min(field.bottom - bounds.bottom, dy));
+    drag.x = x;
+    drag.y = y;
+    object.style.translate = x + 'px ' + y + 'px';
+    movePreview(object, { left: bounds.left + x, right: bounds.right + x,
+      top: bounds.top + y, bottom: bounds.bottom + y },
+      { x: drag.startX + x, y: drag.startY + y });
+  }
+
+  function settleWidget(object, field, bounds, dx, dy) {
+    const left = Math.max(field.left, Math.min(field.right - bounds.width, bounds.left + dx));
+    const top = Math.max(field.top, Math.min(field.bottom - bounds.height, bounds.top + dy));
+    const previous = hotspots.map(widget => ({ widget, rect: widget.getBoundingClientRect() }));
+    const starts = previous.map(({ widget, rect }) => ({
+      widget, width: rect.width, height: rect.height,
+      x: widget === object ? left : rect.left,
+      y: widget === object ? top : rect.top,
+    }));
+    const spread = spreadWidgets(starts, field);
+    spread.forEach(({ widget, x, y, width, height }, index) => {
+      const old = previous[index].rect;
+      if (widget !== object && Math.hypot(x - old.left, y - old.top) < .1) return;
+      // Keep each button in its original navigation group. Position it relative
+      // to that group, even when its visual position ends up outside the group.
+      const parent = widget.closest('.hotspots').getBoundingClientRect();
+      widget.style.left = 100 * (x - parent.left + width / 2) / parent.width + '%';
+      widget.style.top = 100 * (y - parent.top + height / 2) / parent.height + '%';
+      const shiftX = old.left - x, shiftY = old.top - y;
+      if (!reducedMotion.matches && Math.hypot(shiftX, shiftY) >= 1) {
+        widget.animate([
+          { translate: shiftX + 'px ' + shiftY + 'px' },
+          { translate: (-shiftX * .065) + 'px ' + (-shiftY * .065) + 'px', offset: .78 },
+          { translate: '0px 0px' },
+        ], { duration: 330, easing: 'cubic-bezier(.2,.7,.25,1)' });
+      }
+    });
+  }
+
+  for (const object of hotspots) {
+    if (object.matches('a')) object.addEventListener('focus', () => {
+      if (!object.matches(':focus-visible')) return;
+      const bounds = object.getBoundingClientRect();
+      movePreview(object, bounds, { x: (bounds.left + bounds.right) / 2, y: (bounds.top + bounds.bottom) / 2 });
+    });
+    object.addEventListener('blur', () => {
+      if (!drag && hoverTarget === object) hidePreview();
+    });
+    object.addEventListener('pointerenter', event => {
+      if (drag || event.pointerType === 'touch') return;
+      movePreview(object, object.getBoundingClientRect(), { x: event.clientX, y: event.clientY });
+    });
+    object.addEventListener('pointerleave', () => {
+      if (!drag && hoverTarget === object) hidePreview();
+    });
+    object.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || drag) return;
+      suppressedWidget = null;
+      const bounds = object.getBoundingClientRect();
+      drag = { object, bounds, field: fieldElement.getBoundingClientRect(), id: event.pointerId,
+        startX: event.clientX, startY: event.clientY, dx: 0, dy: 0, moved: false };
+      object.setPointerCapture(event.pointerId);
+    });
+    object.addEventListener('pointermove', event => {
+      if (!drag || drag.id !== event.pointerId || drag.object !== object) {
+        if (!drag && hoverTarget === object && event.pointerType !== 'touch') {
+          movePreview(object, object.getBoundingClientRect(), { x: event.clientX, y: event.clientY });
+        }
+        return;
+      }
+      drag.dx = event.clientX - drag.startX;
+      drag.dy = event.clientY - drag.startY;
+      if (!drag.moved && Math.hypot(drag.dx, drag.dy) < 5) return;
+      if (!drag.moved) {
+        drag.moved = true;
+        object.classList.add('dragging');
+      }
+      if (!queuedFrame) queuedFrame = requestAnimationFrame(applyDrag);
+    });
+    function finishDrag(event) {
+      if (!drag || drag.id !== event.pointerId || drag.object !== object) return;
+      cancelAnimationFrame(queuedFrame);
+      queuedFrame = 0;
+      if (drag.moved) {
+        suppressedWidget = object;
+        suppressUntil = performance.now() + 500;
+        if (event.type === 'pointerup') {
+          drag.dx = event.clientX - drag.startX;
+          drag.dy = event.clientY - drag.startY;
+          applyDrag();
+          settleWidget(object, drag.field, drag.bounds, drag.x, drag.y);
+          // Keep the most recently moved item reachable if two widgets meet.
+          for (const widget of hotspots) widget.classList.toggle('last-moved', widget === object);
+        }
+      }
+      object.style.translate = '';
+      object.classList.remove('dragging');
+      const released = drag.moved && event.type === 'pointerup' && event.pointerType === 'mouse';
+      drag = null;
+      if (released && object.matches(':hover')) {
+        movePreview(object, object.getBoundingClientRect(), { x: event.clientX, y: event.clientY });
+      } else if (released || event.type === 'pointercancel' || event.pointerType === 'touch') hidePreview();
+    }
+    for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      object.addEventListener(event, finishDrag);
+    }
+    function suppressDragActivation(event) {
+      if (object !== suppressedWidget || event.detail === 0 || performance.now() > suppressUntil) return;
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    object.addEventListener('click', suppressDragActivation);
+    object.addEventListener('auxclick', suppressDragActivation);
+    object.addEventListener('keydown', event => {
+      const step = { ArrowLeft: [-18, 0], ArrowRight: [18, 0], ArrowUp: [0, -18], ArrowDown: [0, 18] }[event.key];
+      if (!event.altKey || !step) return;
+      event.preventDefault();
+      settleWidget(object, fieldElement.getBoundingClientRect(), object.getBoundingClientRect(), ...step);
+      hidePreview();
+    });
+  }
+
+  matchMedia('(max-width: 650px)').addEventListener('change', () => {
+    for (const object of hotspots) {
+      object.style.removeProperty('left');
+      object.style.removeProperty('top');
+    }
+    hidePreview();
+  });
+  panel.addEventListener('scroll', () => {
+    if (!drag) hidePreview();
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    hidePreview();
+    const field = fieldElement.getBoundingClientRect();
+    if (drag) return;
+    for (const object of hotspots) {
+      if (!object.style.left) continue;
+      const bounds = object.getBoundingClientRect();
+      if (bounds.left < field.left || bounds.right > field.right || bounds.top < field.top || bounds.bottom > field.bottom) {
+        settleWidget(object, field, bounds, 0, 0);
+      }
+    }
+  });
+
+  return { hidePreview };
+}
