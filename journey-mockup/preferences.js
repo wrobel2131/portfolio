@@ -109,7 +109,6 @@ const portfolioPreferences = (() => {
     'Help with us': 'Pomagaj z nami',
     'Sticker catalog': 'Katalog naklejek',
     'Checkout and order summary': 'Kasa i podsumowanie zamówienia',
-    'Paper samples and print tests': 'Próbki papieru i wydruki testowe',
     'Sticker sets ready to pack': 'Zestawy gotowe do pakowania',
     'Workshop photo coming later': 'Miejsce na zdjęcie z pracowni',
     'Product imagery is provisional while the shop is in development.':
@@ -184,13 +183,20 @@ const portfolioPreferences = (() => {
     image.src = translate(path);
   }
 
+  const englishTitle = document.title;
+  const description = document.querySelector('meta[name="description"]');
+  const englishDescription = description.content;
+
   function renderLanguage() {
     for (const image of document.querySelectorAll('[data-copy-src]')) {
       const path = translate(image.dataset.copySrc);
       if (path !== image.getAttribute('src')) image.src = path;
     }
     root.lang = language;
-    document.title = translate('Hi, I’m Dawid.');
+    document.title = language === 'pl' ? 'Dawid Wróbel — Inżynier oprogramowania' : englishTitle;
+    description.content = language === 'pl'
+      ? 'Poznaj projekty Dawida Wróbla. Zobacz, jak powstawały sklep internetowy Dogklejki oraz aplikacje Spoove i Amedare.'
+      : englishDescription;
     for (const node of document.querySelectorAll('[data-copy]')) node.textContent = translate(node.dataset.copy);
     for (const node of document.querySelectorAll('[data-copy-label]')) node.setAttribute('aria-label', translate(node.dataset.copyLabel));
     for (const node of document.querySelectorAll('[data-copy-alt]')) node.alt = translate(node.dataset.copyAlt);

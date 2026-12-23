@@ -96,15 +96,6 @@ const dogklejkiProject = {
         description: 'I chose it because it was easy to use for cutting the stickers to shape.',
       },
     ],
-  }, {
-    id: 'print-tests',
-    title: 'Paper and print tests',
-    photos: [
-      { label: 'Paper samples', placeholder: 'The same design on different papers', hideCaption: true },
-      { label: 'First prints', placeholder: 'The first sheets from the Epson', hideCaption: true },
-      { label: 'Lamination tests', placeholder: 'A print before and after lamination', hideCaption: true },
-      { label: 'First cuts', placeholder: 'A close-up of the sticker edges', hideCaption: true },
-    ],
   }],
 };
 
@@ -138,13 +129,4 @@ const dogklejkiPolish = {
   'Cold lamination': 'Laminowanie na zimno',
   'I align the film with the sheet and feed them through the VEVOR rollers.': 'Wyrównuję folię z arkuszem i przepuszczam je razem przez wałki laminatora VEVOR.',
   'I position the laminated sheet in the plotter and cut around each sticker.': 'Ustawiam zalaminowany arkusz w ploterze i wycinam naklejki po obrysie.',
-  'Paper and print tests': 'Testy papieru i pierwsze wydruki',
-  'Paper samples': 'Próbki papieru',
-  'The same design on different papers': 'Ten sam wzór na różnych papierach',
-  'First prints': 'Pierwsze wydruki',
-  'The first sheets from the Epson': 'Pierwsze arkusze z drukarki Epson',
-  'Lamination tests': 'Próby laminowania',
-  'A print before and after lamination': 'Wydruk przed laminowaniem i po nim',
-  'First cuts': 'Pierwsze wycięte naklejki',
-  'A close-up of the sticker edges': 'Zbliżenie na krawędzie naklejek',
 };

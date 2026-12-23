@@ -42,7 +42,10 @@ const spooveProject = {
     sides: ['projects/spoove/sport.webp', 'projects/spoove/swipe.webp'],
     alt: spooveCopy('Spoove on iOS. Choosing a sport, signing in and browsing profiles', 'Spoove na iOS. Wybór dyscypliny, logowanie i przeglądanie profili'),
   },
-  links: [spooveStaging],
+  links: [{
+    href: 'https://spoove.io/pl',
+    label: spooveCopy('Visit website', 'Otwórz stronę'),
+  }],
   facts: [
     ['Role', 'Founder and backend developer'],
     ['Period', 'Around May 2026 – present'],
