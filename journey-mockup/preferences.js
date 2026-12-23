@@ -1,5 +1,12 @@
 const portfolioPreferences = (() => {
   const polish = {
+    'Photo and video gallery': 'Galeria zdjęć i filmów',
+    'Next slide': 'Następny slajd',
+    'Previous slide': 'Poprzedni slajd',
+    'Bench press at the gym': 'Wyciskanie na ławce na siłowni',
+    'Pause video': 'Wstrzymaj film',
+    'Play video': 'Odtwórz film',
+    'Replay video': 'Odtwórz film ponownie',
     'Portfolio settings': 'Ustawienia portfolio',
     'Language': 'Język',
     'Dark mode': 'Tryb ciemny',

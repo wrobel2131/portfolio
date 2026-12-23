@@ -344,12 +344,33 @@
             <p data-copy="After work, you’ll usually find me at the gym or out with my dog. My goal for 2026 was to bench press 180 kg. I got it on December 21, which felt like a pretty good way to wrap up the year.">After work, you’ll usually find me at the gym or out with my dog. My goal for 2026 was to bench press 180 kg. I got it on December 21, which felt like a pretty good way to wrap up the year.</p>
             <p data-copy="Riri, my Rottweiler, just turned two. She loves training, chasing her ball, and belly rubs.">Riri, my Rottweiler, just turned two. She loves training, chasing her ball, and belly rubs.</p>
           </div>
-          <div class="about-photos">
-            <button class="photo-print" type="button"><img draggable="false" src="david-portrait.jpg" alt="Dawid wearing sunglasses and a white T-shirt" data-copy-alt="Dawid wearing sunglasses and a white T-shirt" width="505" height="650"></button>
-            <button class="photo-print" type="button"><img draggable="false" src="david-gaming.webp" alt="Playing Counter-Strike in front of a crowd" data-copy-alt="Playing Counter-Strike in front of a crowd" width="853" height="1844"></button>
-            <button class="photo-print" type="button"><img draggable="false" src="david-and-dog.jpg" alt="Dawid and his Rottweiler taking a break by a park bench" data-copy-alt="Dawid and his Rottweiler taking a break by a park bench" width="800" height="1067"></button>
-            <button class="photo-print" type="button"><img draggable="false" src="rottweiler-ball.webp" alt="Rottweiler lying on a wooden floor with a ball in his mouth" data-copy-alt="Rottweiler lying on a wooden floor with a ball in his mouth" width="720" height="960"></button>
-          </div>
+          <section class="about-photos" aria-label="Photo and video gallery" data-copy-label="Photo and video gallery">
+            <div class="deck">
+              <button class="deck-stack" type="button" aria-label="Next slide" data-copy-label="Next slide">
+                <img draggable="false" src="david-and-dog.jpg" alt="Dawid and his Rottweiler taking a break by a park bench" data-copy-alt="Dawid and his Rottweiler taking a break by a park bench" width="800" height="1067">
+                <video src="about-clip.mp4" muted playsinline preload="metadata" width="720" height="1280" aria-label="Bench press at the gym" data-copy-label="Bench press at the gym"></video>
+                <img draggable="false" src="david-portrait.jpg" alt="Dawid wearing sunglasses and a white T-shirt" data-copy-alt="Dawid wearing sunglasses and a white T-shirt" width="505" height="650">
+                <img draggable="false" src="david-gaming.webp" alt="Playing Counter-Strike in front of a crowd" data-copy-alt="Playing Counter-Strike in front of a crowd" width="853" height="1844">
+                <img draggable="false" src="rottweiler-ball.webp" alt="Rottweiler lying on a wooden floor with a ball in his mouth" data-copy-alt="Rottweiler lying on a wooden floor with a ball in his mouth" width="720" height="960">
+              </button>
+              <button class="deck-play" type="button" hidden>
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path class="pause" d="M3 2h4v12H3zm6 0h4v12H9z"/>
+                  <path class="play" d="M4 2h2v1h2v2h2v1h2v1h2v2h-2v1h-2v1H8v2H6v1H4z"/>
+                  <path class="replay" d="M2 1h2v3h2V2h6v2h2v2h1v5h-2v2h-2v1H5v-2H3v-2h3v1h5V9h1V6h-2V5H6v1h2v2H2z"/>
+                </svg>
+              </button>
+            </div>
+            <div class="deck-controls">
+              <button type="button" aria-label="Previous slide" data-copy-label="Previous slide">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2h3v2H7v2H5v1h10v2H5v1h2v2h2v2H6v-2H4v-2H2V9H1V7h1V6h2V4h2z"/></svg>
+              </button>
+              <output aria-live="polite"></output>
+              <button type="button" aria-label="Next slide" data-copy-label="Next slide">
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 2h3v2H7v2H5v1h10v2H5v1h2v2h2v2H6v-2H4v-2H2V9H1V7h1V6h2V4h2z"/></svg>
+              </button>
+            </div>
+          </section>
           <div class="fetch-yard">
             <canvas class="fetch-aim" aria-hidden="true"></canvas>
             <img class="fetch-player" src="widgets/fetch-david-idle.png" alt="" draggable="false">
@@ -405,7 +426,7 @@
 <script src="touch-hold.js"></script>
 <script src="motion.js"></script>
 <script src="pixel-objects.js"></script>
-<script src="photo-prints.js"></script>
+<script src="media-deck.js"></script>
 <script src="career.js"></script>
 <script src="fetch.js"></script>
 <script src="case-process.js"></script>
@@ -536,7 +557,7 @@
 
   showHashSection({ instant: true });
   portfolioPreferences.initialize();
-  initializePrints(document.querySelector('.about-photos'));
+  initializeMediaDeck(document.querySelector('.about-photos'));
   initializeCareer(document.querySelector('.about-panel'));
   initializeFetch(document.querySelector('.about-panel'));
 
