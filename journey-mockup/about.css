@@ -86,6 +86,7 @@
   position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden;
 }
 @media (max-width: 650px) {
+  .about-intro img { margin-bottom: 24px; }
   .about-panel { --about-header-height: 86px; }
   .about-overview { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .about-education { margin-top: 56px; }

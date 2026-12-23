@@ -28,7 +28,7 @@ const portfolioPreferences = (() => {
     'I’m a Java backend engineer with experience designing, building, and maintaining microservices for the financial sector.': 'Jestem programistą backendu w Javie. Projektuję, tworzę i utrzymuję mikroserwisy dla sektora finansowego.',
     'I started my career writing code without AI assistance. Today, AI is part of my everyday workflow. In my spare time, I explore AI engineering through side projects, where I can experiment with new ways to build software.': 'Na początku kariery pisałem kod bez pomocy AI. Dziś korzystam z AI w codziennej pracy. W wolnym czasie zgłębiam inżynierię AI we własnych projektach, w których eksperymentuję z nowymi sposobami tworzenia oprogramowania.',
     'Tech stack': 'Technologie',
-    'Deployed and maintained services in production.': 'Wdrażałem i utrzymywałem usługi na produkcji.',
+    'Built, deployed, and maintained services in production.': 'Tworzyłem, wdrażałem i utrzymywałem usługi na produkcji.',
     'Set up monitoring dashboards and alerts for new and existing services.': 'Skonfigurowałem panele monitoringu i alerty dla nowych oraz istniejących usług.',
     'Investigated and resolved time-sensitive production issues.': 'Diagnozowałem i usuwałem pilne awarie produkcyjne.',
     'Adopted AI tools as part of my daily development workflow.': 'Włączyłem narzędzia AI do codziennej pracy programistycznej.',
