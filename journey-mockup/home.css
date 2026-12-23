@@ -60,9 +60,10 @@
 .hotspot.mail { left: 82%; top: 48%; }
 .mail .hotspot-art { height: clamp(34px, min(10cqw, 13cqh), 130px); }
 
+.previews { z-index: 6; pointer-events: none; }
 .home .previews {
   position: absolute; left: 52%; top: 10%; width: 40%; height: 42%;
-  pointer-events: none; z-index: 2; display: grid; align-items: center; justify-items: center;
+  display: grid; align-items: center; justify-items: center;
 }
 .hover-preview {
   grid-area: 1 / 1; box-sizing: border-box; opacity: 0; visibility: hidden;
@@ -204,7 +205,7 @@
 .hotspot-art::before { bottom: -3px; }
 .hotspot.last-moved { z-index: 4; }
 .hotspot.dragging { will-change: translate; }
-.home .previews { inset: 0; width: auto; height: auto; display: block; z-index: 4; }
+.home .previews { inset: 0; width: auto; height: auto; display: block; }
 .hover-preview { position: absolute; inset: 0 auto auto 0; }
 .project-preview { width: min(41cqw, 440px); max-height: 41cqh; }
 .david-greeting {
@@ -230,7 +231,6 @@
   .david:not(.dragging):is(:hover, :focus-visible) .david-greeting { animation: none; }
 }
 .hotspot-art img, .hotspot-art canvas { position: absolute; inset: 0; }
-.home .previews { z-index: 2; }
 
 .contact-panel {
   container-type: inline-size;
@@ -253,7 +253,6 @@
 }
 .contact-field, .contact-links, .contact-previews { position: absolute; inset: 0; }
 .contact-field { pointer-events: none; }
-.contact-previews { z-index: 6; pointer-events: none; }
 .contact-link { text-decoration: none; }
 .contact-link strong { font-size: clamp(12px, 1.65cqw, 18px); }
 .contact-link .hotspot-art {
