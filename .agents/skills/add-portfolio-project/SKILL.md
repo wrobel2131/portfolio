@@ -1,30 +1,42 @@
 ---
 name: add-portfolio-project
-description: Dodawaj i aktualizuj prawdziwe projekty w portfolio Dawida. Używaj wspólnego szablonu PL/EN, pozyskuj ekrany aplikacji, nagrania i diagramy na podstawie działającego produktu lub jego kodu.
+description: Dodawaj i aktualizuj projekty w portfolio Dawida. Stosuj wspólny szablon PL/EN z Dogklejek, Spoove i Amedare, w tym demonstracje interakcji, ekrany z objaśnieniami, diagramy i testy lokalnej makiety.
 ---
 
-# Dodaj projekt do portfolio
+# Dodaj lub zaktualizuj projekt portfolio
 
-Pracuj nad projektem wskazanym przez Dawida. Uzupełnij [kartę projektu](references/project-brief.md) na podstawie jego informacji, repozytorium i działającego produktu. Zapytaj o istotne fakty tylko wtedy, gdy nie da się ich wiarygodnie ustalić. Rozdziel wkład Dawida od pracy zespołu. Zanim opiszesz funkcję, płatny plan lub limit, sprawdź aktywną implementację, w tym najnowsze migracje i konfigurację. Rozróżnij zamysł, działanie wersji demonstracyjnej i potwierdzony wynik.
+## Zanim zaczniesz
 
-Przygotuj [materiały wizualne](references/project-media.md). Preferuj potwierdzone materiały Dawida. Brakujące ujęcia wykonaj na dostępnej stronie lub w lokalnej kopii aplikacji z danymi demonstracyjnymi. Zadbaj o PL i EN w opisach, podpisach, tekstach alternatywnych, tabelach i diagramach.
+1. Przeczytaj `AGENTS.md`, sprawdź stan Git i utwórz osobną gałąź lub worktree. Zachowaj istniejące zmiany użytkownika. Przy równoległych pracach scal wyniki w jednej makiecie.
+2. Uzupełnij [kartę projektu](references/project-brief.md) na podstawie materiałów Dawida, produktu i repozytorium. Pytaj tylko o istotne braki. Sprawdź bieżący kod, konfigurację i migracje przed opisaniem funkcji, płatności lub limitów. Oddziel wkład Dawida od pracy zespołu.
+3. Dobierz wzorzec z `journey-mockup/`. W `spoove-case.js` zobacz pełne przepływy, edycję, porównanie planów i panel API. W `amedare-case.js` sprawdź sekwencje dotknięć, zapis danych i prezentację strony. W `dogklejki-case.js` znajdziesz sklep, procesy, sprzęt i zdjęcia z pracowni. Wybierz elementy właściwe dla produktu.
+4. Przeczytaj [instrukcję materiałów](references/project-media.md). Przygotuj treści PL i EN, również dla tekstów alternatywnych, wskazówek, tabel, diagramów i podglądów. Pisz konkretnie o działaniu produktu, decyzjach technicznych i ich powodach. Zaznacz, gdzie pokazujesz symulację.
 
-## Wspólny szablon
+## Wspólny układ
 
-1. **Otwarcie.** Na desktopie umieść po lewej logo z widżetu, dużą nazwę, krótki opis i główny link do aplikacji lub demo. GitHub dodaj opcjonalnie dla publicznego kodu. Po prawej daj duży obraz, przepływ lub grupę telefonów. Na telefonie pokaż najpierw produkt, potem jego nazwę z logo, opis i link. Zachowaj istniejący nagłówek z powrotem do strony głównej i ustawieniami. Nie dodawaj przełącznika projektów.
-2. **Metadane.** Po wyraźnej przerwie pokaż rolę, okres, platformę i status. Technologie ułóż niżej w osobnym wierszu, z nazwami i gładkimi ikonami. Nie używaj ramek, kafelków technologii ani separatorów. Zachowaj odstępy wspólnego arkusza między otwarciem, metadanymi i rozdziałami.
-3. **Problem i rozwiązanie.** Jeden rozdział, dwie krótkie kolumny tekstu, na telefonie jedna pod drugą. W aplikacjach mobilnych ekrany zostaw do prezentacji funkcji. Dla sklepu można pokazać równoważne widoki desktopowe i mobilne pod tekstem.
-4. **Mój wkład.** Podaj 1–3 konkretne decyzje, funkcje lub części produktu dostarczone przez Dawida.
-5. **Dalsze rozdziały.** W aplikacjach zacznij od funkcji w kolejności korzystania z produktu. Dla każdej przygotuj krótki opis, demonstrację i, gdy potrzebne, wyśrodkowany ekran z krótkimi opisami po obu stronach. Łącz tekst bezpośrednio z kontrolką cienką strzałką ze schodkowym grotem, bez obwódek, liczb i osobnej legendy. Na małym ekranie użyj przełączanych pojedynczo wskazówek. Dalej pokaż monetyzację, porównanie dostępów i limitów, a na końcu stronę internetową lub staging, jeśli istnieją. Testowanie API opisz w osobnym rozdziale przed stroną. Pokaż użycie strony w krótkiej pętli. Diagramy prowadź pionowo na każdej szerokości. Wyśrodkuj strzałki względem całych kroków bez ramek. Dla innych produktów dopasuj kolejność do projektu. Pokaż np. zweryfikowany proces wtyczki lub produkcji, sprzęt, próby materiałowe, architekturę lub rezultaty.
+- **Otwarcie.** Na desktopie daj po lewej wspólne logo z widżetu, dużą nazwę, krótki opis i główny link, po prawej duży materiał. Na telefonie pokaż produkt jako pierwszy. Dla aplikacji wybierz trzy różne pełne ekrany w ramkach iPhone’a, np. onboarding, główny widok i rezultat. Dla strony lub sklepu pokaż krótki przebieg korzystania. Link do GitHub dodaj tylko przy publicznym kodzie.
+- **Metadane.** Po wyraźnej przerwie pokaż rolę, okres, platformę i status. Technologie z nazwami i gładkimi ikonami umieść poniżej. Stosuj wspólne odstępy `--chapter-gap` między otwarciem, metadanymi i rozdziałami. Unikaj separatorów i osobnych kafelków.
+- **Problem i rozwiązanie.** Dwie krótkie kolumny tekstu, na telefonie jedna pod drugą. W aplikacjach zostaw tę sekcję bez zdjęć. W sklepie można pod nią pokazać widoki desktopowe oraz mobilne.
+- **Mój wkład.** Opisz 1–3 konkretne decyzje, funkcje lub części produktu dostarczone przez Dawida.
+- **Styl i nawigacja.** Zachowaj kolory strony głównej i dotychczasowe widżety. Tło projektu ogranicz do jego panelu w obu motywach. Zachowaj typografię portfolio, schodkowy przycisk i pikselowy znacznik aktywnego rozdziału. W nagłówku zostaw powrót i ustawienia, bez linków między projektami. Prawy spis treści ma być bez maskotki i pionowej kreski. Na telefonie użyj rozwijanego spisu po metadanych. Zdjęcia i zrzuty pozostają nieruchome po najechaniu i uzyskaniu fokusu.
 
-Stosuj kolory produktu w jasnym i ciemnym motywie, neutralne tło dla Dogklejek. Zachowaj typografię portfolio, schodkowy przycisk i pikselowy wskaźnik aktywnego rozdziału. Prawy spis treści pozostaje prosty, bez maskotki i pionowej kreski. Na telefonie użyj rozwijanego spisu po metadanych. Zdjęcia i zrzuty pozostają nieruchome przy najechaniu i fokusie. Animuj tylko demonstracje i przebieg procesu. Obsłuż ograniczenie ruchu.
+## Rozdziały po opisie wkładu
+
+Pomiń elementy, których produkt nie ma. Zachowaj kolejność wynikającą z korzystania z produktu.
+
+1. **Funkcje aplikacji.** Najpierw pokaż sposoby logowania. Przy prostym wyborze wystarczy ekran ze strzałkami. Dalej pokaż onboarding i główne zadania. Każdy przepływ przedstaw krótkim opisem i zapętloną demonstracją interakcji, a pod nią umieść statyczny ekran z bezpośrednimi objaśnieniami. Nie powtarzaj identycznego ujęcia. Przy dłuższym onboardingu zestaw obok siebie powiązane etapy.
+2. **Widoki szczegółowe.** Pokaż też wynik działania, np. listę rozmów i otwarty czat, profil i faktyczny formularz edycji przed ustawieniami. Długi formularz podziel na kolejne pełne kadry. Wyjaśnij pola edytowalne, dane tylko do odczytu, dodawanie, zmianę dat, wykresy i zapis, jeśli występują. W ustawieniach uwzględnij wszystkie widoczne akcje, również pomoc, dokumenty, wylogowanie i ofertę planu na dole.
+3. **Sklep i produkcja.** Pokaż te same zadania na desktopie i telefonie. Wyjaśnij działanie wtyczki lub integracji na podstawie kodu, w tym zdarzenie wyzwalające, warunki, zmianę stanu i wyjątki. Osobno pokaż kolejne czynności produkcyjne. Użyj pionowych diagramów. Gdy pasują, dodaj sprzęt jako widżety i zakończ zdjęciami prób materiałowych.
+4. **Monetyzacja i dane.** Zweryfikuj nazwy planów, okres próbny, rozliczenia i zachowanie po wygaśnięciu. Pokaż próbę użycia funkcji płatnej, ekran oferty oraz różnice dostępów i limitów. W porównaniu ekranów podpisz tylko plany. Użyj wspólnej tabeli z pikselowymi narożnikami. Gdy ma to znaczenie, opisz osobno przechowywanie danych na urządzeniu, backend oraz rolę usług zewnętrznych.
+5. **Testowanie API.** Przed stroną internetową dodaj osobny rozdział, jeśli repozytorium potwierdza taki sposób pracy. Nazwij używane narzędzia i pokaż konkretny scenariusz. Dla panelu z logowaniem pokaż wejście i pełny widok po zalogowaniu z zakładkami, przykładowym żądaniem i odpowiedzią. Oznacz symulowaną sesję. Opisuj testy wydajnościowe tylko wtedy, gdy masz na nie dowody.
+6. **Website / Strona internetowa.** Jeśli produkt ma osobną stronę, zakończ tym rozdziałem. Tytuł i pozycja w spisie to dokładnie `Website` i `Strona internetowa`. Domenę umieść w linku. Pokaż jedną pętlę korzystania ze strony, np. przewijanie, zmianę motywu lub języka i przejście przez dokumenty oraz pomoc. Dla stagingu dodaj krótką informację i właściwy link. Pokaż działającą stronę z dostępnego podglądu lub lokalnej kopii, pomiń ekran bramki dostępu.
 
 ## Integracja
 
-- Pracuj w `journey-mockup/`. Projekt zapisuj w osobnym `<slug>-case.js` jako dane i słownik PL. Wczytaj plik przed `preferences.js`, zarejestruj tłumaczenia oraz projekt w `index.html`. Używaj szablonu `case-template`, renderera `project-cases.js`, prezentacji `case-visuals.js` i `case-process.js` oraz stylów `project-cases.css`. Wzory znajdziesz w `amedare-case.js`, `spoove-case.js` i `dogklejki-case.js`.
-- Ustaw `background.light`, `background.dark`, `technologies` i `media`. Rozdziały `chapters` mają unikatowe `id`, `title` i opcjonalne `paragraphs`, `sources`, `photos`, `phones`, `guide`, `features`, `steps`, `comparison`, `equipment`. Pola i zasady kadrów opisuje instrukcja materiałów. Kolejność rozdziałów określaj w danych.
-- Sprawdź widżet, podgląd i panel. Przy zmianie liczby projektów dopasuj położenia paneli, odnośniki oraz mapowanie sekcji. Zachowaj stronę główną bez fragmentu, adresy `#about`, `#contact` i unikatowy `#slug` niezależny od języka. Kliknięcie widżetu uruchamia kamerę. Bezpośrednie wejście i odświeżenie pokazują początek projektu. Spis przewija panel bez zmiany adresu. Zachowaj działanie statyczne bez serwera.
+- W `journey-mockup/<slug>-case.js` zapisz dane i słownik PL. Skrypt wczytaj w `index.html` przed `preferences.js`, słownik dołącz w `preferences.js`, obiekt projektu w tablicy `projects`. Uważaj na kolizje kluczy we wspólnym słowniku.
+- Korzystaj z `case-template`, `project-cases.js`, `case-visuals.js`, `case-process.js` i `project-cases.css`. Uzupełnij `slug`, `title`, `category`, `status`, `summary`, `logo`, `background.light`, `background.dark`, `media`, `links`, `facts`, `technologies`, `problem`, `solution`, `contribution` oraz `chapters`. Rozdział ma unikatowe `id`, `title` i potrzebne bloki. Kolejność rozdziałów i funkcji ustalaj w danych.
+- Przy dodaniu projektu dopasuj widżet, podgląd, `data-go`, `positions`, `sectionHashes` i indeksy About oraz Contact. Zachowaj adres główny bez fragmentu, `#about`, `#contact` i stabilny `#slug` w obu językach. Kliknięcie widżetu uruchamia kamerę. Spis przewija panel bez zmiany adresu. Makieta musi działać lokalnie z `index.html` bez serwera.
 
-## Kontrola przed oddaniem
+## Kontrola i przekazanie
 
-Sprawdź widżet, logo i linki, bezpośrednie wejście, odświeżenie po przewinięciu, Wstecz i Dalej. Przejdź do rozdziału z obu spisów, również klawiaturą. Przetestuj PL/EN, jasny i ciemny motyw, ograniczony ruch i wąski ekran. Obejrzyj wszystkie klatki, krawędzie telefonów, położenie strzałek i podpisów. Upewnij się, że nie ma brakujących plików, poziomego przewijania ani przesunięć zdjęć po najechaniu. Przedstaw lokalny mockup i wskaż, które materiały pochodzą z demonstracji lub czekają na zdjęcia.
+Przejdź [listę kontroli](references/verification.md). Zapisz kod i potrzebne media w Git, sprawdź czystą kopię commita i podaj link do jednej kompletnej makiety, gałąź, skrót commita, zakres symulacji i pozostałe braki. Scalaj do main i publikuj zgodnie z poleceniem użytkownika.
