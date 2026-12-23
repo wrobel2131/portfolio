@@ -54,9 +54,9 @@
 .david .hotspot-art {
   width: clamp(48px, min(13cqw, 18cqh), 191px); height: clamp(71px, min(18cqw, 30cqh), 274px);
 }
-.hotspot.rep { left: 18%; top: 42%; }
-.hotspot.walk { left: 49%; top: 65%; }
-.hotspot.deploy { left: 82%; top: 36%; }
+.hotspot.dogklejki { left: 18%; top: 42%; }
+.hotspot.spoove { left: 49%; top: 65%; }
+.hotspot.amedare { left: 82%; top: 36%; }
 .hotspot.mail { left: 82%; top: 48%; }
 .mail .hotspot-art { height: clamp(34px, min(10cqw, 13cqh), 130px); }
 

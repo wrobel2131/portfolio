@@ -75,6 +75,17 @@ const portfolioPreferences = (() => {
     'Featured sets on the homepage': 'Polecane zestawy na stronie głównej',
     'Doberman product page': 'Karta zestawu Doberman',
     'About the shop': 'O nas',
+    'The idea is to turn each sticker purchase into a small contribution to dogs in shelters. I set aside part of the proceeds so the shop can support shelters as orders come in.':
+      'Chciałem, żeby kupno naklejek było też prostym sposobem na pomoc psom w schroniskach. Dlatego z zakupów w Dogklejkach odkładam część wpływów na ten cel.',
+    'I built a custom WooCommerce plugin that counts completed orders and adds the amount set aside from those orders to a running total. The page shows that total, and the funds collected will be transferred to shelters.':
+      'Napisałem własną wtyczkę do WooCommerce. Wtyczka uwzględnia zrealizowane zamówienia i dolicza przeznaczoną z nich część wpływów do wspólnej puli. Na stronie widać aktualną sumę, a zebrane środki trafią do schronisk.',
+    'I chose it for its price and low ink consumption when printing test sheets and full sets.':
+      'Wybrałem go ze względu na cenę i wydajność tuszu przy drukowaniu prób i całych zestawów.',
+    'VEVOR cold laminator': 'Laminator VEVOR na zimno',
+    'I wanted firm, even pressure and cold lamination. This manual model was easy to use and fit my budget.':
+      'Zależało mi na mocnym, równym docisku i laminowaniu na zimno. Ten ręczny model jest prosty w obsłudze i mieścił się w budżecie.',
+    'I chose it because it was easy to use for cutting the stickers to shape.':
+      'Wybrałem go ze względu na prostą obsługę przy wycinaniu naklejek po obrysie.',
     'Help with us': 'Pomagaj z nami',
     'Sticker catalog': 'Katalog naklejek',
     'Checkout and order summary': 'Kasa i podsumowanie zamówienia',
@@ -107,31 +118,19 @@ const portfolioPreferences = (() => {
       'Zdjęcia poglądowe. Laminator to przykładowy model z Leroy Merlin.',
     'The homepage highlights featured and recently added sets. Each product page shows the set and a gallery of examples, such as a sticker on a laptop, water bottle or notebook.':
       'Na stronie głównej można zobaczyć polecane i ostatnio dodane zestawy. Karty produktów pokazują zawartość zestawu i przykłady, jak naklejka wygląda na laptopie, bidonie czy notesie.',
-    'Dog walk journal': 'Dziennik spacerów z psem',
-    'Example · Concept': 'Przykład · Koncepcja',
-    'A small journal for favorite routes, quiet spots, and long walks.':
-      'Mały dziennik ulubionych tras, spokojnych miejsc i długich spacerów.',
-    'Recent walks': 'Ostatnie spacery',
-    'Park loop': 'Pętla przez park', 'River path': 'Ścieżka nad rzeką', 'Evening loop': 'Wieczorna pętla',
-    'A route name rarely captures what made a walk good. A quiet stretch, a water stop, or a busy crossing can matter more than distance.':
-      'Nazwa trasy rzadko mówi, co sprawiło, że spacer był udany. Cichy odcinek, postój na wodę lub ruchliwe przejście mogą być ważniejsze niż dystans.',
-    'Each entry keeps the route, duration, and a short note together. Favorite walks are easy to find again when there’s time for a longer outing.':
-      'Każdy wpis zawiera trasę, czas i krótką notatkę. Kiedy jest czas na dłuższy spacer, łatwo wrócić do ulubionej trasy.',
-    'Saved route groups could make it easier to choose a walk based on available time.':
-      'Grupowanie zapisanych tras ułatwiłoby wybór spaceru w zależności od dostępnego czasu.',
-    'Deployment dashboard': 'Panel wdrożeń',
-    'Example · Shipped': 'Przykład · Wdrożony',
-    'A dashboard that shows what’s running across environments.':
-      'Panel pokazujący, co działa na poszczególnych środowiskach.',
-    'Environments': 'Środowiska',
-    'Production': 'Produkcja', 'Healthy': 'Działa', 'Deploying': 'Wdrażanie', 'Preview': 'Podgląd',
-    'Ready': 'Gotowe', '✓ ready': '✓ gotowe',
-    'When an environment behaves unexpectedly, it takes time to establish which version is running and what changed last.':
-      'Gdy środowisko zachowuje się nieoczekiwanie, ustalenie aktualnej wersji i ostatnich zmian zajmuje czas.',
-    'A single view puts status, build identifiers, and the most recent deployment together for each environment.':
-      'Jeden widok pokazuje status, identyfikator kompilacji i ostatnie wdrożenie dla każdego środowiska.',
-    'A deployment history could make it easier to trace a change back to the release that introduced it.':
-      'Historia wdrożeń ułatwiłaby ustalenie, w którym wydaniu pojawiła się dana zmiana.',
+    'Play': 'Odtwórz',
+    'Pause': 'Wstrzymaj',
+    'Replay': 'Powtórz',
+    'Previous hint': 'Poprzednia wskazówka',
+    'Next hint': 'Następna wskazówka',
+    'Next screen': 'Następny ekran',
+    'Previous screen': 'Poprzedni ekran',
+    'Features': 'Funkcje',
+    'Monetization': 'Monetyzacja',
+    'Process diagram': 'Schemat procesu',
+    ...dogklejkiPolish,
+    ...spoovePolish,
+    ...amedarePolish,
   };
   const root = document.documentElement;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -165,7 +164,16 @@ const portfolioPreferences = (() => {
     node.textContent = translate(english);
   }
 
+  function setImage(image, path) {
+    image.dataset.copySrc = path;
+    image.src = translate(path);
+  }
+
   function renderLanguage() {
+    for (const image of document.querySelectorAll('[data-copy-src]')) {
+      const path = translate(image.dataset.copySrc);
+      if (path !== image.getAttribute('src')) image.src = path;
+    }
     root.lang = language;
     document.title = translate('Hi, I’m Dawid.');
     for (const node of document.querySelectorAll('[data-copy]')) node.textContent = translate(node.dataset.copy);
@@ -362,5 +370,5 @@ const portfolioPreferences = (() => {
     enterPortfolio();
   }
 
-  return { copy, initialize };
+  return { copy, setImage, initialize };
 })();

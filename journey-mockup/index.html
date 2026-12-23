@@ -135,6 +135,9 @@
 <link rel="stylesheet" href="about.css">
 <link rel="stylesheet" href="project-cases.css">
 <link rel="stylesheet" href="preferences.css">
+<script src="dogklejki-case.js"></script>
+<script src="spoove-case.js"></script>
+<script src="amedare-case.js"></script>
 <script src="preferences.js"></script>
 </head>
 <body>
@@ -173,9 +176,9 @@
       <section class="home-projects" aria-labelledby="home-projects-title">
         <h2 id="home-projects-title" data-copy="My Projects">My Projects</h2>
         <nav class="hotspots project-links" aria-labelledby="home-projects-title">
-          <button class="hotspot rep" data-go="1"><span class="hotspot-art"></span><strong></strong></button>
-          <button class="hotspot walk" data-go="2"><span class="hotspot-art"><canvas id="walk-art" width="56" height="62" aria-hidden="true"></canvas></span><strong>Walk Notes</strong></button>
-          <button class="hotspot deploy" data-go="3"><span class="hotspot-art"><canvas id="deploy-art" width="64" height="60" aria-hidden="true"></canvas></span><strong>Deploy Desk</strong></button>
+          <button class="hotspot dogklejki" data-go="1"><span class="hotspot-art"></span><strong></strong></button>
+          <button class="hotspot spoove" data-go="2"><span class="hotspot-art"></span><strong></strong></button>
+          <button class="hotspot amedare" data-go="3"><span class="hotspot-art"></span><strong></strong></button>
         </nav>
       </section>
       <div class="previews" aria-hidden="true">
@@ -197,18 +200,18 @@
       <button data-go="0" data-copy="← Home">← Home</button>
     </div>
     <article class="article case-layout">
-      <div class="case-content">
-        <header class="case-overview">
-          <div class="case-identity">
-            <img class="case-logo" alt="" width="100" height="100">
-            <div>
-              <h2 tabindex="-1"></h2>
-              <p class="case-summary"></p>
-              <div class="case-links"></div>
-            </div>
+      <header class="case-overview">
+        <div class="case-identity">
+          <img class="case-logo" alt="" width="100" height="100">
+          <div>
+            <h2 tabindex="-1"></h2>
+            <p class="case-summary"></p>
+            <div class="case-links"></div>
           </div>
-          <dl class="case-facts"></dl>
-        </header>
+        </div>
+      </header>
+      <div class="case-content">
+        <dl class="case-facts"></dl>
         <details class="case-toc case-toc-mobile">
           <summary data-copy="Contents">Contents</summary>
           <ol></ol>
@@ -218,29 +221,6 @@
       <nav class="case-toc case-toc-desktop" aria-label="Contents" data-copy-label="Contents">
         <ol></ol>
       </nav>
-    </article>
-  </section>
-</template>
-<template id="project-template">
-  <section class="panel project" inert>
-    <div class="project-bar">
-      <button data-go="0" data-copy="← Home">← Home</button>
-    </div>
-    <article class="article">
-      <header class="cover">
-        <div><p class="eyebrow" data-copy="Sample project">Sample project</p><h2 tabindex="-1"></h2><p class="summary"></p></div>
-        <div class="sample" aria-hidden="true">
-          <div class="sample-header"><span class="sample-title"></span><span class="icon"></span></div>
-          <div class="sample-rows"></div>
-        </div>
-      </header>
-      <dl class="notes"></dl>
-      <div class="chapters">
-        <section class="chapter"><h3 data-copy="The problem">The problem</h3><p class="problem"></p></section>
-        <section class="chapter"><h3 data-copy="How it works">How it works</h3><p class="approach"></p></section>
-        <section class="chapter"><h3 data-copy="What comes next">What comes next</h3><p class="next"></p></section>
-        <div class="end-actions"><button data-go="0" data-copy="← Home">← Home</button><button class="next-project"></button></div>
-      </div>
     </article>
   </section>
 </template>
@@ -368,93 +348,16 @@
 <script src="motion.js"></script>
 <script src="pixel-objects.js"></script>
 <script src="fetch.js"></script>
+<script src="case-process.js"></script>
+<script src="case-visuals.js"></script>
 <script src="project-cases.js"></script>
 <script>
-  const projects = [
-    dogklejkiProject,
-    {
-      title: 'Walk Notes', accent: '#fac1a5', icon: 'paw', category: 'Dog walk journal', status: 'Example · Concept', theme: 'walk-project',
-      summary: 'A small journal for favorite routes, quiet spots, and long walks.',
-      sample: 'Recent walks', rows: [['Park loop', '35 min'], ['River path', '50 min'], ['Evening loop', '20 min']],
-      problem: 'A route name rarely captures what made a walk good. A quiet stretch, a water stop, or a busy crossing can matter more than distance.',
-      approach: 'Each entry keeps the route, duration, and a short note together. Favorite walks are easy to find again when there’s time for a longer outing.',
-      next: 'Saved route groups could make it easier to choose a walk based on available time.',
-    },
-    {
-      title: 'Deploy Desk', accent: '#d7cdf8', icon: 'terminal', category: 'Deployment dashboard', status: 'Example · Shipped', theme: 'deploy-project',
-      summary: 'A dashboard that shows what’s running across environments.',
-      sample: 'Environments', rows: [['Production', 'Healthy'], ['Staging', 'Deploying'], ['Preview', 'Ready']],
-      problem: 'When an environment behaves unexpectedly, it takes time to establish which version is running and what changed last.',
-      approach: 'A single view puts status, build identifiers, and the most recent deployment together for each environment.',
-      next: 'A deployment history could make it easier to trace a change back to the release that introduced it.',
-    },
-  ];
-
-  const icons = {
-    paw: ['................','................','....##....##....','...####..####...','...####..####...','....##....##....','.##..........##.','####...##...####','####..####..####','.##..######..##.','....########....','....########....','....###..###....','................','................','................'],
-    terminal: ['................','................','.##############.','.##############.','.##..........##.','.##.#........##.','.##..#.......##.','.##...#......##.','.##..#.......##.','.##.#........##.','.##....####..##.','.##..........##.','.##############.','.##############.','................','................'],
-  };
-
-  function drawIcon(holder, icon) {
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 16;
-    holder.setAttribute('aria-hidden', 'true');
-    holder.append(canvas);
-    const context = canvas.getContext('2d');
-    context.fillStyle = '#23251e';
-    icons[icon].forEach((row, y) => [...row].forEach((pixel, x) => {
-      if (pixel === '#') context.fillRect(x, y, 1, 1);
-    }));
-  }
-
+  const projects = [dogklejkiProject, spooveProject, amedareProject];
   const track = document.querySelector('.track');
   const camera = document.querySelector('.camera');
-  const template = document.getElementById('project-template');
-  function renderSampleProject(project, index) {
-    const panel = template.content.firstElementChild.cloneNode(true);
-    const heading = panel.querySelector('h2');
-    heading.id = 'project-' + (index + 1);
-    heading.textContent = project.title;
-    panel.setAttribute('aria-labelledby', heading.id);
-    panel.style.setProperty('--accent', project.accent);
-    panel.classList.add(project.theme);
-
-    for (const [selector, value] of Object.entries({
-      '.summary': project.summary, '.sample-title': project.sample, '.problem': project.problem,
-      '.approach': project.approach, '.next': project.next,
-    })) portfolioPreferences.copy(panel.querySelector(selector), value);
-
-    for (const [label, value] of project.rows) {
-      const row = document.createElement('div');
-      row.className = 'sample-row';
-      for (const text of [label, value]) {
-        const cell = document.createElement('span');
-        portfolioPreferences.copy(cell, text);
-        row.append(cell);
-      }
-      panel.querySelector('.sample-rows').append(row);
-    }
-    drawIcon(panel.querySelector('.icon'), project.icon);
-
-    for (const [label, value] of [['Project type', project.category], ['Status', project.status], ['Focus', 'Software engineering']]) {
-      const entry = document.createElement('div');
-      const term = document.createElement('dt');
-      const detail = document.createElement('dd');
-      portfolioPreferences.copy(term, label);
-      portfolioPreferences.copy(detail, value);
-      entry.append(term, detail);
-      panel.querySelector('.notes').append(entry);
-    }
-
-    const next = panel.querySelector('.next-project');
-    const nextIndex = (index + 1) % projects.length;
-    next.dataset.go = nextIndex + 1;
-    next.textContent = projects[nextIndex].title + ' →';
-    return panel;
-  }
 
   projects.forEach((project, index) => {
-    const panel = project.slug ? renderProjectCase(project) : renderSampleProject(project, index);
+    const panel = renderProjectCase(project);
     if (project.logo) {
       const widget = track.querySelector('.project-links [data-go="' + (index + 1) + '"]');
       const logo = new Image();
@@ -473,9 +376,7 @@
   const panels = [...track.children];
   const positions = [[0, 0], [0, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]];
   const sectionHashes = new Map([[0, ''], [4, '#about'], [5, '#contact']]);
-  projects.forEach((project, index) => {
-    if (project.slug) sectionHashes.set(index + 1, '#' + project.slug);
-  });
+  projects.forEach((project, index) => sectionHashes.set(index + 1, '#' + project.slug));
   panels.forEach((panel, index) => {
     const [x, y] = positions[index];
     panel.style.left = (x * 100) + '%';
@@ -492,32 +393,15 @@
 
   function projectPreview(project, index) {
     const preview = document.createElement('section');
-    preview.className = 'hover-preview project-preview ' + (project.slug ? 'case-preview' : project.theme);
+    preview.className = 'hover-preview project-preview case-preview';
     preview.dataset.preview = String(index + 1);
-    if (project.slug) {
-      const image = new Image();
-      image.className = 'case-preview-image';
-      image.src = project.media.poster ?? project.media.src;
-      image.alt = '';
-      preview.append(image);
-    } else {
-      preview.style.setProperty('--preview-accent', project.accent);
-      const art = panels[index + 1].querySelector('.sample').cloneNode(true);
-      // Copy the canvas pixels from the detail view into the miniature screen.
-      art.querySelector('canvas').getContext('2d').drawImage(
-        panels[index + 1].querySelector('.sample canvas'), 0, 0,
-      );
-      art.classList.add('preview-screen');
-      const visual = document.createElement('div');
-      visual.className = 'preview-visual';
-      if (project.theme === 'walk-project') {
-        visual.innerHTML = '<div class="mini-route"><i></i></div>';
-      } else {
-        visual.innerHTML = '<div class="mini-terminal"><span>› build</span><span>› deploy</span><span data-copy="✓ ready">✓ ready</span></div>';
-      }
-      art.append(visual);
-      preview.append(art);
-    }
+    const image = new Image();
+
+    portfolioPreferences.setImage(image, project.media.poster ?? project.media.src);
+    image.alt = '';
+    const visual = project.media.sides ? renderPhoneGroup(project.media, image) : image;
+    visual.classList.add('case-preview-image');
+    preview.append(visual);
     const caption = document.createElement('div');
     caption.className = 'preview-caption';
     const title = document.createElement('strong');
