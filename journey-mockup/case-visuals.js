@@ -10,83 +10,123 @@ function renderPhones(items) {
     const figure = makeCaseElement('figure');
     const image = new Image();
     image.loading = 'lazy';
-    image.alt = '';
+    image.alt = item.label;
+    image.dataset.copyAlt = item.label;
     portfolioPreferences.setImage(image, item.poster ?? item.src);
-    figure.append(framePhone(image));
-    if (item.frames?.length > 1 || item.poster) installDemo(figure, image, item);
-    if (!item.hideCaption) figure.append(makeCaseElement('figcaption', item.label));
-    else {
-      image.alt = item.label;
-      image.dataset.copyAlt = item.label;
+    const device = framePhone(image);
+    figure.append(device);
+    if (item.video || item.frames?.length > 1 || item.poster) installDemo(device, image, item);
+    if (item.tier) {
+      const badge = makeCaseElement('figcaption', null, 'case-tier');
+      badge.dataset.tier = item.tier;
+      badge.textContent = item.tier;
+      figure.append(badge);
     }
     gallery.append(figure);
   }
   return gallery;
 }
 
-// Play once in view. All frames remain accessible manually with reduced motion.
-function installDemo(figure, image, item) {
-  const controls = makeCaseElement('div', null, 'case-playback');
-  const frames = item.frames;
+// Keep the original screenshot as the layout anchor, accessible label and static fallback.
+function installDemo(container, image, item) {
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const play = makeCaseElement('button', 'Play');
-  const count = makeCaseElement('span');
-  let index = 0, timer, started = false;
-  function show(next) {
-    index = (next + frames.length) % frames.length;
-    portfolioPreferences.setImage(image, frames[index]);
-    count.textContent = (index + 1) + '/' + frames.length;
-  }
-  function stop() {
-    clearTimeout(timer);
-    timer = null;
-    if (!frames) portfolioPreferences.setImage(image, item.poster);
-    portfolioPreferences.copy(play, 'Play');
-  }
-  function start() {
-    started = true;
-    portfolioPreferences.copy(play, 'Pause');
-    if (!frames) {
-      portfolioPreferences.setImage(image, item.src);
-      timer = setTimeout(stop, item.duration ?? 9000);
-      return;
-    }
-    if (index === frames.length - 1) show(0);
-    function next() {
-      show(index + 1);
-      if (index < frames.length - 1) timer = setTimeout(next, 1650);
-      else {
-        timer = null;
-        portfolioPreferences.copy(play, 'Replay');
-      }
-    }
-    timer = setTimeout(next, 1650);
-  }
-  play.onclick = () => timer ? stop() : start();
-  if (frames) {
-    const step = (direction, label, symbol) => {
-      const button = makeCaseElement('button');
-      button.textContent = symbol;
-      button.dataset.copyLabel = label;
-      button.onclick = () => {
-        started = true;
-        stop();
-        show(index + direction);
-      };
-      return button;
+  let visible = false;
+  let playing = false;
+  let timer;
+  let index = 0;
+  let video;
+  let tap;
+  if (item.video) {
+    video = makeCaseElement('video');
+    video.setAttribute('aria-hidden', 'true');
+    video.muted = true;
+    video.playsInline = true;
+    video.disablePictureInPicture = true;
+    video.preload = 'none';
+    video.onplaying = () => { video.hidden = false; };
+    video.hidden = true;
+    video.onended = () => {
+      if (playing) timer = setTimeout(playVideo, 950);
     };
-    controls.append(step(-1, 'Previous screen', '‹'), count, step(1, 'Next screen', '›'));
-    show(0);
+    container.append(video);
   }
-  controls.append(play);
-  figure.append(controls);
-  const visibility = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) {
-      if (timer) stop();
-    } else if (!started && !motion.matches) start();
-  }, { threshold: .2 });
-  visibility.observe(figure);
-  motion.addEventListener('change', () => { if (motion.matches) stop(); });
+  if (item.taps) {
+    tap = makeCaseElement('span', null, 'case-touch');
+    tap.setAttribute('aria-hidden', 'true');
+    container.append(tap);
+  }
+
+  function playVideo() {
+    const src = portfolioPreferences.translate(item.video);
+    if (video.getAttribute('src') !== src) {
+      video.hidden = true;
+      video.src = src;
+    }
+    video.play().catch(error => {
+      if (error.name !== 'AbortError') video.hidden = true;
+    });
+  }
+
+  function showFrame() {
+    const { frames, taps, durations } = item;
+    portfolioPreferences.setImage(image, frames[index]);
+    const last = index === frames.length - 1;
+    const duration = durations?.[index] ?? (last ? 2300 : 1550);
+    const point = taps?.[index];
+    if (point) {
+      const [x, y] = point;
+      tap.style.left = x + '%';
+      tap.style.top = y + '%';
+      tap.animate([
+        { opacity: 0, scale: 1.4 },
+        { opacity: 1, scale: .8, offset: .48 },
+        { opacity: 0, scale: 1.6 },
+      ], { duration: 440, delay: Math.max(0, duration - 300) });
+    }
+    timer = setTimeout(() => {
+      index = last ? 0 : index + 1;
+      showFrame();
+    }, duration);
+  }
+
+  function playGif() {
+    portfolioPreferences.setImage(image, item.src);
+    timer = setTimeout(() => {
+      portfolioPreferences.setImage(image, item.poster);
+      timer = setTimeout(playGif, 900);
+    }, item.duration ?? 5000);
+  }
+
+  function sync() {
+    const active = visible && !document.hidden && !motion.matches;
+    if (active === playing) return;
+    playing = active;
+    if (!active) {
+      clearTimeout(timer);
+      video?.pause();
+      tap?.getAnimations().forEach(animation => animation.cancel());
+      if (video) video.hidden = true;
+      index = 0;
+      portfolioPreferences.setImage(image, item.poster ?? item.src);
+    } else if (video) playVideo();
+    else if (item.frames) showFrame();
+    else playGif();
+  }
+
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting && entry.intersectionRatio >= .08;
+    sync();
+  }, { threshold: .08 });
+  observer.observe(container);
+  motion.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+  if (video) {
+    document.addEventListener('portfolio-language', () => {
+      if (!playing) return;
+      clearTimeout(timer);
+      playVideo();
+    });
+  }
 }
 
 function renderGuide({src, label, points}) {
@@ -212,7 +252,9 @@ function renderComparison({headers, rows}) {
   table.createTHead().append(row(headers, true));
   const body = table.createTBody();
   for (const values of rows) body.append(row(values, false));
-  return table;
+  const frame = makeCaseElement('div', null, 'case-table-frame');
+  frame.append(table);
+  return frame;
 }
 
 function renderCaseBlocks(block) {

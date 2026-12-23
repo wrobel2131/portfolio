@@ -118,13 +118,8 @@ const portfolioPreferences = (() => {
       'Zdjęcia poglądowe. Laminator to przykładowy model z Leroy Merlin.',
     'The homepage highlights featured and recently added sets. Each product page shows the set and a gallery of examples, such as a sticker on a laptop, water bottle or notebook.':
       'Na stronie głównej można zobaczyć polecane i ostatnio dodane zestawy. Karty produktów pokazują zawartość zestawu i przykłady, jak naklejka wygląda na laptopie, bidonie czy notesie.',
-    'Play': 'Odtwórz',
-    'Pause': 'Wstrzymaj',
-    'Replay': 'Powtórz',
     'Previous hint': 'Poprzednia wskazówka',
     'Next hint': 'Następna wskazówka',
-    'Next screen': 'Następny ekran',
-    'Previous screen': 'Poprzedni ekran',
     'Features': 'Funkcje',
     'Monetization': 'Monetyzacja',
     'Process diagram': 'Schemat procesu',
@@ -291,6 +286,7 @@ const portfolioPreferences = (() => {
     language = next;
     store('language', language);
     renderLanguage();
+    document.dispatchEvent(new Event('portfolio-language'));
     if (entered) typeGreeting();
   }
 
@@ -370,5 +366,5 @@ const portfolioPreferences = (() => {
     enterPortfolio();
   }
 
-  return { copy, setImage, initialize };
+  return { copy, setImage, translate, initialize };
 })();

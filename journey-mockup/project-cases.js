@@ -36,6 +36,7 @@ function renderCaseMedia(media) {
     picture.append(fallback, image);
     frame.append(picture);
   } else frame.append(media.sides ? renderPhoneGroup(media, image) : image);
+  if (media.video || media.frames?.length > 1) installDemo(frame, image, media);
   figure.append(frame);
   if (media.caption) figure.append(makeCaseElement('figcaption', media.caption));
   return figure;
