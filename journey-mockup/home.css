@@ -151,7 +151,7 @@
   .project-preview .preview-screen { max-height: 16cqh; height: 16cqh; padding: 5px 7px; }
   .home-links { inset: 24% 8% 46%; }
   .home-projects { top: 56%; bottom: 7%; }
-  .hotspot.david { left: 55%; }
+  .hotspot.david { left: 13%; }
   .david .hotspot-art { width: min(21cqw, 15cqh); height: min(34cqw, 22cqh); }
   .hotspot.mail { left: 87%; }
   .hotspot-art { width: min(19cqw, 16cqh); height: min(16cqw, 12cqh); }
