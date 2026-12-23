@@ -75,8 +75,8 @@ function installDemo(container, image, item) {
     const point = taps?.[index];
     if (point) {
       const [x, y] = point;
-      tap.style.left = x + '%';
-      tap.style.top = y + '%';
+      tap.style.left = image.offsetLeft + image.offsetWidth * x / 100 + 'px';
+      tap.style.top = image.offsetTop + image.offsetHeight * y / 100 + 'px';
       tap.animate([
         { opacity: 0, scale: 1.4 },
         { opacity: 1, scale: .8, offset: .48 },

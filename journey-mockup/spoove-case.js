@@ -20,7 +20,7 @@ function spooveDemo(video, poster, en, pl) {
 
 const spooveStaging = {
   href: 'https://staging.spoove.io/',
-  label: spooveCopy('Open staging (sign-in required)', 'Otwórz staging (wymaga logowania)'),
+  label: spooveCopy('Open staging', 'Otwórz staging'),
 };
 
 const spooveProject = {
@@ -269,5 +269,19 @@ const spooveProject = {
     photos: [
       spooveScreen('reference', 'Local API test panel', 'Lokalny panel do testowania API'),
     ],
+  }, {
+    id: 'website',
+    title: spooveCopy('Website', 'Strona internetowa'),
+    paragraphs: [spooveCopy(
+      'The Spoove website is currently on staging. As you scroll, the phone shows how a profile visit can lead to a conversation and a plan to train together.',
+      'Strona Spoove działa obecnie na stagingu. Podczas przewijania na ekranie telefonu widać, jak od wizyty na profilu można przejść do rozmowy i umówić się na wspólny trening.',
+    )],
+    media: [{
+      src: spooveCopy('projects/spoove/spoove-tour.webp', 'projects/spoove/spoove-tour-pl.webp'),
+      video: spooveCopy('projects/spoove/spoove-tour.mp4', 'projects/spoove/spoove-tour-pl.mp4'),
+      width: 1280, height: 800,
+      alt: spooveCopy('Scrolling through profiles, likes, chat and activities on the Spoove website.', 'Przewijanie strony Spoove przez prezentacje profili, polubień, czatu i aktywności.'),
+    }],
+    sources: [spooveStaging],
   }],
 };

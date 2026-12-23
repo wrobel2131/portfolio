@@ -202,6 +202,9 @@
   .case-facts { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 26px; }
   .case-story { grid-template-columns: 1fr; gap: 28px; }
 }
+@container (max-width: 783px) {
+  .case-mobile-gallery:has(figure:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @container (max-width: 470px) {
   .case-mobile-gallery:has(figure:nth-child(3)) { grid-template-columns: repeat(2, 1fr); gap: 28px 16px; }
 }
