@@ -76,9 +76,7 @@
     display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px max(16px, calc((100% - 1120px) / 2));
   }
   .project-bar button, .end-actions button { padding: 8px 11px; background: transparent; border: 1px solid transparent; font: 700 11px/1.2 var(--mono); min-height: 38px }
-  .project-bar button:hover, .project-bar button[aria-current], .end-actions button { border-color: var(--ink) }
-  .project-bar button[aria-current] { background: var(--accent) }
-  .project-nav { display: flex; gap: 3px }
+  .project-bar button:hover, .end-actions button { border-color: var(--ink) }
   .article { width: min(calc(100% - 36px), 1120px); margin-inline: auto; padding: clamp(22px, 5vw, 58px) 0 54px }
   .cover { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 28px; padding: clamp(24px, 5vw, 68px); background: var(--accent); border: 1px solid var(--ink); min-height: min(530px, 65dvh) }
   .cover h2 { font-size: clamp(40px, 7vw, 100px); letter-spacing: -.085em; line-height: .93; margin: 0 0 16px }
@@ -135,7 +133,11 @@
 <link rel="stylesheet" href="canvas.css">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="project-cases.css">
 <link rel="stylesheet" href="preferences.css">
+<script src="dogklejki-case.js"></script>
+<script src="spoove-case.js"></script>
+<script src="amedare-case.js"></script>
 <script src="preferences.js"></script>
 </head>
 <body>
@@ -162,7 +164,10 @@
           <span class="greeting-part" aria-hidden="true"><span class="greeting-base" data-copy="Hi, I’m">Hi, I’m</span><span class="greeting-ink"></span></span>
           <span class="greeting-part greeting-name" aria-hidden="true"><span class="greeting-base">Dawid.</span><span class="greeting-ink"></span></span>
         </h1>
-        <p data-copy="I’m a software engineer.">I’m a software engineer.</p>
+        <p class="greeting-subtitle">
+          <span class="greeting-base" data-copy="I’m a software engineer.">I’m a software engineer.</span>
+          <span class="greeting-ink" aria-hidden="true"></span>
+        </p>
       </div>
       <nav class="hotspots home-links" aria-label="About and contact" data-copy-label="About and contact">
         <button class="hotspot david" data-go="4" data-preview-side="right"><span class="hotspot-art"><img class="david-idle" src="widgets/flat-david.png" alt="" fetchpriority="high" draggable="false"><span class="david-greeting" aria-hidden="true"></span></span><strong data-copy="About me">About me</strong></button>
@@ -171,9 +176,9 @@
       <section class="home-projects" aria-labelledby="home-projects-title">
         <h2 id="home-projects-title" data-copy="My Projects">My Projects</h2>
         <nav class="hotspots project-links" aria-labelledby="home-projects-title">
-          <button class="hotspot rep" data-go="1"><span class="hotspot-art"><canvas id="rep-art" width="72" height="52" aria-hidden="true"></canvas></span><strong>Rep Log</strong></button>
-          <button class="hotspot walk" data-go="2"><span class="hotspot-art"><canvas id="walk-art" width="56" height="62" aria-hidden="true"></canvas></span><strong>Walk Notes</strong></button>
-          <button class="hotspot deploy" data-go="3"><span class="hotspot-art"><canvas id="deploy-art" width="64" height="60" aria-hidden="true"></canvas></span><strong>Deploy Desk</strong></button>
+          <button class="hotspot dogklejki" data-go="1"><span class="hotspot-art"></span><strong></strong></button>
+          <button class="hotspot spoove" data-go="2"><span class="hotspot-art"></span><strong></strong></button>
+          <button class="hotspot amedare" data-go="3"><span class="hotspot-art"></span><strong></strong></button>
         </nav>
       </section>
       <div class="previews" aria-hidden="true">
@@ -189,27 +194,33 @@
     </section>
   </div></div>
 </main>
-<template id="project-template">
-  <section class="panel project" inert>
+<template id="case-template">
+  <section class="panel project project-case" inert>
     <div class="project-bar">
       <button data-go="0" data-copy="← Home">← Home</button>
-      <nav class="project-nav" aria-label="Projects" data-copy-label="Projects"></nav>
     </div>
-    <article class="article">
-      <header class="cover">
-        <div><p class="eyebrow" data-copy="Sample project">Sample project</p><h2 tabindex="-1"></h2><p class="summary"></p></div>
-        <div class="sample" aria-hidden="true">
-          <div class="sample-header"><span class="sample-title"></span><span class="icon"></span></div>
-          <div class="sample-rows"></div>
+    <article class="article case-layout">
+      <header class="case-overview">
+        <div class="case-identity">
+          <img class="case-logo" alt="" width="100" height="100">
+          <div>
+            <h2 tabindex="-1"></h2>
+            <p class="case-summary"></p>
+            <div class="case-links"></div>
+          </div>
         </div>
       </header>
-      <dl class="notes"></dl>
-      <div class="chapters">
-        <section class="chapter"><h3 data-copy="The problem">The problem</h3><p class="problem"></p></section>
-        <section class="chapter"><h3 data-copy="How it works">How it works</h3><p class="approach"></p></section>
-        <section class="chapter"><h3 data-copy="What comes next">What comes next</h3><p class="next"></p></section>
-        <div class="end-actions"><button data-go="0" data-copy="← Home">← Home</button><button class="next-project"></button></div>
+      <div class="case-content">
+        <dl class="case-facts"></dl>
+        <details class="case-toc case-toc-mobile">
+          <summary data-copy="Contents">Contents</summary>
+          <ol></ol>
+        </details>
+        <div class="case-chapters"></div>
       </div>
+      <nav class="case-toc case-toc-desktop" aria-label="Contents" data-copy-label="Contents">
+        <ol></ol>
+      </nav>
     </article>
   </section>
 </template>
@@ -337,104 +348,25 @@
 <script src="motion.js"></script>
 <script src="pixel-objects.js"></script>
 <script src="fetch.js"></script>
+<script src="case-process.js"></script>
+<script src="case-visuals.js"></script>
+<script src="project-cases.js"></script>
 <script>
-  const projects = [
-    {
-      title: 'Rep Log', accent: '#cfe78e', icon: 'bar', category: 'Training tracker', status: 'Example · In progress', theme: 'rep-project',
-      summary: 'A lifting journal for logging sets and spotting progress over time.',
-      sample: 'Bench press', rows: [['Set 01', '120 kg × 5'], ['Set 02', '140 kg × 3'], ['Set 03', '160 kg × 1']],
-      problem: 'At the rack, logging a set should be as quick as writing it down. Later, the harder part is finding the sessions worth comparing.',
-      approach: 'The logger keeps weight and reps on one screen. A history view groups sets by lift so you can pull up the last bench session before starting the next one.',
-      next: 'A useful next step would be a progress view that shows top sets and training volume over time.',
-    },
-    {
-      title: 'Walk Notes', accent: '#fac1a5', icon: 'paw', category: 'Dog walk journal', status: 'Example · Concept', theme: 'walk-project',
-      summary: 'A small journal for favorite routes, quiet spots, and long walks.',
-      sample: 'Recent walks', rows: [['Park loop', '35 min'], ['River path', '50 min'], ['Evening loop', '20 min']],
-      problem: 'A route name rarely captures what made a walk good. A quiet stretch, a water stop, or a busy crossing can matter more than distance.',
-      approach: 'Each entry keeps the route, duration, and a short note together. Favorite walks are easy to find again when there’s time for a longer outing.',
-      next: 'Saved route groups could make it easier to choose a walk based on available time.',
-    },
-    {
-      title: 'Deploy Desk', accent: '#d7cdf8', icon: 'terminal', category: 'Deployment dashboard', status: 'Example · Shipped', theme: 'deploy-project',
-      summary: 'A dashboard that shows what’s running across environments.',
-      sample: 'Environments', rows: [['Production', 'Healthy'], ['Staging', 'Deploying'], ['Preview', 'Ready']],
-      problem: 'When an environment behaves unexpectedly, it takes time to establish which version is running and what changed last.',
-      approach: 'A single view puts status, build identifiers, and the most recent deployment together for each environment.',
-      next: 'A deployment history could make it easier to trace a change back to the release that introduced it.',
-    },
-  ];
-
-  const icons = {
-    bar: ['................','................','................','...##......##...','...##......##...','.####......####.','.####......####.','.##############.','.##############.','.####......####.','.####......####.','...##......##...','...##......##...','................','................','................'],
-    paw: ['................','................','....##....##....','...####..####...','...####..####...','....##....##....','.##..........##.','####...##...####','####..####..####','.##..######..##.','....########....','....########....','....###..###....','................','................','................'],
-    terminal: ['................','................','.##############.','.##############.','.##..........##.','.##.#........##.','.##..#.......##.','.##...#......##.','.##..#.......##.','.##.#........##.','.##....####..##.','.##..........##.','.##############.','.##############.','................','................'],
-  };
-
-  function drawIcon(holder, icon) {
-    const canvas = document.createElement('canvas');
-    canvas.width = canvas.height = 16;
-    holder.setAttribute('aria-hidden', 'true');
-    holder.append(canvas);
-    const context = canvas.getContext('2d');
-    context.fillStyle = '#23251e';
-    icons[icon].forEach((row, y) => [...row].forEach((pixel, x) => {
-      if (pixel === '#') context.fillRect(x, y, 1, 1);
-    }));
-  }
-
+  const projects = [dogklejkiProject, spooveProject, amedareProject];
   const track = document.querySelector('.track');
   const camera = document.querySelector('.camera');
-  const template = document.getElementById('project-template');
+
   projects.forEach((project, index) => {
-    const panel = template.content.firstElementChild.cloneNode(true);
-    const heading = panel.querySelector('h2');
-    heading.id = 'project-' + (index + 1);
-    heading.textContent = project.title;
-    panel.setAttribute('aria-labelledby', heading.id);
-    panel.style.setProperty('--accent', project.accent);
-    panel.classList.add(project.theme);
-
-    for (const [selector, value] of Object.entries({
-      '.summary': project.summary, '.sample-title': project.sample, '.problem': project.problem,
-      '.approach': project.approach, '.next': project.next,
-    })) portfolioPreferences.copy(panel.querySelector(selector), value);
-
-    for (const [label, value] of project.rows) {
-      const row = document.createElement('div');
-      row.className = 'sample-row';
-      for (const text of [label, value]) {
-        const cell = document.createElement('span');
-        portfolioPreferences.copy(cell, text);
-        row.append(cell);
-      }
-      panel.querySelector('.sample-rows').append(row);
+    const panel = renderProjectCase(project);
+    if (project.logo) {
+      const widget = track.querySelector('.project-links [data-go="' + (index + 1) + '"]');
+      const logo = new Image();
+      logo.src = project.logo;
+      logo.alt = '';
+      logo.draggable = false;
+      widget.querySelector('.hotspot-art').append(logo);
+      widget.querySelector('strong').textContent = project.title;
     }
-    drawIcon(panel.querySelector('.icon'), project.icon);
-
-    for (const [label, value] of [['Project type', project.category], ['Status', project.status], ['Focus', 'Software engineering']]) {
-      const entry = document.createElement('div');
-      const term = document.createElement('dt');
-      const detail = document.createElement('dd');
-      portfolioPreferences.copy(term, label);
-      portfolioPreferences.copy(detail, value);
-      entry.append(term, detail);
-      panel.querySelector('.notes').append(entry);
-    }
-
-    projects.forEach((destination, i) => {
-      const button = document.createElement('button');
-      button.dataset.go = i + 1;
-      button.textContent = String(i + 1).padStart(2, '0');
-      button.setAttribute('aria-label', destination.title);
-      if (i === index) button.setAttribute('aria-current', 'location');
-      panel.querySelector('.project-nav').append(button);
-    });
-
-    const next = panel.querySelector('.next-project');
-    const nextIndex = (index + 1) % projects.length;
-    next.dataset.go = nextIndex + 1;
-    next.textContent = projects[nextIndex].title + ' →';
     track.append(panel);
   });
 
@@ -444,6 +376,7 @@
   const panels = [...track.children];
   const positions = [[0, 0], [0, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]];
   const sectionHashes = new Map([[0, ''], [4, '#about'], [5, '#contact']]);
+  projects.forEach((project, index) => sectionHashes.set(index + 1, '#' + project.slug));
   panels.forEach((panel, index) => {
     const [x, y] = positions[index];
     panel.style.left = (x * 100) + '%';
@@ -460,25 +393,15 @@
 
   function projectPreview(project, index) {
     const preview = document.createElement('section');
-    preview.className = 'hover-preview project-preview ' + project.theme;
+    preview.className = 'hover-preview project-preview case-preview';
     preview.dataset.preview = String(index + 1);
-    preview.style.setProperty('--preview-accent', project.accent);
-    const art = panels[index + 1].querySelector('.sample').cloneNode(true);
-    // Copy the canvas pixels from the detail view into the miniature screen.
-    art.querySelector('canvas').getContext('2d').drawImage(
-      panels[index + 1].querySelector('.sample canvas'), 0, 0,
-    );
-    art.classList.add('preview-screen');
-    const visual = document.createElement('div');
-    visual.className = 'preview-visual';
-    if (project.theme === 'rep-project') {
-      visual.innerHTML = '<div class="mini-chart"><i></i><i></i><i></i><i></i><i></i></div>';
-    } else if (project.theme === 'walk-project') {
-      visual.innerHTML = '<div class="mini-route"><i></i></div>';
-    } else {
-      visual.innerHTML = '<div class="mini-terminal"><span>› build</span><span>› deploy</span><span data-copy="✓ ready">✓ ready</span></div>';
-    }
-    art.append(visual);
+    const image = new Image();
+
+    portfolioPreferences.setImage(image, project.media.poster ?? project.media.src);
+    image.alt = '';
+    const visual = project.media.sides ? renderPhoneGroup(project.media, image) : image;
+    visual.classList.add('case-preview-image');
+    preview.append(visual);
     const caption = document.createElement('div');
     caption.className = 'preview-caption';
     const title = document.createElement('strong');
@@ -486,7 +409,7 @@
     const category = document.createElement('span');
     portfolioPreferences.copy(category, project.category);
     caption.append(title, category);
-    preview.append(art, caption);
+    preview.append(caption);
     previews.append(preview);
   }
 
@@ -499,12 +422,16 @@
   function moveTo(index, { instant = false } = {}) {
     if (index === active || !panels[index]) return;
     if (active === 0) homeTrigger = document.activeElement;
+    const previousAnimation = panels[active].querySelector('[data-case-animation]');
+    if (previousAnimation) previousAnimation.src = previousAnimation.dataset.casePoster;
     panels[active].inert = true;
     active = index;
     homeWidgets.hidePreview();
     contactWidgets.hidePreview();
     const destination = panels[index];
     destination.inert = false;
+    const animation = destination.querySelector('[data-case-animation]');
+    if (animation) animation.src = animation.dataset.caseAnimation;
     destination.scrollTop = 0;
     activateSectionScroll(index === 0 ? null : destination);
     const [x, y] = positions[index];
@@ -533,8 +460,8 @@
 
   function navigateTo(index) {
     if (index === active || !panels[index]) return;
-    const hash = sectionHashes.get(index);
-    if (hash !== undefined && location.hash !== hash) {
+    const hash = sectionHashes.get(index) ?? '';
+    if (location.hash !== hash) {
       const url = new URL(location.href);
       url.hash = hash;
       history.pushState(null, '', url);

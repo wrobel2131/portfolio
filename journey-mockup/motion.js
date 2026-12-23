@@ -276,10 +276,13 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
   }
 
   for (const object of hotspots) {
-    if (object.matches('a')) object.addEventListener('focus', () => {
-      if (!object.matches(':focus-visible')) return;
+    function showCenteredPreview() {
       const bounds = object.getBoundingClientRect();
       movePreview(object, bounds, { x: (bounds.left + bounds.right) / 2, y: (bounds.top + bounds.bottom) / 2 });
+    }
+    const previewButton = object.matches('button[data-widget][aria-describedby]');
+    if (object.matches('a') || previewButton) object.addEventListener('focus', () => {
+      if (object.matches(':focus-visible')) showCenteredPreview();
     });
     object.addEventListener('blur', () => {
       if (!drag && hoverTarget === object) hidePreview();
@@ -348,6 +351,15 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
       event.stopPropagation();
     }
     object.addEventListener('click', suppressDragActivation);
+    if (previewButton) {
+      object.addEventListener('click', showCenteredPreview);
+      object.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && hoverTarget === object) {
+          event.stopPropagation();
+          hidePreview();
+        }
+      });
+    }
     object.addEventListener('auxclick', suppressDragActivation);
     object.addEventListener('keydown', event => {
       const step = { ArrowLeft: [-18, 0], ArrowRight: [18, 0], ArrowUp: [0, -18], ArrowDown: [0, 18] }[event.key];

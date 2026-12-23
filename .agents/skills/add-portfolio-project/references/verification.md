@@ -1,0 +1,22 @@
+# Kontrola gotowej makiety
+
+Wykonaj sprawdzenia dotyczące danego projektu i wspólnych elementów. Napraw znalezione błędy. W podsumowaniu oddziel wykonane testy od niedostępnych.
+
+## Przed commitem
+
+- Przejrzyj `git status --short`, różnice i listę nowych plików. Sprawdź, czy repozytorium zawiera wszystkie plakaty, klatki, filmy, ikony i tłumaczenia. Wyklucz pliki robocze, dane prywatne, klucze i adresy z tokenami.
+- Porównaj stronę główną z wersją wyjściową w obu motywach. Sprawdź położenie widżetów, logo, podglądy i kliknięcie każdego projektu. Nie zmieniaj globalnej palety przy dopasowaniu tła projektu.
+- Otwórz adres z fragmentem, przewiń i odśwież. Początek projektu powinien być widoczny. Sprawdź powrót, Wstecz, Dalej, About i Contact. Oba spisy treści mają działać także klawiaturą, podświetlać aktywną pozycję i zachowywać adres projektu.
+- Sprawdź PL i EN, jasny i ciemny motyw, zmianę języka w trakcie pokazu oraz ograniczenie ruchu. Przetestuj telefon, tablet i desktop, np. szerokości 320, 390, 720, 768, 1024 i 1400 px. Sprawdź przełamanie spisu, tytuły, odstępy, tabelę i brak przewijania w poziomie.
+
+## Oględziny materiałów
+
+- Obejrzyj otwarcie i wszystkie galerie. Sprawdź pełne ramki telefonów, brak obcięcia paska stanu i dolnych kontrolek, jednolite wymiary oraz brak ruchu zwykłych zdjęć po najechaniu.
+- W Chrome i WebKit sprawdź w obu motywach linie obok telefonu i groty na jasnych oraz ciemnych obszarach zrzutu. Jeśli masz dostęp do Safari, sprawdź je także bezpośrednio. Skontroluj oba języki, kolizje tekstu i trafienie w przyciski. Na telefonie przejdź przez wszystkie wskazówki w obu kierunkach.
+- Obejrzyj pełny cykl demonstracji wraz z przerwą i powrotem do początku. Wyjdź poza widok i wróć. Przy ograniczonym ruchu powinien zostać czytelny plakat i komplet kroków. Nie może być widocznych kontrolek odtwarzania ani zbędnych podpisów.
+- Przejdź także przez edycję, zapis, wszystkie opcje ustawień i różnice uprawnień, jeśli występują. Sprawdź zgodność z kodem. Dla API obejrzyj panel po zalogowaniu. Dla strony sprawdź pętlę, link i krótki tytuł w spisie i nagłówku.
+- W sklepie sprawdź wyśrodkowanie strzałek względem całych kroków i kolejność podświetleń na każdej szerokości. Sprzęt sprawdź myszą, dotykiem, klawiaturą i po zmianie szerokości. Widżety oraz podglądy muszą pozostać w sekcji.
+
+## Z czystej kopii
+
+Po lokalnym commicie otwórz `journey-mockup/index.html` z nowej, czystej kopii tego commita przez `file://`, bez działającego serwera deweloperskiego. Sprawdź ponownie wejścia do wszystkich projektów, zmienione scenariusze i oba języki. Zweryfikuj konsolę, brakujące pliki oraz odtwarzanie filmów. Po scaleniu sprawdź wynikową gałąź i jej stan Git.

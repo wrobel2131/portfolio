@@ -12,7 +12,6 @@ const portfolioPreferences = (() => {
     'About me.': 'O mnie.',
     'Contact': 'Kontakt',
     'My Projects': 'Moje projekty',
-    'Projects': 'Projekty',
     'Meet Dawid': 'Poznaj Dawida',
     'Get in touch': 'Skontaktuj się',
     'Email · LinkedIn · GitHub · Instagram': 'E-mail · LinkedIn · GitHub · Instagram',
@@ -25,6 +24,7 @@ const portfolioPreferences = (() => {
     'What comes next': 'Co dalej',
     'Project type': 'Typ projektu',
     'Focus': 'Obszar',
+    'Software engineering': 'Inżynieria oprogramowania',
     'Experience': 'Doświadczenie',
     'Warsaw · Remote': 'Warszawa · Praca zdalna',
     'Kraków · Hybrid': 'Kraków · Praca hybrydowa',
@@ -54,43 +54,78 @@ const portfolioPreferences = (() => {
     'Say hello.': 'Napisz do mnie.',
     'Email': 'E-mail',
     'Open your email app': 'Otwórz aplikację pocztową',
-    'Training tracker': 'Dziennik treningowy',
-    'Example · In progress': 'Przykład · W trakcie',
-    'A lifting journal for logging sets and spotting progress over time.':
-      'Dziennik treningu siłowego do zapisywania serii i śledzenia postępów.',
-    'Bench press': 'Wyciskanie na ławce',
-    'Set 01': 'Seria 01', 'Set 02': 'Seria 02', 'Set 03': 'Seria 03',
-    'At the rack, logging a set should be as quick as writing it down. Later, the harder part is finding the sessions worth comparing.':
-      'Na siłowni zapisanie serii powinno być tak szybkie jak notatka na papierze. Później trudniej znaleźć treningi, które warto porównać.',
-    'The logger keeps weight and reps on one screen. A history view groups sets by lift so you can pull up the last bench session before starting the next one.':
-      'Ciężar i liczba powtórzeń są na jednym ekranie. Historia grupuje serie według ćwiczenia, więc przed treningiem łatwo sprawdzić ostatnie wyciskanie.',
-    'A useful next step would be a progress view that shows top sets and training volume over time.':
-      'Następnym krokiem mógłby być widok najlepszych serii i objętości treningu w czasie.',
-    'Dog walk journal': 'Dziennik spacerów z psem',
-    'Example · Concept': 'Przykład · Koncepcja',
-    'A small journal for favorite routes, quiet spots, and long walks.':
-      'Mały dziennik ulubionych tras, spokojnych miejsc i długich spacerów.',
-    'Recent walks': 'Ostatnie spacery',
-    'Park loop': 'Pętla przez park', 'River path': 'Ścieżka nad rzeką', 'Evening loop': 'Wieczorna pętla',
-    'A route name rarely captures what made a walk good. A quiet stretch, a water stop, or a busy crossing can matter more than distance.':
-      'Nazwa trasy rzadko mówi, co sprawiło, że spacer był udany. Cichy odcinek, postój na wodę lub ruchliwe przejście mogą być ważniejsze niż dystans.',
-    'Each entry keeps the route, duration, and a short note together. Favorite walks are easy to find again when there’s time for a longer outing.':
-      'Każdy wpis zawiera trasę, czas i krótką notatkę. Kiedy jest czas na dłuższy spacer, łatwo wrócić do ulubionej trasy.',
-    'Saved route groups could make it easier to choose a walk based on available time.':
-      'Grupowanie zapisanych tras ułatwiłoby wybór spaceru w zależności od dostępnego czasu.',
-    'Deployment dashboard': 'Panel wdrożeń',
-    'Example · Shipped': 'Przykład · Wdrożony',
-    'A dashboard that shows what’s running across environments.':
-      'Panel pokazujący, co działa na poszczególnych środowiskach.',
-    'Environments': 'Środowiska',
-    'Production': 'Produkcja', 'Healthy': 'Działa', 'Deploying': 'Wdrażanie', 'Preview': 'Podgląd',
-    'Ready': 'Gotowe', '✓ ready': '✓ gotowe',
-    'When an environment behaves unexpectedly, it takes time to establish which version is running and what changed last.':
-      'Gdy środowisko zachowuje się nieoczekiwanie, ustalenie aktualnej wersji i ostatnich zmian zajmuje czas.',
-    'A single view puts status, build identifiers, and the most recent deployment together for each environment.':
-      'Jeden widok pokazuje status, identyfikator kompilacji i ostatnie wdrożenie dla każdego środowiska.',
-    'A deployment history could make it easier to trace a change back to the release that introduced it.':
-      'Historia wdrożeń ułatwiłaby ustalenie, w którym wydaniu pojawiła się dana zmiana.',
+    'Contents': 'Spis treści',
+    'Overview': 'Przegląd',
+    'Problem and solution': 'Problem i rozwiązanie',
+    'What the shop needed': 'Co było potrzebne',
+    'How the shop works': 'Jak działa sklep',
+    'My contribution': 'Mój wkład',
+    'Role': 'Rola',
+    'Period': 'Okres',
+    'Platform': 'Platforma',
+    'Technologies': 'Technologie',
+    'Status': 'Status',
+    'In progress': 'W trakcie',
+    'Online shop': 'Sklep internetowy',
+    'Visit the site': 'Otwórz stronę',
+    'An online shop with illustrated sticker sets for dog lovers, organized by breed.':
+      'Sklep internetowy z zestawami ilustrowanych naklejek dla miłośników psów, uporządkowanymi według ras.',
+    'A tour of Dogklejki, from the homepage and information pages through the shop to checkout':
+      'Przejście przez stronę główną Dogklejek i podstrony informacyjne, a następnie przez sklep do kasy',
+    'Featured sets on the homepage': 'Polecane zestawy na stronie głównej',
+    'Doberman product page': 'Karta zestawu Doberman',
+    'About the shop': 'O nas',
+    'The idea is to turn each sticker purchase into a small contribution to dogs in shelters. I set aside part of the proceeds so the shop can support shelters as orders come in.':
+      'Chciałem, żeby kupno naklejek było też prostym sposobem na pomoc psom w schroniskach. Dlatego z zakupów w Dogklejkach odkładam część wpływów na ten cel.',
+    'I built a custom WooCommerce plugin that counts completed orders and adds the amount set aside from those orders to a running total. The page shows that total, and the funds collected will be transferred to shelters.':
+      'Napisałem własną wtyczkę do WooCommerce. Wtyczka uwzględnia zrealizowane zamówienia i dolicza przeznaczoną z nich część wpływów do wspólnej puli. Na stronie widać aktualną sumę, a zebrane środki trafią do schronisk.',
+    'I chose it for its price and low ink consumption when printing test sheets and full sets.':
+      'Wybrałem go ze względu na cenę i wydajność tuszu przy drukowaniu prób i całych zestawów.',
+    'VEVOR cold laminator': 'Laminator VEVOR na zimno',
+    'I wanted firm, even pressure and cold lamination. This manual model was easy to use and fit my budget.':
+      'Zależało mi na mocnym, równym docisku i laminowaniu na zimno. Ten ręczny model jest prosty w obsłudze i mieścił się w budżecie.',
+    'I chose it because it was easy to use for cutting the stickers to shape.':
+      'Wybrałem go ze względu na prostą obsługę przy wycinaniu naklejek po obrysie.',
+    'Help with us': 'Pomagaj z nami',
+    'Sticker catalog': 'Katalog naklejek',
+    'Checkout and order summary': 'Kasa i podsumowanie zamówienia',
+    'Paper samples and print tests': 'Próbki papieru i wydruki testowe',
+    'Sticker sets ready to pack': 'Zestawy gotowe do pakowania',
+    'Workshop photo coming later': 'Miejsce na zdjęcie z pracowni',
+    'Product imagery is provisional while the shop is in development.':
+      'Zdjęcia produktowe w sklepie są na razie poglądowe.',
+    'Shop development and operations': 'Tworzenie i prowadzenie sklepu',
+    'Late 2025 – present': 'Koniec 2025 – obecnie',
+    'Someone looking for stickers of their dog’s breed needs an easy way to find the right set and see what it includes.':
+      'Kto szuka naklejek ze swoją ulubioną rasą psa, powinien łatwo znaleźć odpowiedni zestaw i zobaczyć jego zawartość.',
+    'Dogklejki organizes sets by breed and gives each set its own product page with a gallery, availability and an option to add the set to the cart.':
+      'Dogklejki grupują zestawy według ras. Karta każdego zestawu pokazuje galerię, dostępność i pozwala dodać go do koszyka.',
+    'I’m responsible for building and running the online shop.':
+      'Odpowiadam za stworzenie strony i prowadzenie sklepu internetowego.',
+    'I design, produce and pack the sticker sets.':
+      'Projektuję, produkuję i pakuję zestawy naklejek.',
+    'The catalog': 'Katalog zestawów',
+    'Sticker production': 'Produkcja naklejek',
+    'Learning to make the stickers took several rounds of test prints. I tried papers mostly from Amazon and suppliers in China. Plenty looked fine at first, but fell short on durability, color or print quality. After comparing the results, I settled on a paper that met all three criteria.':
+      'Zanim nauczyłem się robić naklejki tak, jak chciałem, zrobiłem kilka rund próbnych wydruków. Testowałem papiery głównie z Amazona i od dostawców z Chin. Sporo z nich wyglądało dobrze na pierwszy rzut oka, ale odpadało przy porównaniu trwałości, kolorów albo jakości wydruku. Dopiero po tych próbach wybrałem papier, który sprawdził się pod każdym z tych względów.',
+    'I finish the prints with ORAGUARD 215, a 75 µm polymeric PVC overlaminate with UV protection. ORAFOL also lists resistance to water in its room-temperature tests.':
+      'Wydruki zabezpieczam laminatem ORAGUARD 215. To folia z polimerowego PVC o grubości 75 µm, która chroni przed promieniowaniem UV. ORAFOL podaje też odporność folii na wodę w testach w temperaturze pokojowej.',
+    'ORAFOL technical data': 'Karta techniczna ORAFOL',
+    'Once a design is ready, I print it on an Epson EcoTank ET-2850. I laminate the sheet and cut around each illustration with a Silhouette Cameo 4, then put the finished stickers into sets and pack them for shipping.':
+      'Gotowy projekt drukuję na Epsonie EcoTank ET-2850. Nakładam laminat i wycinam ilustracje po obrysie na Silhouette Cameo 4. Na koniec kompletuję naklejki w zestawy i pakuję je do wysyłki.',
+    'Equipment': 'Sprzęt',
+    'Reference photos. The laminator is an example from Leroy Merlin.':
+      'Zdjęcia poglądowe. Laminator to przykładowy model z Leroy Merlin.',
+    'The homepage highlights featured and recently added sets. Each product page shows the set and a gallery of examples, such as a sticker on a laptop, water bottle or notebook.':
+      'Na stronie głównej można zobaczyć polecane i ostatnio dodane zestawy. Karty produktów pokazują zawartość zestawu i przykłady, jak naklejka wygląda na laptopie, bidonie czy notesie.',
+    'Previous hint': 'Poprzednia wskazówka',
+    'Next hint': 'Następna wskazówka',
+    'Features': 'Funkcje',
+    'Monetization': 'Monetyzacja',
+    'Process diagram': 'Schemat procesu',
+    ...dogklejkiPolish,
+    ...spoovePolish,
+    ...amedarePolish,
   };
   const root = document.documentElement;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -110,6 +145,7 @@ const portfolioPreferences = (() => {
   let savedTheme = read('theme');
   let theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : systemDark.matches ? 'dark' : 'light';
   let typingTimer;
+  let subtitleTimer;
   let entered = false;
   root.lang = language;
   root.dataset.theme = theme;
@@ -123,7 +159,16 @@ const portfolioPreferences = (() => {
     node.textContent = translate(english);
   }
 
+  function setImage(image, path) {
+    image.dataset.copySrc = path;
+    image.src = translate(path);
+  }
+
   function renderLanguage() {
+    for (const image of document.querySelectorAll('[data-copy-src]')) {
+      const path = translate(image.dataset.copySrc);
+      if (path !== image.getAttribute('src')) image.src = path;
+    }
     root.lang = language;
     document.title = translate('Hi, I’m Dawid.');
     for (const node of document.querySelectorAll('[data-copy]')) node.textContent = translate(node.dataset.copy);
@@ -139,23 +184,35 @@ const portfolioPreferences = (() => {
 
   function finishGreeting() {
     clearTimeout(typingTimer);
-    const heading = document.getElementById('home-title');
-    heading.classList.remove('typing');
-    for (const part of heading.querySelectorAll('.greeting-ink')) part.classList.remove('typing-active');
+    clearTimeout(subtitleTimer);
+    const hero = document.querySelector('.home .hero');
+    hero.classList.remove('typing');
+    for (const part of hero.querySelectorAll('.greeting-ink')) part.classList.remove('typing-active');
   }
 
   function typeGreeting() {
     finishGreeting();
     if (reducedMotion.matches) return;
-    const heading = document.getElementById('home-title');
-    const parts = [...heading.querySelectorAll('.greeting-part')].map(part => ({
+    const hero = document.querySelector('.home .hero');
+    const parts = [...hero.querySelectorAll('.greeting-part')].map(part => ({
       text: Array.from(part.querySelector('.greeting-base').textContent),
       output: part.querySelector('.greeting-ink'),
     }));
-    parts.forEach(({ output }) => { output.textContent = ''; });
-    heading.classList.add('typing');
+    const subtitle = hero.querySelector('.greeting-subtitle');
+    const subtitleText = Array.from(subtitle.querySelector('.greeting-base').textContent);
+    const subtitleOutput = subtitle.querySelector('.greeting-ink');
+    for (const { output } of parts) output.textContent = '';
+    subtitleOutput.textContent = '';
+    hero.classList.add('typing');
     let index = 0;
     let length = 0;
+
+    function typeSubtitle(length = 1) {
+      subtitleOutput.textContent = subtitleText.slice(0, length).join('');
+      if (length < subtitleText.length) {
+        subtitleTimer = setTimeout(() => typeSubtitle(length + 1), 52);
+      }
+    }
 
     function step() {
       const part = parts[index];
@@ -170,7 +227,9 @@ const portfolioPreferences = (() => {
         length = 0;
         typingTimer = setTimeout(step, 80);
       } else {
-        typingTimer = setTimeout(finishGreeting, 2250);
+        const subtitleDelay = 80;
+        subtitleTimer = setTimeout(typeSubtitle, subtitleDelay);
+        typingTimer = setTimeout(finishGreeting, Math.max(2250, subtitleDelay + 52 * subtitleText.length));
       }
     }
     step();
@@ -227,6 +286,7 @@ const portfolioPreferences = (() => {
     language = next;
     store('language', language);
     renderLanguage();
+    document.dispatchEvent(new Event('portfolio-language'));
     if (entered) typeGreeting();
   }
 
@@ -306,5 +366,5 @@ const portfolioPreferences = (() => {
     enterPortfolio();
   }
 
-  return { copy, initialize };
+  return { copy, setImage, translate, initialize };
 })();
