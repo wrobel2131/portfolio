@@ -1,0 +1,12 @@
+{
+  "name": "dawid-wrobel-portfolio",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "../journey-mockup"
+  },
+  "routes": [
+    { "pattern": "wrobel.dev", "custom_domain": true }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-deploy",
+  "private": true,
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  },
+  "scripts": {
+    "check": "node check.mjs && wrangler deploy --dry-run",
+    "deploy": "wrangler deploy"
+  }
+}
