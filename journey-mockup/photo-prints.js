@@ -1,6 +1,5 @@
 function initializePrints(gallery) {
   const prints = [...gallery.querySelectorAll('.photo-print')];
-  const reset = gallery.querySelector('.photo-reset');
   let drag;
 
   function select(print) {
@@ -8,7 +7,6 @@ function initializePrints(gallery) {
     prints.splice(prints.indexOf(print), 1);
     prints.push(print);
     prints.forEach((item, index) => item.style.zIndex = index);
-    reset.hidden = false;
   }
 
   function move(print, x, y) {
@@ -42,13 +40,4 @@ function initializePrints(gallery) {
       move(print, print.offsetLeft + step[0], print.offsetTop + step[1]);
     });
   }
-
-  reset.addEventListener('click', () => {
-    for (const print of prints) {
-      print.classList.remove('selected');
-      print.removeAttribute('style');
-    }
-    reset.hidden = true;
-    gallery.querySelector('.photo-print').focus({ preventScroll: true });
-  });
 }

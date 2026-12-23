@@ -56,13 +56,6 @@
 .photo-print.selected { touch-action: pinch-zoom; }
 .photo-print:active { cursor: grabbing; box-shadow: 0 12px 30px #241a1438; }
 .photo-print:focus-visible { z-index: 4 !important; }
-#photo-help, .photo-reset {
-  position: absolute; bottom: -34px; left: 0; width: 100%; text-align: center;
-  font: 600 clamp(10px, 1vw, 12px)/1.4 var(--mono); background: transparent; padding: 10px 0; border: 0;
-}
-#photo-help { color: var(--subtle); }
-.about-photos:has(.selected) #photo-help { opacity: 0; pointer-events: none; }
-.photo-reset { text-decoration: underline; }
 .fetch-yard {
   position: absolute; inset: 0 calc(-1 * max(18px, calc((100cqw - 1120px) / 2)));
   z-index: 2; pointer-events: none; overflow: clip;
@@ -96,7 +89,7 @@
   .about-header h2 { font-size: clamp(36px, 10vw, 62px); }
 }
 @media (max-width: 850px) {
-  .about-personal { grid-template-columns: 1fr; padding-bottom: 172px; }
+  .about-personal { grid-template-columns: 1fr; padding-bottom: 128px; }
   .about-story { grid-column: auto; padding-bottom: 0; }
   .about-photos { grid-area: auto; width: min(100%, 490px); justify-self: center; }
 }

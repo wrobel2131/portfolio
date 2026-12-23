@@ -44,8 +44,6 @@ const portfolioPreferences = (() => {
       'Moja rottweilerka Riri skończyła właśnie dwa lata. Uwielbia treningi, gonienie za piłką i głaskanie po brzuchu.',
     'Portrait of Dawid': 'Portret Dawida',
     'Playing Counter-Strike in front of a crowd': 'Gra w Counter-Strike przed publicznością',
-    'Drag photos or use arrow keys': 'Przeciągnij zdjęcia lub użyj strzałek',
-    'Reset photos': 'Ułóż od nowa',
     'Dawid wearing sunglasses and a white T-shirt': 'Dawid w okularach przeciwsłonecznych i białym T-shircie',
     'Dawid and his Rottweiler taking a break by a park bench': 'Dawid i jego rottweiler odpoczywają przy ławce w parku',
     'Drag the ball to play': 'Przeciągnij piłkę, żeby się pobawić',
