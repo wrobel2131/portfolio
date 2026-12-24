@@ -38,7 +38,6 @@
 .pages button::before { content: ""; width: 8px; height: 8px; border: 2px solid var(--subtle); box-sizing: border-box; }
 .pages [aria-pressed=true]::before { border-color: var(--ink); background: var(--ink); width: 11px; height: 11px; }
 .pager .open-library {
-  display: flex; align-items: center; gap: .75em;
   color: var(--ink);
   position: relative; margin-left: 18px; padding: 0 1em;
   width: auto;
@@ -46,15 +45,6 @@
   border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--paper));
   box-shadow: 2px 2px var(--line);
   text-decoration: none;
-}
-/* A tiny four-pane glyph echoes the compartments in the destination. */
-.pager .open-library::after {
-  content: "";
-  order: -1;
-  width: .34em; height: .34em;
-  margin: 0 .5em .5em 0;
-  background: currentColor;
-  box-shadow: .5em 0, 0 .5em, .5em .5em;
 }
 .pager .open-library:is(:hover, :focus-visible) {
   border-color: var(--ink);
@@ -105,7 +95,7 @@
   .home-projects .hotspot strong { font-size: var(--label-size); letter-spacing: -.045em; }
   .home-projects .hotspot-art { width: 17cqw; }
   .pager { font-size: 12px; }
-  .pager:not(.single) .open-library { margin-left: 11px; padding-inline: 6px; gap: 6px; }
+  .pager:not(.single) .open-library { margin-left: 11px; padding-inline: 6px; }
   .open-library::before { left: -6px; }
   .library-row button { width: 30%; }
   .pager button { width: 34px; }
