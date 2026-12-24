@@ -46,6 +46,9 @@ const page = source
   .replace("'about-template', 'contact-template'", "$&, 'bookcase-template'")
   .replace('[-1, 1], [1, 1]', '$&, [0, 1]')
   .replace("[5, '#contact']", "$&, [6, '#projects']")
+  .replace('panels[active].inert = true;', 'const museumPan = prepareMuseumPan(active, index, instant);\n    $&')
+  .replace('if (!instant && !reducedMotion.matches) {', 'if (!instant && !reducedMotion.matches && !museumPan) {')
+  .replace('if (instant) {', 'if (museumPan) followMuseumPan();\n    $&')
   .replace('contactWidgets.hidePreview();', '$&\n    prepareDirectoryMove(index);')
   .replace('history.pushState(null,', 'history.pushState({ fromProjects: active === 6 },')
   .replace('if (active !== 0) navigateTo(0);',
@@ -55,7 +58,7 @@ const page = source
 
 for (const token of ['class="hotspots project-links"', 'hidePreview, movePreview', " [0, 1]]", "[6, '#projects']",
   "'bookcase-template'", 'prepareDirectoryMove(index)', 'caseReturnIndex(active)', 'directoryFocus(index)',
-  'startViewTransition(applyTheme)']) {
+  'startViewTransition(applyTheme)', 'prepareMuseumPan(active, index, instant)', '&& !museumPan', 'followMuseumPan()']) {
   if (!page.includes(token)) throw new Error('Missing canvas integration: ' + token);
 }
 writeFileSync(new URL('index.html', import.meta.url), page);

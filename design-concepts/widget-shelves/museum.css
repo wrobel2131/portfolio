@@ -1,3 +1,7 @@
+/* Keep stationary pointers from opening previews as widgets pass by. */
+.track.museum-pan { transition-timing-function: cubic-bezier(.45, 0, .32, 1); }
+.track.museum-pan :is(.hotspot, .open-library, .projects-picker) { pointer-events: none; }
+
 /* Use every pixel under the original navigation. Only the exhibits need
    clearance for the comparison controls, so the floor continues behind them. */
 .bookcase-panel .article.directory:has(> [data-layout=museum]) {

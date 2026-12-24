@@ -1,12 +1,9 @@
 /* The regular portfolio has no design controls. */
-.layout-picker { display: none; }
-body:has(.contact-panel:not([inert])):not(:has(.viewport[inert])) .contact-picker,
-body:has(.bookcase-panel:not([inert])):not(:has(.viewport[inert])) .projects-picker {
-  position: fixed;
+.layout-picker {
+  display: none;
   z-index: 26;
   bottom: max(10px, env(safe-area-inset-bottom));
   left: 50%; transform: translateX(-50%);
-  display: flex;
   padding: 3px;
   max-width: calc(100vw - 12px);
   background: var(--surface);
@@ -14,6 +11,15 @@ body:has(.bookcase-panel:not([inert])):not(:has(.viewport[inert])) .projects-pic
   border: 1px solid var(--line);
   box-shadow: 0 3px 12px color-mix(in srgb, var(--pixel-shadow) 55%, transparent);
   border-radius: 22px;
+}
+body:has(.contact-panel:not([inert])):not(:has(.viewport[inert])) .contact-picker {
+  position: fixed;
+  display: flex;
+}
+.viewport:not([inert]) .bookcase-panel:not([inert]) > .projects-picker,
+.track.museum-pan .projects-picker {
+  position: absolute;
+  display: flex;
 }
 .layout-picker button {
   display: grid;

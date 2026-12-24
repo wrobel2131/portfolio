@@ -2,6 +2,27 @@
 let directoryWidgets;
 let directoryTrigger;
 
+// Home and the museum directly adjoin each other. A straight pan keeps the
+// neighbouring case studies outside the frame throughout the movement.
+function prepareMuseumPan(from, to, instant) {
+  const vertical = (from === 0 && to === 6) || (from === 6 && to === 0);
+  const pan = vertical && !instant && !reducedMotion.matches &&
+    panels[6].querySelector('.book-scene').dataset.layout === 'museum';
+  track.classList.toggle('museum-pan', pan);
+  return pan;
+}
+
+function followMuseumPan() {
+  const slide = () => track.getAnimations().find(a => a.transitionProperty === 'transform');
+  const movement = slide();
+  // An immediate reversal cancels this transition and starts another one.
+  const restore = () => {
+    if (!slide()) track.classList.remove('museum-pan');
+  };
+  if (movement) movement.finished.then(restore, restore);
+  else restore();
+}
+
 function caseReturnIndex(index) {
   return index > 0 && index <= projects.length && history.state?.fromProjects ? 6 : 0;
 }

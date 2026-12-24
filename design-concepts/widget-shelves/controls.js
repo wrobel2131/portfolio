@@ -119,7 +119,9 @@
       options[Number(e.key) - 1]?.click();
     });
     localize();
-    document.body.append(picker);
+    // Let the project selector travel with its panel on the canvas.
+    const host = section === 6 ? panels[section] : document.body;
+    host.append(picker);
     return picker;
   }
 })();
