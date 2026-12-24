@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 68 42" shape-rendering="crispEdges">
+  <!-- Far edge of the tilted ice rings. -->
+  <path fill="#342b3b" d="M1 31h1v-1h1v-1h1v-1h2v-1h1v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h2v-1h3v-1h2v-1h3v-1h3v-1h3v-1h3v-1h3v-1h3v-1h4v-1h4V9h5V8h8v1h1v1h1v2h-1v1h-2v-1H54v1h-5v1h-4v1h-4v1h-3v1h-4v1h-3v1h-3v1h-2v1h-3v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-1v1H8v1H7v1H6v1H5v1H1z"/>
+  <path fill="#95b4d2" d="M2 32v-1h2v-2h2v-1h1v-1h2v-1h2v-1h2v-1h2v-1h2v-1h3v2h-3v1h-2v1h-2v1h-2v1H9v1H8v1H6v1H5v1zm45-21h5v-1h5V9h8v1h1v2h-2v-1H54v1h-5v1h-2z"/>
+  <!-- Outer silhouette and shaded hemisphere. -->
+  <path fill="#34273b" d="M29 3h10v1h3v1h2v1h2v1h1v1h1v1h1v2h1v2h1v3h1v10h-1v3h-1v2h-1v2h-1v1h-1v1h-1v1h-2v1h-2v1h-3v1H29v-1h-3v-1h-2v-1h-2v-1h-1v-1h-1v-1h-1v-2h-1v-2h-1v-3h-1V16h1v-3h1v-2h1V9h1V8h1V7h1V6h2V5h2V4h3z"/>
+  <path fill="#955367" d="M29 4h10v1h3v1h2v1h2v1h1v1h1v2h1v2h1v3h1v10h-1v3h-1v2h-1v2h-1v1h-1v1h-2v1h-2v1h-3v1H29v-1h-3v-1h-2v-1h-2v-1h-1v-1h-1v-2h-1v-2h-1v-3h-1V16h1v-3h1v-2h1V9h1V8h1V7h2V6h2V5h3z"/>
+  <path fill="#d67554" d="M29 4h10v1h3v1h2v1h1v2h1v3h1v4h1v7h-1v3h-1v2h-1v1h-1v2h-2v1h-2v1h-3v1H26v-1h-5v-1h-1v-1h-1v-2h-1v-3h-1V16h1v-3h1v-2h1V9h1V8h1V7h2V6h2V5h3z"/>
+  <path fill="#f3a05d" d="M29 4h10v1h2v2h1v3h1v4h1v7h-1v3h-1v2h-2v2h-3v1h-3v1H20v-1h-2v-3h-1V16h1v-3h1v-2h1V9h1V8h1V7h2V6h2V5h3z"/>
+  <!-- Honey-colored cloud bands and the sunlit rim. -->
+  <path fill="#ffd584" d="M29 4h9v1h1v2h-4v1h-4v1h-4v1h-7V9h1V8h1V7h2V6h2V5h3zM18 14h5v-1h6v-1h4v-1h4v-1h3V9h2v3h-2v1h-3v1h-4v1h-4v1h-5v1h-7v-1h1zM17 20h7v-1h4v-1h5v-1h3v1h-2v1h-5v1h-5v1h-7zM18 24h6v-1h6v-1h4v-1h4v-1h5v1h-3v1h-4v1h-5v1h-6v1h-7z"/>
+  <path fill="#fff0b0" d="M29 4h7v1h-6v1h-3v1h-2v1h-2v1h-2V8h1V7h2V6h2V5h3zM20 14h6v1h-5v1h-3v-1h2zM22 11h2v1h-2zm7 2h3v1h-3z"/>
+  <path fill="#c1664a" d="M29 10h4V9h3v1h-3v1h-4zm8 6h3v-1h4v1h-3v1h-4zm-15 2h3v1h-3zM19 22h3v1h-3z"/>
+  <path fill="#f9ba72" d="M43 9h2v2h-2zM21 31h8v-1h5v-1h4v-1h3v-1h2v1h-2v1h-3v1h-3v1h-5v1h-9zM32 33h5v1h-5z"/>
+  <path fill="#773d58" d="M25 35h9v-1h6v-1h3v-1h2v-1h2v-1h2v1h-1v2h-2v1h-3v1h-3v1h-6v1h-5v-1h-4zM45 25h2v-1h2v-1h2v2h-2v1h-2v1h-2zM48 13h2v2h-2z"/>
+  <!-- Near rim passes in front of the sphere. -->
+  <path fill="#34273b" d="M1 32h3v-1h9v-1h5v-1h4v-1h4v-1h3v-1h3v-1h3v-1h3v-1h3v-1h2v-1h3v-1h2v-1h2v-1h3v-1h2v-1h2v-1h2v-1h2v-1h1v-1h2v-2h3v3h-1v1h-1v1h-2v1h-1v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-3v1h-2v1h-3v1h-3v1h-3v1h-3v1h-3v1h-4v1h-4v1h-4v1h-5v1H3v-1H2v-1H1z"/>
+  <path fill="#86aacb" d="M2 32h11v-1h5v-1h4v-1h4v-1h3v-1h3v-1h3v-1h3v-1h3v-1h2v-1h3v-1h2v-1h2v-1h3v-1h2v-1h2v-1h2v-1h2v-1h1v-1h2v-2h2v2h-1v1h-2v2h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-2v1h-3v1h-2v1h-3v1h-3v1h-3v1h-3v1h-3v1h-4v1h-4v1h-4v1h-6v1H3v-1H2z"/>
+  <path fill="#d3f0ef" d="M3 32h10v-1h5v-1h4v-1h4v-1h3v-1h3v-1h3v-1h3v-1h3v-1h2v-1h3v-1h2v-1h2v-1h3v-1h2v-1h2v-1h2v-1h2v1h-1v1h-2v1h-2v1h-2v1h-2v1h-3v1h-2v1h-3v1h-2v1h-3v1h-3v1h-3v1h-3v1h-3v1h-4v1h-4v1h-5v1H3z"/>
+  <path fill="#fff6c1" d="M8 32h5v1H8zm18-4h3v1h-3zm9-3h3v1h-3zm18-7h2v1h-2z"/>
+</svg>

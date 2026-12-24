@@ -8,6 +8,15 @@ The home shelf shows the first three projects and Contact. Hover or focus **See 
 
 The bookcase uses the original project widgets, captions and previews. Projects fill the top row from left to right, then continue on the next row. The second row stays available for dragging even when only three projects exist. Drag with a mouse, hold and drag on touch or press Alt and an arrow key on a focused widget. **Reset positions** restores the original arrangement.
 
+### Compare project layouts
+
+Open the [interactive comparison](index.html?compare=1#projects) to try the same three project widgets in each setting. Use the controls or keys 1–4. The homepage preview follows the selected setting. Each layout also has a direct link without comparison controls.
+
+1. [Trail](index.html?projects=map#projects) connects the widgets along a mountain trail. Moving a project reshapes the path.
+2. [Orbit](index.html?projects=orbit#projects) places them around a ringed planet.
+3. [Exhibit](index.html?projects=exhibit#projects) lights each project on a museum plinth.
+4. [Bookcase](index.html?projects=bookcase#projects) keeps the original shelves.
+
 ## Contact
 
 The [normal contact page](index.html#contact) uses Route, with the original social links along a paper plane’s flight path. The [layout comparison](index.html?compare=1#contact) adds a switcher only on Contact. Select a layout with the buttons or keys 1–6. Switching layouts resets the social widgets to their original positions.

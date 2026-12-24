@@ -1,6 +1,7 @@
 /* The regular portfolio has no design controls. */
-.contact-picker { display: none; }
-body:has(.contact-panel:not([inert])):not(:has(.viewport[inert])) .contact-picker {
+.layout-picker { display: none; }
+body:has(.contact-panel:not([inert])):not(:has(.viewport[inert])) .contact-picker,
+body:has(.bookcase-panel:not([inert])):not(:has(.viewport[inert])) .projects-picker {
   position: fixed;
   z-index: 26;
   bottom: max(10px, env(safe-area-inset-bottom));
@@ -14,7 +15,7 @@ body:has(.contact-panel:not([inert])):not(:has(.viewport[inert])) .contact-picke
   box-shadow: 0 3px 12px color-mix(in srgb, var(--pixel-shadow) 55%, transparent);
   border-radius: 22px;
 }
-.contact-picker button {
+.layout-picker button {
   display: grid;
   place-items: center;
   font: 600 clamp(10px, 1.8vw, 13px)/1.2 var(--mono);
@@ -24,8 +25,8 @@ body:has(.contact-panel:not([inert])):not(:has(.viewport[inert])) .contact-picke
   background: none;
   border-radius: 18px;
 }
-.contact-picker button:is(:hover, :focus-visible) { background: var(--surface-raised); }
-.contact-picker button[aria-pressed=true] { color: var(--surface); background: var(--ink); }
+.layout-picker button:is(:hover, :focus-visible) { background: var(--surface-raised); }
+.layout-picker button[aria-pressed=true] { color: var(--surface); background: var(--ink); }
 @media (max-width: 400px) {
   .contact-picker button { padding-inline: 1.15vw; font-size: 2.85vw; }
 }

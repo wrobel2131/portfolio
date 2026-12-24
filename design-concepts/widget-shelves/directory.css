@@ -143,3 +143,31 @@
   .bookcase-panel .article { margin-bottom: 0; min-height: 270px; }
   .bookcase-panel .project-bar { padding-block: 0; }
 }
+
+/* The other scenes keep the same navigation, widgets and drag field. */
+.project-art { display: none; position: absolute; inset: 0; pointer-events: none; }
+[data-layout=map] .map-art,
+[data-layout=orbit] .orbit-art,
+[data-layout=exhibit] .exhibit-art { display: block; }
+
+.book-scene:not([data-layout=bookcase]) .cabinet {
+  width: min(90cqw, 1160px);
+  height: min(66cqh, 720px);
+  margin: 0;
+  top: 5cqh;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+.book-scene:not([data-layout=bookcase]) .cabinet h2 {
+  bottom: calc(100% + 4cqh);
+  left: 0;
+  font-size: min(8.5cqw, 11cqh, 100px);
+}
+.book-scene:not([data-layout=bookcase]) :is(.crown,.boards,.baseboard) { display: none; }
+.book-scene:not([data-layout=bookcase]) .case-items { inset: 0; }
+.book-scene:not([data-layout=bookcase]) .hotspot { left: var(--spot-x); top: var(--spot-y); }
+
+@media (max-height: 520px) {
+  body:has(.projects-picker) .bookcase-panel .article { margin-bottom: 48px; min-height: 205px; }
+}

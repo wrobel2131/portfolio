@@ -1,0 +1,55 @@
+.project-trail {
+  position: absolute; inset: 0;
+  display: none; width: 100%; height: 100%; pointer-events: none;
+  overflow: visible;
+}
+[data-layout=map] .project-trail { display: block; }
+.project-trail path { stroke: #947152; stroke-width: 3; stroke-dasharray: 6 7; }
+[data-theme=dark] .project-trail path { stroke: #c59d73; }
+[data-layout=map] .case-items .hotspot:nth-child(1) { --spot-x: 19%; --spot-y: 68%; }
+[data-layout=map] .case-items .hotspot:nth-child(2) { --spot-x: 49%; --spot-y: 28%; }
+[data-layout=map] .case-items .hotspot:nth-child(3) { --spot-x: 79%; --spot-y: 67%; }
+.map-art i {
+  position: absolute; z-index: 1; display: block; transform: translate(-50%,-50%);
+  background: center / contain no-repeat;
+  image-rendering: pixelated;
+}
+[data-theme=dark] .map-art i { filter: drop-shadow(0 -1px 0 #fff6); }
+.map-art .trail-sign {
+  transform: translate(-50%, -50%) scaleX(-1);
+  width: min(7cqw, 12cqh, 94px); aspect-ratio: 24/26;
+  left: 10%; top: 24%; background-image: url("art/trail-sign.svg");
+}
+.map-art .trail-pines {
+  width: min(14cqw, 22cqh, 188px); aspect-ratio: 50/33;
+  left: 28%; top: 11%; background-image: url("art/trail-pines.svg");
+}
+.map-art .trail-peak {
+  width: min(17cqw, 26cqh, 220px); aspect-ratio: 60/40;
+  left: 79%; top: 10%; background-image: url("art/trail-peak.svg");
+}
+.map-art .trail-lake {
+  width: min(19cqw, 27cqh, 236px); aspect-ratio: 62/30;
+  left: 49%; top: 81%; background-image: url("art/trail-lake.svg");
+}
+.map-art .trail-grass {
+  width: min(4.5cqw, 7cqh, 55px); aspect-ratio: 20/10;
+  background-image: url("art/trail-grass.svg");
+}
+.map-art .trail-grass:nth-child(5) { left: 31%; top: 88%; }
+.map-art .trail-grass:nth-child(6) { left: 64%; top: 15%; transform: translate(-50%, -50%) scaleX(-1); }
+.map-art .trail-grass:nth-child(7) { left: 91%; top: 81%; }
+@media (max-width: 650px) and (orientation: portrait) {
+  .project-trail path { stroke-width: 2.5; stroke-dasharray: 5 6; }
+  [data-layout=map] .case-items .hotspot:nth-child(1) { --spot-x: 26%; --spot-y: 12%; }
+  [data-layout=map] .case-items .hotspot:nth-child(2) { --spot-x: 74%; --spot-y: 49%; }
+  [data-layout=map] .case-items .hotspot:nth-child(3) { --spot-x: 26%; --spot-y: 84%; }
+  .map-art .trail-sign { width: min(16cqw,10cqh); left: 22%; top: 46%; }
+  .map-art .trail-pines { width: min(28cqw,19cqh); left: 78%; top: 10%; }
+  .map-art .trail-peak { width: min(31cqw,22cqh); left: 79%; top: 82%; }
+  .map-art .trail-lake { display: none; }
+  .map-art .trail-grass { width: 8cqw; }
+  .map-art .trail-grass:nth-child(5) { left: 8%; top: 66%; }
+  .map-art .trail-grass:nth-child(6) { left: 46%; top: 5%; }
+  .map-art .trail-grass:nth-child(7) { left: 90%; top: 66%; }
+}

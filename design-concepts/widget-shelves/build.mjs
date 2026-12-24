@@ -3,12 +3,17 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const root = '../design-concepts/widget-shelves/';
-const styles = ['staging', 'collection', 'controls', 'directory', 'contact-desk', 'contact-scenes'];
-const scripts = ['collection', 'controls', 'contact-route'];
+const scenes = ['map', 'orbit', 'exhibit'];
+const styles = ['staging', 'collection', 'controls', 'directory', 'contact-desk', 'contact-scenes', ...scenes];
+const scripts = ['collection', 'controls', 'routes'];
 const head = '<meta name="robots" content="noindex">\n' +
   styles.map(name => `<link rel="stylesheet" href="${root}${name}.css">`).join('\n');
 const footer = read('controls.html') + '\n' +
   scripts.map(name => `<script src="${root}${name}.js"></script>`).join('\n');
+
+const art = scenes.map(id =>
+  `<div class="project-art ${id}-art" aria-hidden="true">${read(id + '.html')}</div>`).join('\n');
+const directory = read('directory.html').replace('<!-- artwork -->', art);
 
 const source = read('../../journey-mockup/index.html');
 // Keep the site's canvas, camera, hash history and widget motion in the study.
@@ -19,7 +24,7 @@ const page = source
   .replace('<link rel="icon"', '<base href="../../journey-mockup/">\n<link rel="icon"')
   .replace('</head>', head + '\n</head>')
   .replaceAll('About and contact', 'About me')
-  .replace('<template id="contact-template">', read('directory.html') + '$&')
+  .replace('<template id="contact-template">', tag => directory + tag)
   .replace('<script src="motion.js"></script>', () =>
     `<script>\n${motion}\n</script>\n<script src="${root}directory.js"></script>`)
   .replace("'about-template', 'contact-template'", "$&, 'bookcase-template'")

@@ -114,6 +114,7 @@ function createDirectory(items, seeAll) {
     }
     reset.hidden = true;
   }
+  directoryWidgets.restore = restore;
   reset.addEventListener('click', restore);
   new MutationObserver(() => {
     reset.hidden = !buttons.some(button => button.style.left);
