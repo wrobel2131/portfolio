@@ -24,7 +24,7 @@
     link.before(support);
   }
   const requested = url.searchParams.get('scene');
-  root.dataset.scene = layouts.find(([id]) => id === requested)?.[0] || 'clips';
+  root.dataset.scene = layouts.find(([id]) => id === requested)?.[0] || 'route';
 
   // Only explicitly requested comparison links show the layout picker.
   if (url.searchParams.get('compare') !== '1') return;

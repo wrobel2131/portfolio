@@ -10,7 +10,7 @@ The bookcase uses the original project widgets, captions and previews. Projects 
 
 ## Contact
 
-The [normal contact page](index.html#contact) uses cards hanging from a string. The [layout comparison](index.html?compare=1#contact) adds a switcher only on Contact. Select a layout with the buttons or keys 1–6. Switching layouts resets the social widgets to their original positions.
+The [normal contact page](index.html#contact) uses Route, with the original social links along a paper plane’s flight path. The [layout comparison](index.html?compare=1#contact) adds a switcher only on Contact. Select a layout with the buttons or keys 1–6. Switching layouts resets the social widgets to their original positions.
 
 1. [Clips](index.html?scene=clips#contact) hangs each widget from a line on a colored card.
 2. [Desk](index.html?scene=desk#contact) puts the links on a writing desk with labels on its drawers.
