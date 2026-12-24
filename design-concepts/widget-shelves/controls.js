@@ -1,85 +1,71 @@
 (() => {
-  const shelf = createProjectShelf();
-  const bar = document.querySelector('.stage-controls');
-  const choices = [...bar.querySelectorAll('[data-setting]')];
-  const sizing = bar.querySelector('#count');
-  const toggle = bar.querySelector('.hide-stage');
-  const switchPage = bar.querySelector('.change-page');
-  const params = new URLSearchParams(location.search);
-  const contact = document.querySelector('.contact-panel');
-  const requested = params.get('count');
-  if ([...sizing.options].some(option => option.value === requested)) sizing.value = requested;
+  const layouts = [
+    ['clips', 'Clips', 'Klipy'],
+    ['desk', 'Desk', 'Biurko'],
+    ['route', 'Route', 'Trasa'],
+    ['studio', 'Studio', 'Studio'],
+    ['islands', 'Islands', 'Wyspy'],
+    ['windows', 'Windows', 'Okna'],
+  ];
+  const url = new URL(location.href);
+  // Drop options from older mockup links without changing the current section.
+  for (const key of ['count', 'mode', 'picks', 'view']) url.searchParams.delete(key);
+  if (location.protocol !== 'file:' && url.href !== location.href) history.replaceState(history.state, '', url);
 
-  for (const item of document.querySelectorAll('.contact-link')) {
-    item.dataset.place = item.dataset.go || item.dataset.widget;
-    const base = document.createElement('div');
-    base.className = 'perch';
-    base.setAttribute('aria-hidden', 'true');
-    base.dataset.place = item.dataset.place;
-    base.append(document.createElement('i'));
-    item.before(base);
+  const root = document.documentElement;
+  const links = document.querySelectorAll('.contact-link');
+  for (const link of links) {
+    link.dataset.place = link.dataset.widget;
+    const support = document.createElement('div');
+    support.className = 'perch';
+    support.setAttribute('aria-hidden', 'true');
+    support.dataset.place = link.dataset.place;
+    support.append(document.createElement('i'));
+    link.before(support);
   }
+  const requested = url.searchParams.get('scene');
+  root.dataset.scene = layouts.find(([id]) => id === requested)?.[0] || 'clips';
 
-  function scene(button) {
-    if (document.querySelector('.hotspot.dragging')) return;
-    homeWidgets.hidePreview();
+  // Only explicitly requested comparison links show the layout picker.
+  if (url.searchParams.get('compare') !== '1') return;
+  const picker = document.createElement('aside');
+  picker.className = 'contact-picker';
+  function select(id) {
+    if (document.querySelector('.contact-link.dragging')) return;
     contactWidgets.hidePreview();
-    for (const item of document.querySelectorAll('.hotspot[data-place]')) {
-      item.style.removeProperty('left');
-      item.style.removeProperty('top');
-      item.classList.remove('last-moved');
+    for (const link of links) {
+      link.style.removeProperty('left');
+      link.style.removeProperty('top');
+      link.classList.remove('last-moved');
     }
-    document.documentElement.dataset.scene = button.dataset.setting;
-    choices.forEach(option => option.setAttribute('aria-pressed', String(option === button)));
-    shelf.syncURL();
-  }
-
-  function localize() {
-    const pl = document.documentElement.lang === 'pl';
-    const onContact = !contact.inert;
-    const labels = pl ? ['Studio','Wyspy','Okna'] : ['Studio','Islands','Windows'];
-    bar.setAttribute('aria-label', pl ? 'Podgląd układu' : 'Layout preview');
-    bar.querySelector('.scenes').setAttribute('aria-label', pl ? 'Sceneria' : 'Scene');
-    choices.forEach((button, i) => {
-      button.querySelector('span').textContent = labels[i];
-      button.title = labels[i] + ' (' + (i + 1) + ')';
-    });
-    switchPage.querySelector('span').textContent = onContact
-      ? (pl ? 'Start' : 'Home') : (pl ? 'Kontakt' : 'Contact');
-    switchPage.title = switchPage.querySelector('span').textContent;
-    bar.querySelector('.sizing span').textContent = pl ? 'Projekty' : 'Projects';
-    sizing.setAttribute('aria-label', pl ? 'Liczba projektów' : 'Number of projects');
-    sizing.title = pl ? 'Przetestuj więcej projektów' : 'Try a larger project collection';
-    const hidden = bar.classList.contains('compact');
-    toggle.title = (hidden ? (pl ? 'Pokaż pasek' : 'Show controls') : (pl ? 'Ukryj pasek' : 'Hide controls')) + ' (H)';
-    toggle.setAttribute('aria-label', toggle.title);
-    toggle.setAttribute('aria-expanded', String(!hidden));
-  }
-  function collapse() {
-    bar.classList.toggle('compact');
-    if (bar.contains(document.activeElement)) toggle.focus();
+    root.dataset.scene = id;
+    const next = new URL(location.href);
+    next.searchParams.set('scene', id);
+    if (location.protocol !== 'file:') history.replaceState(history.state, '', next);
     localize();
   }
-
-  choices.forEach(button => button.addEventListener('click', () => scene(button)));
-  switchPage.addEventListener('click', () => navigateTo(contact.inert ? 5 : 0));
-  sizing.addEventListener('change', () => { shelf.update(Number(sizing.value)); });
-  toggle.addEventListener('click', collapse);
-  new MutationObserver(localize).observe(contact, {attributes:true, attributeFilter:['inert']});
-  document.addEventListener('portfolio-language', () => {
-    localize();
-    shelf.update(Number(sizing.value), true);
+  const options = layouts.map(([id]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.setting = id;
+    button.addEventListener('click', () => select(id));
+    picker.append(button);
+    return button;
   });
+  function localize() {
+    const pl = root.lang === 'pl';
+    picker.setAttribute('aria-label', pl ? 'Układ kontaktu' : 'Contact layout');
+    options.forEach((button, i) => {
+      button.textContent = layouts[i][pl ? 2 : 1];
+      button.setAttribute('aria-pressed', String(button.dataset.setting === root.dataset.scene));
+      button.title = button.textContent + ' (' + (i + 1) + ')';
+    });
+  }
+  document.addEventListener('portfolio-language', localize);
   document.addEventListener('keydown', e => {
-    if ((home.inert && contact.inert && active !== 6) || document.querySelector('dialog[open]') ||
-        e.target === sizing || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === 'h') collapse();
-    if (/^[123]$/.test(e.key)) {
-      if (active === 6) bar.querySelectorAll('[data-layout]')[Number(e.key) - 1].click();
-      else if (!contact.inert) scene(choices[Number(e.key) - 1]);
-    }
+    if (active !== 5 || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    if (/^[1-6]$/.test(e.key)) options[Number(e.key) - 1].click();
   });
   localize();
-  shelf.update(Number(sizing.value));
-  scene(choices.find(button => button.dataset.setting === params.get('scene')) || choices[0]);
+  document.body.append(picker);
 })();

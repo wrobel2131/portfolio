@@ -1,0 +1,118 @@
+/* Cards hang independently of the links so a dragged icon leaves a blank card. */
+[data-scene=clips] .contact-links {
+  isolation: isolate;
+  --tack: clamp(10px, 1.35cqw, 18px);
+  --pin: clamp(13px, min(2.2cqw, 3.7cqh), 30px);
+  --gap: 9px;
+  --pad: min(2.25cqw, 4.5cqh, 32px);
+  --span: min(18.5cqw, 1.65 * var(--height) + 10px);
+  --first-row: 59cqh;
+  --sag: 10cqh;
+  --line-top: calc(var(--first-row) - var(--height) - var(--pad) - .44 * var(--sag));
+  --paper-edge: #46392f;
+}
+[data-scene=clips] .contact-links::before,
+[data-scene=clips] .contact-links::after {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--line-top) - var(--tack) / 2);
+  left: calc(6% - var(--tack) / 2);
+  width: calc(88% + var(--tack));
+  height: calc(var(--sag) + var(--tack));
+  background:
+    url('art/tack.svg') top left / var(--tack) auto no-repeat,
+    url('art/tack.svg') top right / var(--tack) auto no-repeat,
+    url('art/line.svg') center / calc(100% - var(--tack)) var(--sag) no-repeat;
+}
+[data-scene=clips] .contact-links::before { content: ""; }
+[data-scene=clips] .contact-links [data-place=email] {
+  --x: 17%; --angle: -3deg; --card: #fff1c8; --night: #493927;
+}
+[data-scene=clips] .contact-links [data-place=linkedin] {
+  --x: 39%; --angle: 2deg; --card: #d3ecf8; --night: #263d4b;
+}
+[data-scene=clips] .contact-links [data-place=github] {
+  --x: 61%; --angle: -1.5deg; --card: #e6e1f7; --night: #38354a;
+}
+[data-scene=clips] .contact-links [data-place=instagram] {
+  --x: 83%; --angle: 3deg; --card: #ffdfce; --night: #503332;
+}
+[data-scene=clips] .contact-links :is([data-place=email], [data-place=instagram]) { --base: var(--first-row); }
+[data-scene=clips] .contact-links :is([data-place=linkedin], [data-place=github]) { --base: calc(var(--first-row) + .5 * var(--sag)); }
+[data-scene=clips] .perch {
+  top: calc(var(--base) - var(--height) - var(--pad));
+  height: calc(var(--height) + 2 * var(--pad) + var(--gap) + 1.2 * var(--label));
+  transform: translateX(-50%) rotate(var(--angle));
+  border: var(--stroke) solid var(--paper-edge);
+  background: var(--card);
+  box-shadow: inset 0 var(--stroke) #ffffff50, inset 0 calc(-1 * var(--stroke)) #2319201f,
+    var(--stroke) calc(2 * var(--stroke)) var(--pixel-shadow);
+}
+[data-scene=clips][data-theme=dark] .perch { --paper-edge: #997963; background: var(--night); }
+[data-scene=clips] .perch i {
+  position: absolute; width: var(--pin); aspect-ratio: 10/16;
+  top: calc(-1.1 * var(--pin)); left: 50%; transform: translateX(-50%);
+  background: url('art/clip.svg') center / contain no-repeat;
+}
+[data-scene=clips] .perch::after {
+  content: "";
+  position: absolute;
+  right: 0; bottom: 0;
+  width: calc(6 * var(--stroke));
+  aspect-ratio: 1;
+  background: #88614a59;
+  clip-path: polygon(0 100%,0 75%,25% 75%,25% 50%,50% 50%,50% 25%,75% 25%,75% 0,100% 0,100% 100%);
+}
+
+/* Each stop in the plane's flight is the center of the original artwork. */
+[data-scene=route] .perch { display: none; }
+[data-scene=route] .contact-links { --gap: 10px; }
+[data-scene=route] .contact-links [data-place] { --base: calc(var(--y) + var(--height) / 2); }
+[data-scene=route] .contact-links [data-place=email] { --x: 15%; --y: 50%; }
+[data-scene=route] .contact-links [data-place=linkedin] { --x: 38%; --y: 65%; }
+[data-scene=route] .contact-links [data-place=github] { --x: 61%; --y: 45%; }
+[data-scene=route] .contact-links [data-place=instagram] { --x: 84%; --y: 60%; }
+[data-scene=route] .contact-links::before {
+  content: "";
+  position: absolute; inset: 0;
+  background: url('art/route.svg') center / 100% 100% no-repeat;
+}
+[data-scene=route] .contact-links::after {
+  content: "";
+  position: absolute; top: 21%; left: 92.5%;
+  transform: translate(-42%, -86%);
+  width: min(7cqw, 12cqh, 94px); aspect-ratio: 30/23;
+  background: url('art/plane.svg') center / contain no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 0 var(--pixel-shadow));
+}
+[data-scene=route][data-theme=dark] .contact-links::after { filter: drop-shadow(0 0 1px #fffdba); }
+
+@media (max-width: 650px) and (orientation: portrait) {
+  [data-scene=clips] .contact-links {
+    --pin: 4.2cqw;
+    --pad: min(5.5cqw, 3.6cqh);
+    --span: 37cqw;
+    --sag: 5cqh;
+    --first-row: 42cqh;
+    --row-gap: 33cqh;
+    --line-top: calc(var(--first-row) - var(--height) - var(--pad) - .7 * var(--sag));
+  }
+  [data-scene=clips] .contact-links::after { content: ""; top: calc(var(--line-top) + var(--row-gap) - var(--tack) / 2); }
+  [data-scene=clips] .contact-links [data-place] { --base: var(--first-row); --x: 26%; }
+  [data-scene=clips] .contact-links :is([data-place=github], [data-place=instagram]) { --base: calc(var(--first-row) + var(--row-gap)); }
+  [data-scene=clips] .contact-links :is([data-place=linkedin], [data-place=instagram]) { --x: 74%; }
+  [data-scene=route] .contact-links [data-place=email] { --x: 24%; --y: 33%; }
+  [data-scene=route] .contact-links [data-place=linkedin] { --x: 76%; --y: 41%; }
+  [data-scene=route] .contact-links [data-place=github] { --x: 24%; --y: 64%; }
+  [data-scene=route] .contact-links [data-place=instagram] { --x: 76%; --y: 72%; }
+  [data-scene=route] .contact-links::before { background-image: url('art/route-tall.svg'); }
+  [data-scene=route] .contact-links::after { width: 13cqw; top: 14%; left: 86%; }
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  [data-scene=clips] .contact-links { --pad: 4cqh; --pin: 5cqh; --gap: 5px; }
+}
+
+@media (orientation: landscape) and (max-height: 450px) {
+  [data-scene=route]:has(.contact-picker) .contact-links { bottom: 36px; }
+}

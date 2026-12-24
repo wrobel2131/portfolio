@@ -1,108 +1,31 @@
-.stage-controls {
-  position: fixed; z-index: 26;
-  inset: auto 0 max(12px, env(safe-area-inset-bottom));
-  width: max-content; margin-inline: auto;
-  display: flex; align-items: center; gap: 4px;
-  padding: 4px; border-radius: 25px;
+/* The regular portfolio has no design controls. */
+.contact-picker { display: none; }
+body:has(.contact-panel:not([inert])):not(:has(.viewport[inert])) .contact-picker {
+  position: fixed;
+  z-index: 26;
+  bottom: max(10px, env(safe-area-inset-bottom));
+  left: 50%; transform: translateX(-50%);
+  display: flex;
+  padding: 3px;
+  max-width: calc(100vw - 12px);
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line);
-  font: 600 12px/1.3 var(--mono);
   box-shadow: 0 3px 12px color-mix(in srgb, var(--pixel-shadow) 55%, transparent);
-  user-select: none;
+  border-radius: 22px;
 }
-body:has(.viewport[inert]) .stage-controls,
-body:has(.home[inert]):has(.contact-panel[inert]):has(.bookcase-panel[inert]) .stage-controls { display: none; }
-.stage-controls :is(button, .scenes, .sizing) { display: flex; align-items: center; gap: 8px; }
-.stage-controls .scenes { gap: 2px; }
-.stage-controls button, .sizing select {
-  min-height: 34px; padding: 0 12px; white-space: nowrap;
-  justify-content: center;
-  color: var(--subtle);
-  background: transparent; border: 0; border-radius: 20px;
+.contact-picker button {
+  display: grid;
+  place-items: center;
+  font: 600 clamp(10px, 1.8vw, 13px)/1.2 var(--mono);
+  min-height: 34px;
+  padding-inline: clamp(5px, 1.6vw, 14px);
+  border: 0;
+  background: none;
+  border-radius: 18px;
 }
-.stage-controls button:is(:hover,:focus-visible), .sizing select:hover {
-  background-color: var(--surface-raised);
-  color: var(--ink);
-}
-.stage-controls button[aria-pressed=true] { color: var(--surface); background: var(--ink); }
-.stage-controls svg { width: 17px; height: 17px; fill: currentColor; }
-.stage-controls .sizing { padding-left: 11px; padding-right: 7px; color: var(--subtle); position: relative; }
-.sizing::before, .sizing::after {
-  content: ""; height: 18px; width: 1px; position: absolute; background: var(--line);
-}
-.sizing::before { left: 0; }
-.sizing::after { right: -3px; }
-body:has(.home:not([inert])) .sizing::before { display: none; }
-.sizing select {
-  padding: 0 4px 0 8px;
-  border-radius: 6px;
-  font: inherit; color: var(--ink);
-  background: var(--surface-raised);
-  cursor: pointer;
-}
-.stage-controls .hide-stage { width: 34px; padding: 0; }
-.stage-controls.compact { left: auto; right: 12px; }
-.compact .hide-stage svg { transform: rotate(180deg); }
-.stage-controls.compact > :not(.hide-stage), .change-page .house,
-body:has(.bookcase-panel[inert]) .stage-controls .directory-tools,
-body:has(.contact-panel[inert]) .stage-controls .scenes:first-child,
-body:has(.bookcase-panel:not([inert])) .stage-controls .change-page,
-body:has(.contact-panel:not([inert])) .stage-controls .sizing,
-body:has(.home[inert]) :is(.edit-shelf, .change-page .envelope) { display: none; }
-body:has(.home[inert]) .change-page .house { display: block; }
-
-@media (max-width: 650px) {
-  .stage-controls {
-    gap: 0; border-radius: 16px; padding: 3px;
-    bottom: max(7px, env(safe-area-inset-bottom)); font-size: clamp(9px, 2.45vw, 11px);
-  }
-  .stage-controls button, .stage-controls .sizing {
-    flex-direction: column; gap: 3px;
-    height: 42px; padding: 0;
-    border-radius: 12px; width: clamp(53px, 15vw, 77px);
-  }
-  .stage-controls .sizing { flex-direction: column-reverse; gap: 2px; justify-content: center; }
-  .sizing select { min-height: 21px; font-size: 12px; width: 43px; }
-  .sizing::before, .sizing::after { display: none; }
-  .stage-controls .hide-stage { width: 28px; }
-}
-@media (max-height: 640px) {
-  .stage-controls { padding: 3px; bottom: 4px; }
-  .stage-controls button, .stage-controls .sizing { height: 32px; min-height: 30px; }
-  .scenes svg, .stage-controls .change-page svg { display: none; }
-  .stage-controls .sizing { gap: 0; }
-  .sizing select { min-height: 19px; }
-}
-@media (max-height: 520px) {
-  body:has(.home:not([inert])) .stage-controls:not(.compact) { inset: 3px auto auto 5px; }
-  .stage-controls button, .stage-controls .sizing { min-height: 24px; height: 25px; }
-  .stage-controls .sizing { flex-direction: row; }
-  .sizing span { display: none; }
-  body:has(.contact-panel:not([inert])) .stage-controls:not(.compact) { inset: auto 0 3px; }
-}
-@media (min-width: 651px) and (max-width: 780px) {
-  .stage-controls .scenes svg { display: none; }
-  .stage-controls button { padding-inline: 8px; }
-}
-@media (max-width: 760px) {
-  .stage-controls:not(.directory-tools) button { padding-inline: 8px; }
-  .stage-controls .edit-shelf, .stage-controls .change-page { position: relative; }
-}
-@media (max-width: 650px) {
-  .stage-controls:not(.directory-tools) button, .stage-controls .sizing {
-    width: clamp(46px, 14vw, 74px);
-    padding-inline: 0;
-  }
-  .stage-controls:not(.directory-tools) .hide-stage { width: 25px; }
-  .stage-controls .edit-shelf span {
-    position: absolute; clip-path: inset(50%); overflow: hidden;
-    width: 1px; height: 1px;
-  }
-  .stage-controls .edit-shelf svg { display: block; }
-  .stage-controls:not(.directory-tools) .edit-shelf { width: 33px; }
-}
-@media (min-width: 651px) and (max-height: 520px) {
-  .stage-controls:not(.directory-tools) button { padding-inline: 7px; }
-  .stage-controls .edit-shelf svg { display: none; }
+.contact-picker button:is(:hover, :focus-visible) { background: var(--surface-raised); }
+.contact-picker button[aria-pressed=true] { color: var(--surface); background: var(--ink); }
+@media (max-width: 400px) {
+  .contact-picker button { padding-inline: 1.15vw; font-size: 2.85vw; }
 }

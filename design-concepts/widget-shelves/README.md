@@ -1,22 +1,20 @@
-# Interactive portfolio studies
+# Local portfolio preview
 
-Run `node design-concepts/widget-shelves/build.mjs` from the repository root. Open the generated [homepage](index.html) locally, or serve the repository root and visit `/design-concepts/widget-shelves/`. The study reuses the portfolio’s artwork, original pages, widget motion, theme and language settings. The build leaves the deployment directory untouched.
+Run `node design-concepts/widget-shelves/build.mjs` from the repository root. Serve the root directory locally and open [/design-concepts/widget-shelves/](index.html). The generator uses the real portfolio pages, artwork, translations, theme preferences and motion code from `journey-mockup`. It writes only the ignored preview HTML files beside this README.
 
-## Homepage and Contact
+## Projects
 
-About me starts centered on screens up to 650px wide and retains its desktop position on wider screens. The greeting and drag behavior are unchanged. The pinned note marks the recent projects. A wider gap separates them from Contact on the right. Open Contact to try **Studio**, **Islands** and **Windows** using the toolbar or keys 1–3. Choosing a scene restores the social widgets to their original positions. Use H to hide or restore the toolbar.
+The home shelf shows the first three projects and Contact. Hover or focus **See all projects** to preview the current bookcase. Click it to move to [#projects](index.html#projects) on the same canvas. Reloading preserves the section. Escape returns from a case study to the section it was opened from.
 
-Choose a total of 3–9 projects. The first three entries open their existing case studies. The remaining six use labeled examples so you can test larger collections.
+The bookcase uses the original project widgets, captions and previews. Projects fill the top row from left to right, then continue on the next row. The second row stays available for dragging even when only three projects exist. Drag with a mouse, hold and drag on touch or press Alt and an arrow key on a focused widget. **Reset positions** restores the original arrangement.
 
-Use **Edit shelf** to try either arrangement.
+## Contact
 
-- **Featured three** keeps three projects on the homepage. Deselect a numbered item, select a replacement and apply. The numbers show the display order.
-- **Paged shelf** balances projects across rows of up to four items on wider displays or three on smaller ones. Use the arrows, swipe or choose a page directly. Holding an icon still starts a drag.
+The [normal contact page](index.html#contact) uses cards hanging from a string. The [layout comparison](index.html?compare=1#contact) adds a switcher only on Contact. Select a layout with the buttons or keys 1–6. Switching layouts resets the social widgets to their original positions.
 
-## Project index
-
-Hover or focus **See all projects** to preview the current collection. Activate it to move down the same canvas to [#projects](index.html#projects). Reloading keeps you in that section. Escape returns from a case to the section you used to open it.
-
-Try **Bookcase**, **Gallery** or **List** with the toolbar or keys 1–3. The bookcase uses the homepage’s hover previews and draggable widgets. Switch themes to compare pale oak on light paper with walnut on the dark background. Nameplates keep the current text color when moved. Drag with a mouse, hold and drag on touch, or use Alt and an arrow key on a focused widget. **Reset positions** restores the arrangement. Moving widgets only affects this session. Stars in Gallery and List identify the featured selection.
-
-When served locally, the URL records the scene, count, shelf mode, picks and layout. Try [three featured projects](index.html?count=9&mode=featured&picks=1,2,3) or [nine projects on the bookcase](index.html?count=9#projects). The old `projects.html` link redirects to this canvas.
+1. [Clips](index.html?scene=clips#contact) hangs each widget from a line on a colored card.
+2. [Desk](index.html?scene=desk#contact) puts the links on a writing desk with labels on its drawers.
+3. [Route](index.html?scene=route#contact) places the links along a paper plane’s flight path.
+4. [Studio](index.html?scene=studio#contact) groups the links in pairs on staggered shelves.
+5. [Islands](index.html?scene=islands#contact) gives each link a floating platform.
+6. [Windows](index.html?scene=windows#contact) frames the links in pixel arches.

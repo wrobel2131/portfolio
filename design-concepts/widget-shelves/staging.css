@@ -91,9 +91,6 @@
 [data-scene=studio] [data-place=email] i {
   width: 18%; right: 1%; background-image: url("../project-layouts/plant.svg");
 }
-[data-scene=studio] [data-place=github] i {
-  width: 18%; left: 1%; background-image: url("../project-layouts/books.svg");
-}
 [data-theme=dark] .perch i { filter: drop-shadow(0 -1px 0 #ffffff60); }
 
 /* Islands. Each floating platform has its own resting height. */
@@ -168,4 +165,19 @@
   [data-scene=islands] .contact-links :is([data-place=linkedin], [data-place=instagram]) { --base: 61%; }
   [data-scene=windows] .contact-links [data-place] { --base: 60%; }
   [data-scene=studio] .contact-links .perch i { width: min(17%, 19cqh); }
+}
+
+/* Reserve the full language and theme switch width in compact navigation. */
+@media (max-width: 400px) {
+  .project-bar { padding-inline: 8px 127px; gap: 4px; }
+  .project-bar button { padding-inline: 6px; }
+}
+
+/* Keep room for the contact heading in shallow windows and on small phones. */
+@media (min-height: 581px) and (orientation: landscape) {
+  .contact-panel .personal-article { padding-top: min(5vw, 5dvh, 58px); }
+  .contact-panel .personal-article > h2 { font-size: min(8.5cqw, 12dvh, 108px); }
+}
+@media (max-width: 375px) and (orientation: portrait) {
+  .contact-panel .personal-article > h2:lang(pl) { font-size: 9.5cqw; }
 }

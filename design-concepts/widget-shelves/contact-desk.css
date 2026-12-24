@@ -1,0 +1,128 @@
+/* The four drawer fronts stay put when the original contact links move. */
+[data-scene=desk] .contact-links {
+  --desk-top: 56cqh;
+  --clearance: 76px;
+  --gap: calc(var(--board) + 4 * var(--stroke));
+  --drawer: calc(1.2 * var(--label) + 12 * var(--stroke));
+  --leg: min(16cqh, 15cqw, 176px, 100cqh - var(--desk-top) - var(--board) - var(--drawer) - var(--clearance));
+  --edge: #392f2c;
+  --front: #e6b07f;
+  --bevel: #ffda9d;
+  --trim: #995938;
+  --frame: #b4774e;
+}
+[data-scene=desk][data-theme=dark] .contact-links {
+  --edge: #281e1b;
+  --front: #76472f;
+  --bevel: #b97a4e;
+  --trim: #4a2d24;
+  --frame: #995f42;
+}
+[data-scene=desk] .contact-links [data-place] { --base: var(--desk-top); --span: 20%; }
+[data-scene=desk] .contact-links [data-place=email] { --x: 20%; }
+[data-scene=desk] .contact-links [data-place=linkedin] { --x: 40%; }
+[data-scene=desk] .contact-links [data-place=github] { --x: 60%; }
+[data-scene=desk] .contact-links [data-place=instagram] { --x: 80%; }
+
+[data-scene=desk] .contact-links::before,
+[data-scene=desk] .contact-links::after,
+[data-scene=desk] .contact-links .perch {
+  position: absolute;
+  box-sizing: border-box;
+  border: var(--stroke) solid var(--edge);
+}
+[data-scene=desk] .contact-links::before {
+  content: "";
+  inset: calc(var(--desk-top) + var(--board) - var(--stroke)) 8% auto;
+  height: var(--drawer);
+  background: var(--frame);
+  box-shadow: inset 0 var(--stroke) var(--trim), 0 var(--stroke) var(--pixel-shadow);
+}
+[data-scene=desk] .contact-links::after {
+  content: "";
+  inset: var(--desk-top) 5% auto;
+  height: var(--board);
+  background: var(--wood-face);
+  box-shadow: inset 0 var(--stroke) var(--wood-light), inset 0 calc(-1 * var(--stroke)) var(--wood-dark);
+}
+[data-scene=desk] .contact-links .perch {
+  width: calc(var(--span) - var(--stroke));
+  top: calc(var(--base) + var(--board) + var(--stroke));
+  height: calc(var(--drawer) - 4 * var(--stroke));
+  background: var(--front);
+  box-shadow: inset var(--stroke) var(--stroke) var(--bevel),
+    inset calc(-1 * var(--stroke)) calc(-1 * var(--stroke)) var(--trim);
+}
+[data-scene=desk] .perch i {
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  bottom: var(--stroke);
+  height: calc(3 * var(--stroke));
+  aspect-ratio: 4;
+  background: #d09539;
+  border: var(--stroke) solid var(--edge);
+  box-shadow: inset calc(2 * var(--stroke)) 0 #f9d874;
+}
+[data-scene=desk] .perch::before, [data-scene=desk] .perch::after {
+  position: absolute;
+  content: "";
+}
+[data-scene=desk] .perch:is([data-place=email],[data-place=instagram])::after {
+  top: calc(100% + 2 * var(--stroke));
+  height: var(--leg);
+  aspect-ratio: 8/35;
+  background: url("art/desk-leg.svg") center / 100% 100% no-repeat;
+}
+[data-scene=desk] .perch[data-place=email]::after { left: 0; }
+[data-scene=desk] .perch[data-place=instagram]::after { right: 0; transform: scaleX(-1); }
+[data-scene=desk] .perch[data-place=email]::before,
+[data-scene=desk] .perch[data-place=instagram]::before {
+  bottom: calc(100% + var(--board) + 2 * var(--stroke));
+  width: min(8.5cqw, 17cqh, 124px);
+  background: center bottom / contain no-repeat;
+}
+[data-scene=desk] .perch[data-place=email]::before {
+  left: -21%; aspect-ratio: 30/38;
+  background-image: url("art/desk-lamp.svg");
+}
+[data-scene=desk] .perch[data-place=instagram]::before {
+  right: -21%; aspect-ratio: 1;
+  background-image: url("../project-layouts/plant.svg");
+}
+
+/* A raised shelf on side uprights keeps both pairs within reach on phones. */
+@media (max-width: 650px) and (orientation: portrait) {
+  [data-scene=desk] .contact-links { --desk-top: 66cqh; --hutch: 39cqh; --clearance: 62px; }
+  [data-scene=desk] .contact-links [data-place] { --span: 40%; --x: 30%; }
+  [data-scene=desk] .contact-links :is([data-place=linkedin],[data-place=instagram]) { --x: 70%; }
+  [data-scene=desk] .contact-links :is([data-place=email],[data-place=linkedin]) { --base: var(--hutch); }
+  [data-scene=desk] .contact-links .perch:is([data-place=email],[data-place=linkedin]) {
+    top: var(--hutch);
+    width: calc(var(--span) + var(--stroke));
+    height: var(--board);
+    background: var(--wood-face);
+    box-shadow: inset 0 var(--stroke) var(--wood-light), inset 0 calc(-1 * var(--stroke)) var(--wood-dark);
+  }
+  [data-scene=desk] .perch:is([data-place=email],[data-place=linkedin]) i,
+  [data-scene=desk] .perch[data-place=instagram]::before { display: none; }
+  [data-scene=desk] .perch[data-place=email]::before {
+    bottom: calc(100% + var(--stroke)); left: 0; width: 9cqw;
+  }
+  [data-scene=desk] .perch:is([data-place=email],[data-place=linkedin])::after {
+    top: 100%;
+    width: var(--board); height: calc(var(--desk-top) - var(--hutch) - var(--board));
+    background: var(--wood-face);
+    border: var(--stroke) solid var(--edge);
+    box-shadow: inset var(--stroke) 0 var(--bevel);
+  }
+  [data-scene=desk] .perch[data-place=linkedin]::after { right: 0; }
+  [data-scene=desk] .perch[data-place=github]::after {
+    left: 0; top: calc(100% + 2 * var(--stroke));
+    height: var(--leg); aspect-ratio: 8/35;
+    background: url("art/desk-leg.svg") center / 100% 100% no-repeat;
+  }
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  [data-scene=desk] .contact-links { --desk-top: 50cqh; --clearance: 56px; }
+  [data-scene=desk] .perch[data-place=email]::before { width: min(8.5cqw, 15cqh); }
+}
