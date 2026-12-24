@@ -1,0 +1,40 @@
+.directory-page .home > :not(.directory) { display: none; }
+.directory {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 70px 0 90px;
+  scrollbar-color: var(--line) var(--paper);
+}
+.directory .project-bar { z-index: 8; padding-block: 9px; }
+.index-home {
+  font: 600 11px/1.2 var(--mono);
+  color: var(--ink);
+  padding: 12px 11px;
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+.index-home:is(:hover, :focus-visible) { border-color: var(--ink); }
+.index-content { width: min(1120px, 90%); padding: clamp(24px, 4vh, 54px) 0 42px; margin: auto; }
+.index-content h1 {
+  font-size: clamp(38px, 7.6cqw, 98px);
+  line-height: 1;
+  letter-spacing: -.085em;
+  margin: 0 0 clamp(26px, 3.8vh, 60px);
+}
+.directory-tools .sizing::after { display: none; }
+@media (max-width: 650px) {
+  .index-content { width: calc(100% - 36px); }
+  .directory-tools .scenes button { width: clamp(58px, 18vw, 82px); }
+}
+@media (min-width: 860px) {
+  body.directory-page:has(.home:not([inert])) .stage-controls:not(.compact) { inset: 6px 0 auto; }
+}
+@media (max-width: 859px) {
+  .directory { bottom: max(64px, 56px + env(safe-area-inset-bottom)); }
+  body:has(.directory-tools.compact) .directory { bottom: 0; }
+}
+@media (max-width: 859px) and (max-height: 520px) {
+  body.directory-page:has(.home:not([inert])) .stage-controls:not(.compact) { inset: auto 0 4px; }
+}

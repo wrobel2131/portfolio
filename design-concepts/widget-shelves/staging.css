@@ -1,0 +1,206 @@
+/* A support and its widget share an anchor at the foot of the artwork.
+   Supports stay on the wall when the original widget is dragged away. */
+:root {
+  --timber: #392f2c;
+  --wood-face: #d29a6e;
+  --wood-light: #ffe1af;
+  --wood-dark: #996544;
+  --sky: url("art/day.svg");
+}
+:root[data-theme=dark] {
+  --timber: #795644;
+  --sky: url("art/night.svg");
+}
+
+.home-links, .contact-links {
+  --label: clamp(11px, 1.35cqw, 19px);
+  --board: clamp(8px, min(1.05cqw, 1.58cqh), 15px);
+  --stroke: clamp(2px, min(.22cqw, .36cqh), 4px);
+  --depth: var(--board);
+  --gap: calc(var(--depth) + clamp(8px, 1.2cqh, 14px));
+}
+.home-links { inset: 0; }
+.home-links [data-place="4"] {
+  --x: 62%;
+  --base: 39%;
+  --height: clamp(71px, min(18cqw, 30cqh), 274px);
+}
+.home-links [data-place="5"] {
+  --x: 84%;
+  --base: 39%;
+  --height: clamp(34px, min(10cqw, 13cqh), 130px);
+}
+.hotspot[data-place], .perch { left: var(--x); }
+.hotspot[data-place] {
+  top: calc(var(--base) - (var(--height) - var(--gap) - 1.2 * var(--label) - 3px) / 2);
+  gap: var(--gap);
+}
+.hotspot[data-place] .hotspot-art { height: var(--height); }
+.perch {
+  pointer-events: none;
+  position: absolute;
+  transform: translateX(-50%);
+  top: var(--base);
+  width: var(--span);
+  height: var(--depth);
+  image-rendering: pixelated;
+}
+.contact-field { container-type: size; }
+.contact-links {
+  --label: clamp(12px, 1.65cqw, 18px);
+  --height: clamp(60px, min(11cqw, 24cqh), 142px);
+}
+.contact-links .hotspot .hotspot-art { width: var(--height); }
+/* The original social icons have two empty rows at the bottom of a 32px canvas. */
+.contact-links [data-widget]:not([data-widget=email]) canvas { top: 6.25%; }
+.contact-links [data-place=email] { --x: 18%; --base: 55%; }
+.contact-links [data-place=linkedin] { --x: 34%; --base: 55%; }
+.contact-links [data-place=github] { --x: 66%; --base: 72%; }
+.contact-links [data-place=instagram] { --x: 82%; --base: 72%; }
+.contact-panel .personal-article { min-height: max(395px, min(41vw, 580px)); }
+
+/* Studio. Pair the widgets on one ledge and stagger the two pairs in Contact. */
+:is([data-scene=studio], [data-scene=windows]) .perch {
+  height: var(--board);
+  border: var(--stroke) solid var(--timber);
+  background: var(--wood-face);
+  box-shadow: inset 0 var(--stroke) var(--wood-light),
+    inset 0 calc(-1 * var(--stroke)) var(--wood-dark), 0 4px var(--pixel-shadow);
+}
+[data-scene=studio] .home-links .perch { --span: 37%; left: 72.5%; }
+[data-scene=studio] .perch:is([data-place="5"], [data-place=linkedin], [data-place=instagram]) { display: none; }
+[data-scene=studio] .contact-links .perch { --span: 39%; }
+[data-scene=studio] .perch[data-place=email] { left: 27%; }
+[data-scene=studio] .perch[data-place=github] { left: 73%; }
+[data-scene=studio] .perch::before, [data-scene=studio] .perch::after {
+  content: "";
+  position: absolute;
+  width: calc(1.55 * var(--board));
+  height: var(--board);
+  top: calc(100% + var(--stroke));
+  background: var(--timber);
+  clip-path: polygon(0 0,100% 0,100% 30%,72% 30%,72% 65%,42% 65%,42% 100%,0 100%);
+}
+[data-scene=studio] .perch::before { left: 5%; }
+[data-scene=studio] .perch::after { right: 5%; transform: scaleX(-1); }
+[data-scene=studio] .perch i {
+  position: absolute;
+  bottom: calc(100% + var(--stroke));
+  width: 21%;
+  aspect-ratio: 1;
+  background: center bottom / contain no-repeat;
+}
+[data-scene=studio] .home-links .perch i {
+  width: min(25%, 16cqh); left: 36%;
+  background-image: url("../../journey-mockup/resting-rottweiler.png");
+}
+[data-scene=studio] [data-place=email] i {
+  width: 18%; right: 1%; background-image: url("../project-layouts/plant.svg");
+}
+[data-scene=studio] [data-place=github] i {
+  width: 18%; left: 1%; background-image: url("../project-layouts/books.svg");
+}
+[data-theme=dark] .perch i { filter: drop-shadow(0 -1px 0 #ffffff60); }
+
+/* Islands. Each floating platform has its own resting height. */
+[data-scene=islands] :is(.home-links, .contact-links) {
+  --span: min(18cqw, 28cqh, 266px);
+  --depth: min(4.5cqw, 7cqh, 66.5px);
+}
+[data-scene=islands] .home-links [data-place="4"] { --base: 37%; --x: 61%; }
+[data-scene=islands] .home-links [data-place="5"] { --base: 30%; --x: 83%; }
+[data-scene=islands] .perch { background: url("art/island.svg") center top / 100% 100% no-repeat; }
+[data-scene=islands] .perch::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 1px); left: 1%;
+  width: 24%; aspect-ratio: 22/14;
+  background: url("art/flowers.svg") center bottom / contain no-repeat;
+}
+[data-scene=islands] :is([data-place="5"], [data-place=github], [data-place=linkedin])::after {
+  left: auto; right: 0; width: 17%; transform: scaleX(-1);
+}
+[data-scene=islands] .contact-links [data-place=email] { --x: 16%; --base: 59%; }
+[data-scene=islands] .contact-links [data-place=linkedin] { --x: 39%; --base: 72%; }
+[data-scene=islands] .contact-links [data-place=github] { --x: 62%; --base: 52%; }
+[data-scene=islands] .contact-links [data-place=instagram] { --x: 85%; --base: 64%; }
+
+/* Windows. Two stepped arches, with the original widgets out in front. */
+[data-scene=windows] :is(.home-links, .contact-links) {
+  --span: min(18.5cqw, 27cqh, 258px);
+  --rise: min(6cqw, 9.5cqh, 84px);
+}
+[data-scene=windows] .home-links [data-place="4"] { --rise: min(3cqw, 4.1cqh); --base: 41%; --x: 61%; }
+[data-scene=windows] .home-links [data-place="5"] { --base: 41%; --x: 82%; }
+[data-scene=windows] .perch::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% + var(--stroke));
+  left: 5%;
+  width: 90%;
+  height: calc(var(--height) + var(--rise));
+  background: url("art/arch.svg") center / 100% 100%, var(--sky) center / cover;
+  clip-path: polygon(0 100%,0 26%,5% 26%,5% 16%,12% 16%,12% 9%,22% 9%,22% 4%,34% 4%,34% 0,66% 0,66% 4%,78% 4%,78% 9%,88% 9%,88% 16%,95% 16%,95% 26%,100% 26%,100% 100%);
+}
+[data-scene=windows] .perch:nth-of-type(even)::before { transform: scaleX(-1); }
+[data-scene=windows] .contact-links [data-place] { --base: 66%; }
+[data-scene=windows] [data-place=email] { --x: 16%; }
+[data-scene=windows] [data-place=linkedin] { --x: 39%; }
+[data-scene=windows] [data-place=github] { --x: 61%; }
+[data-scene=windows] [data-place=instagram] { --x: 84%; }
+
+@media (max-width: 650px) {
+  .home-links [data-place="4"] { --x: 24%; --base: 45%; --height: min(34cqw, 22cqh); }
+  .home-links [data-place="5"] { --x: 76%; --base: 45%; }
+  [data-scene=studio] .home-links .perch { left: 50%; --span: 83%; }
+  [data-scene=studio] .home-links .perch i { left: 34%; width: 29%; }
+  [data-scene=islands] .home-links { --span: 32cqw; --depth: 8cqw; }
+  [data-scene=islands] .home-links [data-place="4"] { --x: 25%; --base: 44%; }
+  [data-scene=islands] .home-links [data-place="5"] { --x: 76%; --base: 38%; }
+  [data-scene=windows] .home-links { --span: 34cqw; }
+  [data-scene=windows] .home-links [data-place="4"] { --x: 26%; --base: 46%; }
+  [data-scene=windows] .home-links [data-place="5"] { --x: 74%; --base: 46%; --rise: 13cqw; }
+}
+@media (max-width: 650px) and (orientation: portrait) {
+  .contact-links { --height: clamp(62px, min(19cqw, 16cqh), 105px); }
+  .contact-links [data-place=email] { --base: 40%; --x: 22%; }
+  .contact-links [data-place=linkedin] { --base: 40%; --x: 60%; }
+  .contact-links [data-place=github] { --base: 74%; --x: 40%; }
+  .contact-links [data-place=instagram] { --base: 74%; --x: 78%; }
+  [data-scene=studio] .contact-links .perch { --span: 81%; }
+  [data-scene=studio] .perch[data-place=email] { left: 46%; }
+  [data-scene=studio] .perch[data-place=github] { left: 54%; }
+  [data-scene=islands] .contact-links { --span: min(36cqw, 28cqh); --depth: min(9cqw, 7cqh); }
+  [data-scene=islands] .contact-links [data-place=email] { --x: 26%; --base: 37%; }
+  [data-scene=islands] .contact-links [data-place=linkedin] { --x: 74%; --base: 42%; }
+  [data-scene=islands] .contact-links [data-place=github] { --x: 26%; --base: 72%; }
+  [data-scene=islands] .contact-links [data-place=instagram] { --x: 74%; --base: 68%; }
+  [data-scene=windows] .contact-links { --span: min(36cqw, 29cqh); --rise: min(11cqw, 10cqh); }
+  [data-scene=windows] .contact-links [data-place] { --x: 26%; --base: 41%; }
+  [data-scene=windows] .contact-links :is([data-place=instagram], [data-place=github]) { --base: 74%; }
+  [data-scene=windows] .contact-links :is([data-place=linkedin], [data-place=instagram]) { --x: 74%; }
+}
+@media (max-width: 650px) and (max-height: 620px) {
+  .home-links [data-place="4"] { --height: min(31cqw, 17cqh); }
+  [data-scene=islands] .home-links { --span: min(32cqw, 24cqh); --depth: min(8cqw, 6cqh); }
+  [data-scene=windows] .home-links { --span: min(34cqw, 24cqh); }
+  [data-scene=windows] .home-links [data-place="5"] { --rise: 6cqh; }
+}
+@media (max-width: 650px) and (orientation: landscape) {
+  .home-links { left: 55%; }
+  .home-links [data-place="4"] { --height: 24cqh; }
+  [data-scene=studio] .home-links .perch i { display: none; }
+  [data-scene=islands] .home-links [data-place="4"] { --base: 40%; }
+  [data-scene=windows] .home-links [data-place="4"] { --base: 42%; }
+}
+@media (orientation: landscape) and (max-height: 580px) {
+  .contact-panel .personal-article { min-height: 245px; padding-block: 12px; }
+  .contact-panel .personal-article > h2 { font-size: min(7cqw, 12dvh); }
+  .contact-links { --height: min(10cqw, 21cqh); }
+  .contact-links [data-place] { --base: 53%; }
+  .contact-links :is([data-place=github], [data-place=instagram]) { --base: 65%; }
+  [data-scene=islands] .contact-links [data-place] { --base: 51%; }
+  [data-scene=islands] .contact-links :is([data-place=linkedin], [data-place=instagram]) { --base: 61%; }
+  [data-scene=windows] .contact-links [data-place] { --base: 60%; }
+  [data-scene=studio] .contact-links .perch i { width: min(17%, 19cqh); }
+}
