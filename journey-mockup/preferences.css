@@ -39,7 +39,6 @@ body { background: var(--edge); color: var(--ink); }
 .project-bar { background: var(--paper); }
 .project { scrollbar-color: var(--line) var(--paper); }
 .hero h1,
-.home-projects h2,
 .hotspot strong { color: var(--ink); }
 .hero p { color: var(--subtle); }
 .hero h1 .greeting-name { color: var(--identity); }
@@ -126,9 +125,6 @@ body { background: var(--edge); color: var(--ink); }
 @keyframes theme-fade { from { opacity: 0; } to { opacity: 1; } }
 
 .project-bar { padding-right: calc(max(12px, (100% - 1120px) / 2) + 115px); }
-@media (max-width: 650px) {
-  .home .hero { top: max(7%, 56px); }
-}
 /* Reserve the full language and theme switch width in compact navigation. */
 @media (max-width: 400px) {
   .project-bar { padding-inline: 8px 127px; gap: 4px; }
@@ -149,9 +145,6 @@ body { background: var(--edge); color: var(--ink); }
   animation: caret-blink .75s steps(1) infinite;
 }
 @keyframes caret-blink { 50% { opacity: 0; } }
-@media (max-width: 650px) {
-  .hero .greeting-part { display: inline-block; }
-}
 
 .entry-loader {
   position: fixed; inset: 0; z-index: 40; display: grid; place-items: center;

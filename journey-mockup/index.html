@@ -118,32 +118,23 @@
 <main class="viewport">
   <div class="camera"><div class="track">
     <section class="panel home" aria-labelledby="home-title">
-      <div class="hero">
-        <h1 id="home-title" tabindex="-1" aria-label="Hi, I’m Dawid." data-copy-label="Hi, I’m Dawid.">
-          <span class="greeting-part" aria-hidden="true"><span class="greeting-base" data-copy="Hi, I’m">Hi, I’m</span><span class="greeting-ink"></span></span>
-          <span class="greeting-part greeting-name" aria-hidden="true"><span class="greeting-base">Dawid.</span><span class="greeting-ink"></span></span>
-        </h1>
-        <p class="greeting-subtitle">
-          <span class="greeting-base" data-copy="I’m a software engineer.">I’m a software engineer.</span>
-          <span class="greeting-ink" aria-hidden="true"></span>
-        </p>
-      </div>
-      <nav class="hotspots home-links" aria-label="About me" data-copy-label="About me">
-        <a class="hotspot david" href="#about" draggable="false" data-go="4" data-preview-side="right"><span class="hotspot-art"><img class="david-idle" src="widgets/flat-david.png" alt="" fetchpriority="high" draggable="false"><span class="david-greeting" aria-hidden="true"></span></span><strong data-copy="About me">About me</strong></a>
-      </nav>
-      <section class="home-projects" aria-labelledby="home-projects-title">
-        <div class="shelf" aria-hidden="true"><i></i><span class="recent-note" data-copy="Recent projects">Recent projects</span><i></i></div>
-        <h2 id="home-projects-title" data-copy="Recent projects">Recent projects</h2>
-        <nav class="hotspots project-links" aria-labelledby="home-projects-title">
-          <a class="hotspot dogklejki" href="#dogklejki" draggable="false" data-go="1"><span class="hotspot-art"><img alt="" src="projects/dogklejki/logo.png" draggable="false"></span><strong>Dogklejki</strong></a>
-          <a class="hotspot spoove" href="#spoove" draggable="false" data-go="2"><span class="hotspot-art"><img alt="" src="projects/spoove/logo.png" draggable="false"></span><strong>Spoove</strong></a>
-          <a class="hotspot amedare" href="#amedare" draggable="false" data-go="3"><span class="hotspot-art"><img alt="" src="projects/amedare/logo.png" draggable="false"></span><strong>Amedare</strong></a>
-        </nav>
-        <div class="hotspots contact-slot">
-          <a class="hotspot mail" href="#contact" draggable="false" data-go="5"><span class="hotspot-art"><canvas id="mail-art" width="64" height="49" aria-hidden="true"></canvas></span><strong data-copy="Contact">Contact</strong></a>
+      <div class="introduction">
+        <div class="hero">
+          <h1 id="home-title" tabindex="-1" aria-label="Hi, I’m Dawid." data-copy-label="Hi, I’m Dawid.">
+            <span class="greeting-part" aria-hidden="true"><span class="greeting-base" data-copy="Hi, I’m">Hi, I’m</span><span class="greeting-ink"></span></span>
+            <span class="greeting-part greeting-name" aria-hidden="true"><span class="greeting-base">Dawid.</span><span class="greeting-ink"></span></span>
+          </h1>
+          <p class="greeting-subtitle">
+            <span class="greeting-base" data-copy="I’m a software engineer.">I’m a software engineer.</span>
+            <span class="greeting-ink" aria-hidden="true"></span>
+          </p>
         </div>
         <a class="open-library" href="#projects" data-go="6" data-copy="See all projects">See all projects</a>
-      </section>
+      </div>
+      <nav class="hotspots home-links" aria-label="About and contact" data-copy-label="About and contact">
+        <a class="hotspot david" href="#about" draggable="false" data-go="4" data-preview-side="right"><span class="hotspot-art"><img class="david-idle" src="widgets/flat-david.png" alt="" fetchpriority="high" draggable="false"><span class="david-greeting" aria-hidden="true"></span></span><strong data-copy="About me">About me</strong></a>
+        <a class="hotspot mail" href="#contact" draggable="false" data-go="5"><span class="hotspot-art"><canvas id="mail-art" width="64" height="49" aria-hidden="true"></canvas></span><strong data-copy="Contact">Contact</strong></a>
+      </nav>
       <div class="previews" aria-hidden="true">
         <section class="hover-preview portrait-preview" data-preview="4">
           <img data-preview-src="about-david.jpg" alt="" width="1440" height="1920">
@@ -366,7 +357,11 @@
             <div class="museum-plinths"></div>
             <div class="museum-barrier"></div>
           </div>
-          <nav class="hotspots project-links case-items" aria-labelledby="index-title"></nav>
+          <nav class="hotspots project-links case-items" aria-labelledby="index-title">
+            <a class="hotspot dogklejki" href="#dogklejki" draggable="false" data-go="1"><span class="hotspot-art"><img alt="" src="projects/dogklejki/logo.png" draggable="false"></span><strong>Dogklejki</strong></a>
+            <a class="hotspot spoove" href="#spoove" draggable="false" data-go="2"><span class="hotspot-art"><img alt="" src="projects/spoove/logo.png" draggable="false"></span><strong>Spoove</strong></a>
+            <a class="hotspot amedare" href="#amedare" draggable="false" data-go="3"><span class="hotspot-art"><img alt="" src="projects/amedare/logo.png" draggable="false"></span><strong>Amedare</strong></a>
+          </nav>
         </div>
       </div>
       <div class="previews" aria-hidden="true"></div>

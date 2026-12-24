@@ -14,7 +14,7 @@ const portfolioPreferences = (() => {
     'Hi, I’m': 'Cześć, tu',
     'Hi, I’m Dawid.': 'Cześć, tu Dawid.',
     'I’m a software engineer.': 'Jestem inżynierem oprogramowania.',
-    'Recent projects': 'Ostatnie projekty',
+    'About and contact': 'O mnie i kontakt',
     'See all projects': 'Zobacz wszystkie projekty',
     'About me': 'O mnie',
     'About me.': 'O mnie.',

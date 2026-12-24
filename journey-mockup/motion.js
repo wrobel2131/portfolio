@@ -202,7 +202,7 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
       ['right', target.right + gap, midY - height / 2],
       ['left', target.left - width - gap, midY - height / 2],
       ['above', midX - width / 2, target.top - height - gap],
-      ['below', midX - width / 2, target.bottom + gap],
+      ['below', widget.dataset.previewSide === 'below' ? target.left : midX - width / 2, target.bottom + gap],
     ];
     let best;
     let current;

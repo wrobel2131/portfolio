@@ -49,19 +49,36 @@ function directoryFocus(index) {
   return panels[6].querySelector('.book-scene h2');
 }
 
-function createDirectory(items, seeAll) {
+function projectPreview(project, index) {
+  const preview = document.createElement('section');
+  preview.className = 'hover-preview project-preview case-preview';
+  preview.dataset.preview = String(index + 1);
+  const image = new Image(project.media.width, project.media.height);
+  image.dataset.previewSrc = project.media.poster ?? project.media.src;
+  image.alt = '';
+  const visual = project.media.sides ? renderPhoneGroup(project.media, image, true) : image;
+  visual.classList.add('case-preview-image');
+  preview.append(visual);
+  const caption = document.createElement('div');
+  caption.className = 'preview-caption';
+  const title = document.createElement('strong');
+  title.textContent = project.title;
+  const category = document.createElement('span');
+  portfolioPreferences.copy(category, project.category);
+  caption.append(title, category);
+  preview.append(caption);
+  return preview;
+}
+
+function createDirectory(seeAll) {
   const panel = panels[6];
   const field = panel.querySelector('.directory');
   const scene = field.querySelector('.book-scene');
   const nav = scene.querySelector('.case-items');
   const cards = field.querySelector('.previews');
   const reset = panel.querySelector('.reset-case');
-  const widgets = items.map(item => {
-    const widget = item.cloneNode(true);
-    cards.append(previews.querySelector('[data-preview="' + item.dataset.go + '"]').cloneNode(true));
-    return widget;
-  });
-  nav.append(...widgets);
+  const widgets = [...nav.querySelectorAll('.hotspot')];
+  cards.append(...projects.map(projectPreview));
   scene.dataset.count = widgets.length;
   const arrange = () => layoutMuseum(scene, widgets);
   arrange();
@@ -87,11 +104,20 @@ function createDirectory(items, seeAll) {
       miniature.replaceChildren(copy);
       const width = scene.offsetWidth;
       const height = Math.min(scene.offsetHeight, field.offsetHeight);
-      const scale = Math.min(miniature.clientWidth / width, home.clientHeight * .38 / height);
-      miniature.style.height = (height * scale + miniature.offsetHeight - miniature.clientHeight) + 'px';
+      // Fit the room under the desktop link, or above the centered mobile link.
+      // Match the frame to the room's aspect ratio so it has no empty sidebars.
+      const gapBelow = home.getBoundingClientRect().bottom - seeAll.getBoundingClientRect().bottom;
+      const below = gapBelow > home.clientHeight * .2 && gapBelow > 110;
+      seeAll.dataset.previewSide = below ? 'below' : 'above';
+      miniature.style.removeProperty('width');
+      const frame = miniature.offsetWidth - miniature.clientWidth;
+      const available = below ? gapBelow - 32 - frame : home.clientHeight * .38;
+      const scale = Math.min(miniature.clientWidth / width, available / height);
+      miniature.style.width = width * scale + frame + 'px';
+      miniature.style.height = height * scale + frame + 'px';
       Object.assign(copy.style, {
         width: width + 'px', height: height + 'px',
-        left: (miniature.clientWidth - width * scale) / 2 + 'px',
+        left: '0',
         transform: 'scale(' + scale + ')',
       });
     }

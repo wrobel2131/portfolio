@@ -31,28 +31,6 @@ const previews = document.querySelector('.previews');
 let active = 0;
 let homeTrigger;
 
-function projectPreview(project, index) {
-  const preview = document.createElement('section');
-  preview.className = 'hover-preview project-preview case-preview';
-  preview.dataset.preview = String(index + 1);
-  const image = new Image(project.media.width, project.media.height);
-  image.dataset.previewSrc = project.media.poster ?? project.media.src;
-  image.alt = '';
-  const visual = project.media.sides ? renderPhoneGroup(project.media, image, true) : image;
-  visual.classList.add('case-preview-image');
-  preview.append(visual);
-  const caption = document.createElement('div');
-  caption.className = 'preview-caption';
-  const title = document.createElement('strong');
-  title.textContent = project.title;
-  const category = document.createElement('span');
-  portfolioPreferences.copy(category, project.category);
-  caption.append(title, category);
-  preview.append(caption);
-  previews.append(preview);
-}
-
-projects.forEach(projectPreview);
 const homeWidgets = installWidgetField(home, previews, reducedMotion, home.querySelector('.hero'));
 const contactField = track.querySelector('.contact-field');
 paintContactSprites(contactField);
@@ -135,7 +113,7 @@ function navigateTo(index) {
   moveTo(index);
 }
 
-createDirectory([...home.querySelectorAll('.project-links [data-go]')], home.querySelector('.open-library'));
+createDirectory(home.querySelector('.open-library'));
 portfolioPreferences.initialize();
 showHashSection({ instant: true });
 portfolioPreferences.enterPortfolio();

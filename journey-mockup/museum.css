@@ -1,3 +1,24 @@
+.cabinet {
+  --mark-height: clamp(38px, min(11cqw, 14dvh), 135px);
+  --label-size: clamp(11px, 1.35cqw, 19px);
+  --caption-gap: 10px;
+}
+.project-links .hotspot { gap: var(--caption-gap); }
+.project-links .hotspot .hotspot-art {
+  width: clamp(48px, min(13cqw, 18dvh), 175px);
+  height: var(--mark-height);
+}
+.project-links .hotspot strong { font-size: var(--label-size); }
+@media (max-width: 650px) {
+  .cabinet {
+    --mark-height: min(16cqw, 12dvh);
+    --label-size: clamp(9px, 2.85cqw, 13px);
+  }
+  .project-links .hotspot { padding-inline: 1px; }
+  .project-links .hotspot strong { letter-spacing: -.045em; }
+  .project-links .hotspot .hotspot-art { width: 17cqw; }
+}
+
 /* Keep stationary pointers from opening previews as widgets pass by. */
 .track.museum-pan { transition-timing-function: cubic-bezier(.45, 0, .32, 1); }
 .track.museum-pan :is(.hotspot, .open-library) { pointer-events: none; }
