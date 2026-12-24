@@ -38,29 +38,15 @@ function createDirectory(items, seeAll) {
   const nav = scene.querySelector('.case-items');
   const cards = field.querySelector('.previews');
   const reset = panel.querySelector('.reset-case');
-  // Fill the top tier first. Leave a second tier available for moving widgets.
-  const columns = 3;
-  const rows = Math.max(2, Math.ceil(items.length / columns));
-  cabinet.style.setProperty('--rows', rows);
-  cabinet.style.setProperty('--columns', columns);
-  for (let row = 0; row < rows; row++) {
-    const tier = document.createElement('div');
-    tier.className = 'tier';
-    for (let i = 0; i < columns; i++) {
-      const cubby = document.createElement('div');
-      cubby.className = 'cubby';
-      tier.append(cubby);
-    }
-    boards.append(tier);
-  }
-
-  const buttons = items.map((item, index) => {
+  const buttons = items.map(item => {
     const button = item.cloneNode(true);
-    button.style.setProperty('--column', (index % columns + .5) * 100 / columns + '%');
-    button.style.setProperty('--level', (Math.floor(index / columns) + 1) * 100 / rows + '%');
     cards.append(previews.querySelector('[data-preview="' + item.dataset.go + '"]').cloneNode(true));
     return button;
   });
+  // The actual portfolio never creates the six demo buttons or loads their art.
+  if (new URLSearchParams(location.search).get('compare') === '1') {
+    addDemoProjects(nav, cards, buttons);
+  }
   nav.append(...buttons);
   directoryWidgets = installWidgetField(field, cards, reducedMotion, scene.querySelector('h2'));
   const miniature = document.createElement('section');
@@ -114,6 +100,47 @@ function createDirectory(items, seeAll) {
     }
     reset.hidden = true;
   }
+  function arrange() {
+    const visible = buttons.filter(button => !button.hidden);
+    const layouts = {
+      map: layoutTrail, exhibit: layoutExhibit, museum: layoutMuseum,
+      orbit: layoutOrbit, bookcase: layoutBookcase,
+    };
+    layouts[scene.dataset.layout](scene, visible);
+  }
+
+  function layoutBookcase(scene, visible) {
+    const columns = 3;
+    const rows = Math.max(2, Math.ceil(visible.length / columns));
+    cabinet.style.setProperty('--rows', rows);
+    cabinet.style.setProperty('--columns', columns);
+    if (boards.childElementCount !== rows) {
+      boards.replaceChildren();
+      for (let row = 0; row < rows; row++) {
+        const tier = document.createElement('div');
+        tier.className = 'tier';
+        for (let i = 0; i < columns; i++) {
+          const cubby = document.createElement('div');
+          cubby.className = 'cubby';
+          tier.append(cubby);
+        }
+        boards.append(tier);
+      }
+    }
+    visible.forEach((button, index) => {
+      button.style.setProperty('--column', (index % columns + .5) * 100 / columns + '%');
+      button.style.setProperty('--level', (Math.floor(index / columns) + 1) * 100 / rows + '%');
+    });
+  }
+
+  directoryWidgets.layout = (id, count) => {
+    const total = Math.min(buttons.length, Math.max(items.length, count));
+    scene.dataset.layout = id;
+    scene.dataset.count = total;
+    buttons.forEach((button, i) => button.hidden = i >= total);
+    arrange();
+  };
+  new ResizeObserver(arrange).observe(scene);
   directoryWidgets.restore = restore;
   reset.addEventListener('click', restore);
   new MutationObserver(() => {
@@ -126,4 +153,42 @@ function createDirectory(items, seeAll) {
   }
   localize();
   document.addEventListener('portfolio-language', localize);
+}
+
+function addDemoProjects(nav, previews, buttons) {
+  const dialog = document.getElementById('demo-details').content.firstElementChild.cloneNode(true);
+  document.body.append(dialog);
+  const title = dialog.querySelector('h2');
+  const template = document.getElementById('demo-project');
+  for (let i = buttons.length + 1; i <= 9; i++) {
+    const button = template.content.firstElementChild.cloneNode(true);
+    button.dataset.widget = 'sample-' + i;
+    button.querySelector('img').src = '../design-concepts/widget-shelves/art/samples/' + i + '.svg';
+    const name = 'Sample 0' + i;
+    button.querySelector('strong').textContent = name;
+    const preview = document.createElement('section');
+    preview.className = 'hover-preview contact-preview';
+    preview.dataset.preview = button.dataset.widget;
+    preview.append(button.querySelector('strong').cloneNode(true), document.createElement('span'));
+    previews.append(preview);
+    buttons.push(button);
+  }
+
+  function localize() {
+    const pl = document.documentElement.lang === 'pl';
+    const message = pl ? 'Przykładowy projekt do testowania układu.' : 'A demo project for testing the layout.';
+    dialog.querySelector('p').textContent = message;
+    dialog.querySelector('button').textContent = pl ? 'Zamknij' : 'Close';
+    for (const span of previews.querySelectorAll('.contact-preview span')) span.textContent = message;
+  }
+  localize();
+  document.addEventListener('portfolio-language', localize);
+  nav.addEventListener('click', event => {
+    const demo = event.target.closest('.demo-project');
+    if (!demo) return;
+    directoryWidgets.hidePreview();
+    dialog.querySelector('img').src = demo.querySelector('img').src;
+    title.textContent = demo.querySelector('strong').textContent;
+    dialog.showModal();
+  });
 }

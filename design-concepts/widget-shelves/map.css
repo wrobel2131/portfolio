@@ -53,3 +53,41 @@
   .map-art .trail-grass:nth-child(6) { left: 46%; top: 5%; }
   .map-art .trail-grass:nth-child(7) { left: 90%; top: 66%; }
 }
+
+/* With additional stops, keep the landmarks in the margins of the trail. */
+[data-layout=map]:not([data-count="3"]) .cabinet {
+  --mark-height: min(9cqw, 13cqh, 106px);
+  --caption-gap: clamp(4px, 1cqh, 10px);
+  --label-size: clamp(9px, min(1.4cqw, 2.5cqh), 17px);
+}
+[data-layout=map]:not([data-count="3"]) .case-items .hotspot {
+  --spot-x: var(--trail-x);
+  --spot-y: var(--trail-y);
+  padding-inline: 2px;
+}
+[data-layout=map]:not([data-count="3"]) .case-items .hotspot-art { width: var(--mark-height); }
+[data-layout=map]:not([data-count="3"]) .trail-sign {
+  width: min(7cqw, 12cqh, 92px);
+  top: 21%; left: 5%; transform: translate(-50%, -50%);
+}
+[data-layout=map]:not([data-count="3"]) .trail-peak {
+  width: min(12cqw, 17cqh, 146px); top: 74%; left: 6%;
+}
+[data-layout=map]:not([data-count="3"]) .trail-lake {
+  width: min(11cqw, 15cqh, 126px); top: 48%; left: 68%;
+}
+[data-layout=map]:not([data-count="3"]) .trail-pines {
+  width: min(10cqw, 14cqh, 110px); top: 47%; left: 35%;
+}
+[data-layout=map]:not([data-count="3"]) .trail-grass { display: none; }
+@media (max-width: 650px) and (orientation: portrait) {
+  [data-layout=map]:not([data-count="3"]) .cabinet {
+    --mark-height: min(13cqw, 8.5cqh, 84px);
+    --label-size: clamp(9px, 2.8cqw, 13px);
+  }
+  [data-layout=map]:not([data-count="3"]) .trail-sign { width: 10cqw; top: 12%; left: 6%; }
+  [data-layout=map]:not([data-count="3"]) .trail-peak { width: 17cqw; top: 84%; left: 92%; }
+  [data-layout=map][data-count="4"] .trail-peak { top: 86%; left: 6%; }
+  [data-layout=map]:not([data-count="3"]) .trail-pines { width: 14cqw; left: 7%; top: 32%; }
+  [data-layout=map][data-count="4"] .trail-pines { left: 50%; top: 46%; }
+}

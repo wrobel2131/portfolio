@@ -9,13 +9,16 @@
   ];
   const projectLayouts = [
     ['map', 'Trail', 'Szlak'],
-    ['orbit', 'Orbit', 'Orbita'],
     ['exhibit', 'Exhibit', 'Wystawa'],
+    ['museum', 'Museum', 'Muzeum'],
+    ['orbit', 'Orbit', 'Orbita'],
     ['bookcase', 'Bookcase', 'Regał'],
   ];
   const url = new URL(location.href);
   // Drop options from older mockup links without changing the current section.
-  for (const key of ['count', 'mode', 'picks', 'view']) url.searchParams.delete(key);
+  const compare = url.searchParams.get('compare') === '1';
+  if (!compare) url.searchParams.delete('count');
+  for (const key of ['mode', 'picks', 'view']) url.searchParams.delete(key);
   if (location.protocol !== 'file:' && url.href !== location.href) history.replaceState(history.state, '', url);
 
   const root = document.documentElement;
@@ -29,8 +32,13 @@
     support.append(document.createElement('i'));
     link.before(support);
   }
-  const scene = document.querySelector('.bookcase-panel .book-scene');
-  const compare = url.searchParams.get('compare') === '1';
+  const requestedCount = Number(url.searchParams.get('count'));
+  let count = Number.isInteger(requestedCount) && requestedCount >= 3 && requestedCount <= 9 ? requestedCount : 3;
+  let layout;
+  function showProjects(id) {
+    layout = id;
+    directoryWidgets.layout(id, count);
+  }
 
   installPicker(5, 'scene', 'contact-picker', contactLayouts, 'route', ['Contact layout', 'Układ kontaktu'],
     id => root.dataset.scene = id, () => {
@@ -41,8 +49,37 @@
         link.classList.remove('last-moved');
       }
     });
-  installPicker(6, 'projects', 'projects-picker', projectLayouts, compare ? 'map' : 'bookcase',
-    ['Project layout', 'Układ projektów'], id => scene.dataset.layout = id, directoryWidgets.restore);
+  const projectPicker = installPicker(6, 'projects', 'projects-picker', projectLayouts, compare ? 'map' : 'bookcase',
+    ['Project layout', 'Układ projektów'], showProjects, directoryWidgets.restore);
+
+  if (compare) {
+    const label = document.createElement('label');
+    label.className = 'project-total';
+    const caption = document.createElement('span');
+    const select = document.createElement('select');
+    for (let i = 3; i <= 9; i++) select.add(new Option(i, i));
+    select.value = String(count);
+    select.addEventListener('change', () => {
+      count = Number(select.value);
+      directoryWidgets.restore();
+      showProjects(layout);
+      save('count', count);
+    });
+    function localize() {
+      caption.textContent = root.lang === 'pl' ? 'Projekty' : 'Projects';
+      select.setAttribute('aria-label', root.lang === 'pl' ? 'Liczba projektów' : 'Project count');
+    }
+    label.append(caption, select);
+    projectPicker.append(label);
+    localize();
+    document.addEventListener('portfolio-language', localize);
+  }
+
+  function save(key, value) {
+    const next = new URL(location.href);
+    next.searchParams.set(key, value);
+    if (location.protocol !== 'file:') history.replaceState(history.state, '', next);
+  }
 
   function installPicker(section, key, className, layouts, fallback, labels, apply, restore) {
     const requested = url.searchParams.get(key);
@@ -61,9 +98,7 @@
         restore();
         current = id;
         apply(id);
-        const next = new URL(location.href);
-        next.searchParams.set(key, id);
-        if (location.protocol !== 'file:') history.replaceState(history.state, '', next);
+        save(key, id);
         localize();
       });
       picker.append(button);
@@ -80,10 +115,11 @@
     }
     document.addEventListener('portfolio-language', localize);
     document.addEventListener('keydown', e => {
-      if (active !== section || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+      if (active !== section || e.target.closest('select, dialog') || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
       options[Number(e.key) - 1]?.click();
     });
     localize();
     document.body.append(picker);
+    return picker;
   }
 })();

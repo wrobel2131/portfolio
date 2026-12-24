@@ -30,3 +30,28 @@ body:has(.bookcase-panel:not([inert])):not(:has(.viewport[inert])) .projects-pic
 @media (max-width: 400px) {
   .contact-picker button { padding-inline: 1.15vw; font-size: 2.85vw; }
 }
+.projects-picker { white-space: nowrap; }
+.project-total {
+  display: flex; align-items: center; gap: .5em;
+  margin: 3px 6px 3px 4px; padding-left: 12px;
+  border-left: 1px solid var(--line); font: 600 12px var(--mono);
+}
+.project-total select {
+  border: none; border-radius: 6px; color: inherit; background: var(--surface);
+  min-height: 28px; font: inherit; cursor: pointer;
+}
+@media (max-width: 650px) {
+  .project-total span { display: none; }
+  .project-total { margin-inline: 1px 3px; padding-left: 4px; }
+  .projects-picker button { padding-inline: min(1.3vw, 8px); font-size: clamp(10px, 2.85vw, 12px); }
+}
+.case-items [hidden] { display: none; }
+.demo-dialog {
+  width: min(90vw, 340px); color: var(--ink); background: var(--surface);
+  text-align: center; border: 2px solid currentColor; padding: 26px 18px;
+  margin: auto; font: 600 14px/1.5 var(--mono);
+}
+.demo-dialog img { image-rendering: pixelated; margin: auto; }
+.demo-dialog h2 { margin: 14px 0; font-size: 24px; }
+.demo-dialog button { background: var(--ink); color: var(--surface); padding: 10px 24px; margin-top: 20px; }
+.demo-dialog::backdrop { background: #17141080; }

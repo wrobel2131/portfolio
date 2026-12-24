@@ -29,7 +29,8 @@
       const area = directory?.getBoundingClientRect();
       const sx = width / field.width;
       const sy = 600 / field.height;
-      const points = stops.map(({ link, art }) => {
+      const visible = stops.filter(({ link }) => !link.hidden);
+      const points = visible.map(({ link, art }) => {
         const icon = art.getBoundingClientRect();
         const bounds = link.getBoundingClientRect();
         const padding = icon.width * .15;
@@ -53,8 +54,9 @@
         }
       }
       // Cut out each icon and its caption even if another segment crosses them.
+      for (const { gap, link } of stops) gap.style.display = link.hidden ? 'none' : '';
       points.forEach((point, index) => {
-        const gap = stops[index].gap;
+        const gap = visible[index].gap;
         gap.setAttribute('x', point.x - point.width / 2);
         gap.setAttribute('y', point.top);
         gap.setAttribute('width', point.width);
@@ -63,11 +65,12 @@
         gap.setAttribute('ry', point.radius * sy);
       });
       // Restart the dash pattern at each stop so unrelated segments stay still.
+      const expanded = directory && points.length > 3 ? points.length : 0;
       const segments = points.map((point, i) => {
         const next = points[i + 1];
-        return `M ${point.x} ${point.y} ${next ? connect(point, next, tall) : finish(point, tall)}`;
+        return `M ${point.x} ${point.y} ${next ? connect(point, next, tall, expanded) : finish(point, tall, expanded)}`;
       });
-      if (start) segments.unshift(start(points[0], tall));
+      if (start) segments.unshift(start(points[0], tall, expanded));
       path.setAttribute('d', segments.join(' '));
 
       // Follow the site's settling animations, then stop until the next movement.
@@ -113,19 +116,33 @@
   }
 
   // The return leg on a narrow trail runs down the page between the two rows.
-  function trailCurve(a, b, tall) {
+  function trailCurve(a, b, tall, expanded) {
+    if (expanded) {
+      const dx = b.x - a.x, dy = b.y - a.y;
+      if (Math.abs(dx) < (tall ? 48 : 120)) {
+        const curve = a.x < (tall ? 200 : 500) ? -1 : 1;
+        const x = (a.x + b.x) / 2 + curve * (tall ? 67 : 115);
+        return `C ${x} ${a.y} ${x} ${b.y} ${b.x} ${b.y}`;
+      }
+      return `C ${a.x + dx * .5} ${a.y + dy * .1} ${b.x - dx * .5} ${b.y - dy * .1} ${b.x} ${b.y}`;
+    }
     if (!tall) return connect(a, b);
     const bend = (b.y - a.y) * .78;
     return `C ${a.x} ${a.y + bend} ${b.x} ${b.y - bend} ${b.x} ${b.y}`;
   }
 
-  function toPeak({ x, y }, tall) {
+  function toPeak({ x, y }, tall, expanded) {
+    if (expanded) {
+      if (!tall) return `C ${x - 70} ${y} 92 535 65 469`;
+      return expanded === 4 ? `Q 85 579 32 493` : `Q 278 551 352 519`;
+    }
     return tall
       ? `C ${x + 80} ${y + 90} 253 553 297 504`
       : `C ${x + 155} ${y + 20} 979 124 847 119`;
   }
 
-  function fromSign({ x, y }, tall) {
+  function fromSign({ x, y }, tall, expanded) {
+    if (expanded) return tall ? `M 27 72 Q 51 24 ${x} ${y}` : `M 60 124 Q 105 53 ${x} ${y}`;
     return tall
       ? `M 75 277 C 8 247 22 ${y} ${x} ${y}`
       : `M 87 169 C 3 202 8 ${y} ${x} ${y}`;

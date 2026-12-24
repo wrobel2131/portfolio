@@ -3,9 +3,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const root = '../design-concepts/widget-shelves/';
-const scenes = ['map', 'orbit', 'exhibit'];
+const scenes = ['map', 'orbit', 'exhibit', 'museum'];
 const styles = ['staging', 'collection', 'controls', 'directory', 'contact-desk', 'contact-scenes', ...scenes];
-const scripts = ['collection', 'controls', 'routes'];
+const scripts = [...scenes, 'collection', 'controls', 'routes'];
 const head = '<meta name="robots" content="noindex">\n' +
   styles.map(name => `<link rel="stylesheet" href="${root}${name}.css">`).join('\n');
 const footer = read('controls.html') + '\n' +

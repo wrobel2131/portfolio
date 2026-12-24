@@ -117,3 +117,28 @@
   [data-layout=exhibit] :is(.exhibit-pier, .case-items .hotspot):nth-child(1),
   [data-layout=exhibit] :is(.exhibit-pier, .case-items .hotspot):nth-child(3) { --exhibit-level: 54%; }
 }
+
+/* Divide the existing gallery into shorter display tiers on narrow screens. */
+[data-layout=exhibit]:not([data-count="3"]) .cabinet {
+  --bay: calc(min(90cqw, 1160px) / var(--across));
+  --tier: calc(min(66cqh, 720px) / var(--tiers));
+  --mark-height: min(.56 * var(--bay), .29 * var(--tier), 115px);
+  --caption-gap: clamp(2px, .026 * var(--tier), 9px);
+  --label-size: clamp(9px, min(.107 * var(--bay), .077 * var(--tier)), 18px);
+}
+[data-layout=exhibit]:not([data-count="3"]) .case-items .hotspot {
+  --spot-x: var(--pier-x);
+  --exhibit-level: var(--pier-y);
+  padding-inline: 1px;
+}
+[data-layout=exhibit]:not([data-count="3"]) .case-items .hotspot-art {
+  width: var(--mark-height);
+}
+[data-layout=exhibit]:not([data-count="3"]) .exhibit-installation {
+  --lamp: min(.145 * var(--tier), .4 * var(--bay), 80px);
+  --stroke: clamp(1px, min(.014 * var(--bay), .008 * var(--tier)), 3px);
+}
+[data-layout=exhibit]:not([data-count="3"]) .exhibit-installation::before { inset-inline: 4%; }
+[data-layout=exhibit]:not([data-count="3"]) .exhibit-pier { width: min(.8 * var(--bay), 230px); }
+[data-layout=exhibit]:not([data-count="3"]) .exhibit-barrier { bottom: 7%; }
+[data-layout=exhibit]:not([data-count="3"]) .exhibit-pier i { display: none; }

@@ -10,16 +10,19 @@ The bookcase uses the original project widgets, captions and previews. Projects 
 
 ### Compare project layouts
 
-Open the [interactive comparison](index.html?compare=1#projects) to try the same three project widgets in each setting. Use the controls or keys 1–4. The homepage preview follows the selected setting. Each layout also has a direct link without comparison controls.
+Open [Museum with six projects](index.html?compare=1&projects=museum&count=6#projects). Select 3–9 projects and switch layouts with the buttons or keys 1–5. The comparison remembers both selections in the link. Dragging also works for the clearly labeled examples. Clicking one explains that it is a demo.
+
+The homepage always shows the three real projects. Hovering over **See all projects** shows a miniature of the selected arrangement. The examples are available only in comparison mode. Each direct link below uses real projects only.
 
 1. [Trail](index.html?projects=map#projects) connects the widgets along a mountain trail. Moving a project reshapes the path.
-2. [Orbit](index.html?projects=orbit#projects) places them around a ringed planet.
-3. [Exhibit](index.html?projects=exhibit#projects) lights each project on a museum plinth.
-4. [Bookcase](index.html?projects=bookcase#projects) keeps the original shelves.
+2. [Exhibit](index.html?projects=exhibit#projects) places spotlights above individual plinths.
+3. [Museum](index.html?projects=museum#projects) shows a wider gallery with arched windows and staggered displays.
+4. [Orbit](index.html?projects=orbit#projects) places the widgets around a ringed planet.
+5. [Bookcase](index.html?projects=bookcase#projects) keeps the original shelves.
 
 ## Contact
 
-The [normal contact page](index.html#contact) uses Route, with the original social links along a paper plane’s flight path. The [layout comparison](index.html?compare=1#contact) adds a switcher only on Contact. Select a layout with the buttons or keys 1–6. Switching layouts resets the social widgets to their original positions.
+The [normal contact page](index.html#contact) uses Route, with the original social links along a paper plane’s flight path. The [layout comparison](index.html?compare=1#contact) shows a separate switcher on Contact. Select a layout with the buttons or keys 1–6. Switching layouts resets the social widgets to their original positions.
 
 1. [Clips](index.html?scene=clips#contact) hangs each widget from a line on a colored card.
 2. [Desk](index.html?scene=desk#contact) puts the links on a writing desk with labels on its drawers.

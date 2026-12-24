@@ -171,3 +171,23 @@
 @media (max-height: 520px) {
   body:has(.projects-picker) .bookcase-panel .article { margin-bottom: 48px; min-height: 205px; }
 }
+
+@container (max-height: 500px) {
+  [data-layout=bookcase]:is([data-count="7"],[data-count="8"],[data-count="9"]) .cabinet {
+    --mark-height: min(11cqh, 11cqw);
+    --label-size: clamp(9px, 3cqh, 12px);
+    --caption-gap: 4px;
+  }
+}
+@container (max-height: 335px) {
+  [data-layout=bookcase].book-scene .cabinet {
+    --mark-height: 11cqh;
+    --caption-gap: 4px;
+    --label-size: 9px;
+  }
+}
+
+/* Compact layouts use square art boxes instead of the wider shelf slots. */
+:is([data-layout=museum], [data-layout=map]:not([data-count="3"]),
+    [data-layout=exhibit]:not([data-count="3"]), [data-layout=orbit]:not([data-count="3"]))
+.project-links .dogklejki img { max-width: 100%; left: 0; }
