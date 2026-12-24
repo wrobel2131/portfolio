@@ -5,20 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dawid Wróbel — Software Engineer</title>
 <meta name="description" content="Explore Dawid Wróbel’s software engineering portfolio, from building the Dogklejki online store to developing Spoove and Amedare.">
+<link rel="canonical" href="https://dwrobel.dev/">
+<meta name="author" content="Dawid Wróbel">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dwrobel.dev/">
+<meta property="og:title" content="Dawid Wróbel — Software Engineer">
+<meta property="og:description" content="Explore Dawid Wróbel’s software engineering portfolio, from building the Dogklejki online store to developing Spoove and Amedare.">
+<meta property="og:image" content="https://dwrobel.dev/about-david.jpg">
+<meta property="og:image:alt" content="Portrait of Dawid Wróbel">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://dwrobel.dev/",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Dawid Wróbel",
+    "jobTitle": "Software Engineer",
+    "url": "https://dwrobel.dev/",
+    "image": "https://dwrobel.dev/about-david.jpg",
+    "sameAs": ["https://www.linkedin.com/in/wrobeldawid/", "https://github.com/wrobel2131", "https://www.instagram.com/dwrb21/"]
+  }
+}
+</script>
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
 <style>
-  :root {
-    color-scheme: light;
-    --paper: #f7f5eb;
-    --ink: #23251e;
-    --subtle: #56584c;
-    --line: #c9c8b7;
-    --mono: "SFMono-Regular", Consolas, monospace;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-    color: var(--ink);
-    background: var(--paper);
-  }
   * { box-sizing: border-box }
   body { margin: 0 }
   button { color: inherit; font: inherit; cursor: pointer }
@@ -26,110 +39,23 @@
   :focus-visible { outline-color: #6a36c4 }
   [hidden] { display: none !important }
   .viewport { height: 100vh; height: 100dvh; overflow: hidden }
-  .track { height: 100%; display: flex; transition: transform 620ms cubic-bezier(.76,0,.24,1) }
-  .panel { flex: 0 0 100%; min-width: 0; height: 100% }
-  .home {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    gap: clamp(14px, 3vh, 32px);
-    padding: clamp(22px, 5vh, 60px) clamp(18px, 5vw, 82px) clamp(24px, 5vh, 60px);
-    background-image: linear-gradient(#bbb99f2c 1px, transparent 1px), linear-gradient(90deg, #bbb99f2c 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-  .home > * { width: 100%; max-width: 1320px; margin-inline: auto }
-  .hero { display: grid; grid-template-columns: 1.14fr 1fr; align-items: center; gap: 20px; min-height: 0 }
-  .eyebrow { font: 700 11px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; margin: 0 0 16px }
+  .track { height: 100% }
+  .panel { min-width: 0; height: 100% }
   h1, h2, p { margin-top: 0 }
-  h1 { font-size: clamp(50px, 9.4vw, 150px); letter-spacing: -.09em; line-height: .83; margin: 0 0 24px }
   h1 span { display: block }
-  .pixel-line { width: fit-content; transition: transform 160ms steps(3); }
-  @media (hover: hover) {
-    h1:hover .pixel-line { transform: translateX(7px); text-shadow: -4px 3px #f7a887 }
-  }
-  .intro { font-size: clamp(14px, 1.65vw, 23px); line-height: 1.4; max-width: 34ch; margin: 0; color: var(--subtle) }
-  .portrait { position: relative; display: grid; place-items: center; height: min(100%, 470px); align-self: stretch; margin: 0; min-height: 0; isolation: isolate }
-  .portrait::before {
-    content: ""; z-index: -1; width: min(88%, 420px, 49vh); aspect-ratio: 1; position: absolute;
-    background: #f8ad8d; border-radius: 50%;
-    background-image: linear-gradient(transparent 49%, #ffffff44 49%, #ffffff44 51%, transparent 51%), linear-gradient(90deg, transparent 49%, #ffffff44 49%, #ffffff44 51%, transparent 51%);
-  }
-  .sprite { image-rendering: pixelated; max-height: 100%; max-width: 100%; object-fit: contain; width: min(100%, 430px); height: min(100%, 452px) }
-  .sprite-still { display: none }
-  .project-heading { display: flex; align-items: center; gap: 14px; margin: 0 0 10px; font-size: 15px; }
-  .project-heading::after { content: ""; flex: 1; border-top: 1px solid var(--line) }
-  .widgets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.5vw, 20px) }
-  .widget {
-    --accent: #cfe78e;
-    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center;
-    gap: clamp(8px, 1.4vw, 18px); text-align: left; padding: clamp(9px, 1.3vw, 18px);
-    border: 1px solid var(--ink); background: #fffcf2; box-shadow: 3px 3px 0 var(--ink);
-    transition: background 130ms, transform 130ms, box-shadow 130ms;
-  }
-  .widget:hover, .widget:focus-visible { background: var(--accent); transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink) }
-  .widget:nth-child(2) { --accent: #fac1a5 }
-  .widget:nth-child(3) { --accent: #d7cdf8 }
-  .icon { display: grid; place-items: center; width: clamp(38px, 5vw, 66px); aspect-ratio: 1; background: var(--accent); border: 1px solid; flex: none }
-  .icon canvas { width: 68%; height: auto; image-rendering: pixelated; }
-  .widget strong { display: block; font-size: clamp(13px, 1.5vw, 23px); line-height: 1.1; }
-  .widget small { display: block; margin-top: 5px; font: 11px/1.25 var(--mono); color: var(--subtle) }
-  .arrow { font-size: 21px }
   .project { overflow-y: auto; overscroll-behavior: contain; background: #f8f6ec; scrollbar-color: #919183 #f8f6ec }
   .project-bar {
     position: sticky; top: 0; z-index: 1; background: #f8f6ec; border-bottom: 1px solid var(--line);
     display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px max(16px, calc((100% - 1120px) / 2));
   }
-  .project-bar button, .end-actions button { padding: 8px 11px; background: transparent; border: 1px solid transparent; font: 700 11px/1.2 var(--mono); min-height: 38px }
-  .project-bar button:hover, .end-actions button { border-color: var(--ink) }
+  .project-bar button { padding: 8px 11px; background: transparent; border: 1px solid transparent; font: 700 11px/1.2 var(--mono); min-height: 38px }
+  .project-bar button:hover { border-color: var(--ink) }
   .article { width: min(calc(100% - 36px), 1120px); margin-inline: auto; padding: clamp(22px, 5vw, 58px) 0 54px }
-  .cover { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 28px; padding: clamp(24px, 5vw, 68px); background: var(--accent); border: 1px solid var(--ink); min-height: min(530px, 65dvh) }
-  .cover h2 { font-size: clamp(40px, 7vw, 100px); letter-spacing: -.085em; line-height: .93; margin: 0 0 16px }
-  .cover p:last-child { font-size: clamp(16px, 2vw, 23px); max-width: 25ch; margin: 0 }
-  .sample { padding: 18px; border: 2px solid; background: #fffcf2; box-shadow: 6px 6px 0 var(--ink); font-family: var(--mono); transform: rotate(-3deg) }
-  .sample-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 12px; font-weight: 700 }
-  .sample-header .icon { width: 33px }
-  .sample-row { display: flex; justify-content: space-between; gap: 8px; padding: 9px 0; font-size: 11px }
-  .sample-row + .sample-row { border-top: 1px dashed var(--line) }
-  .notes { display: grid; grid-template-columns: repeat(3, 1fr); margin: 32px 0 48px; border: 1px solid var(--line) }
-  .notes div { padding: 16px }
-  .notes div + div { border-left: 1px solid var(--line) }
   dt { font: 700 10px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px }
   dd { margin: 0; font-size: 14px }
-  .chapters { max-width: 690px; margin: auto }
-  .chapter { padding: 25px 0 33px; border-top: 1px solid var(--line) }
-  .chapter h3 { margin: 0 0 12px; font-size: clamp(23px, 3.2vw, 38px); letter-spacing: -.045em }
-  .chapter p { font-size: 17px; line-height: 1.55; color: var(--subtle); margin: 0 }
-  .end-actions { display: flex; gap: 10px; flex-wrap: wrap }
-  @media (max-width: 650px) {
-    .home { padding: 16px 16px 20px; gap: 12px }
-    .hero { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 3px; align-items: end }
-    h1 { font-size: clamp(34px, min(11vw, 10vh), 64px); margin-bottom: 10px; letter-spacing: -.075em }
-    h1 span { display: inline }
-    .hero .eyebrow { margin-bottom: 9px }
-    .portrait::before { width: min(50vw, 27vh) }
-    .sprite { height: 100%; width: auto; min-height: 0 }
-    .widgets { grid-template-columns: 1fr; gap: 6px }
-    .widget { padding: 5px 9px; gap: 9px; min-height: 43px }
-    .widget .icon { width: 31px }
-    .widget small { margin-top: 2px; font-size: 10px }
-    .project-heading { margin-bottom: 6px; font-size: 13px }
-    .cover { grid-template-columns: 1fr; min-height: 0; gap: 24px; padding-bottom: 32px }
-    .notes div { padding: 9px }
-    .notes dd { font-size: 12px }
-  }
-  @media (max-height: 420px) and (min-width: 651px) {
-    .home { padding-block: 12px; gap: 10px }
-    h1 { font-size: min(10vw, 21vh); margin-bottom: 12px }
-    .hero .eyebrow { margin-bottom: 8px }
-  }
-  @media (max-width: 650px) and (max-height: 520px) {
-    .hero { grid-template-columns: 1.5fr 1fr; grid-template-rows: minmax(0, 1fr); align-items: center }
-    .home { padding-block: 8px 12px; gap: 7px }
-    .intro { font-size: 12px }
-  }
+  @media (max-width: 650px) { h1 span { display: inline } }
   @media (prefers-reduced-motion: reduce) {
     *, *::before { transition: none !important }
-    .sprite-motion { display: none }
-    .sprite-still { display: block }
   }
 </style>
 <link rel="stylesheet" href="vendor/lenis.css">
@@ -138,10 +64,23 @@
 <link rel="stylesheet" href="about.css">
 <link rel="stylesheet" href="project-cases.css">
 <link rel="stylesheet" href="preferences.css">
-<script src="dogklejki-case.js"></script>
-<script src="spoove-case.js"></script>
-<script src="amedare-case.js"></script>
-<script src="preferences.js"></script>
+<link rel="stylesheet" href="museum.css">
+<script defer src="preferences.js"></script>
+<script defer src="dogklejki-case.js"></script>
+<script defer src="spoove-case.js"></script>
+<script defer src="amedare-case.js"></script>
+<script defer src="vendor/lenis-1.3.30.min.js"></script>
+<script defer src="touch-hold.js"></script>
+<script defer src="motion.js"></script>
+<script defer src="pixel-objects.js"></script>
+<script defer src="media-deck.js"></script>
+<script defer src="career.js"></script>
+<script defer src="fetch.js"></script>
+<script defer src="case-process.js"></script>
+<script defer src="case-visuals.js"></script>
+<script defer src="project-cases.js"></script>
+<script defer src="museum.js"></script>
+<script defer src="portfolio.js"></script>
 </head>
 <body>
 <div class="entry-loader" aria-hidden="true" hidden>
@@ -150,11 +89,27 @@
     <div class="loader-caption"><span data-copy="Loading portfolio">Loading portfolio</span><span class="loader-percent">0%</span></div>
   </div>
 </div>
-<script>portfolioPreferences.showLoader();</script>
+<script>
+  // Set the palette and localized loading text before the deferred scripts run.
+  function readPreference(key) {
+    try { return localStorage.getItem('david-portfolio-' + key); }
+    catch { return null; }
+  }
+  const initialTheme = readPreference('theme');
+  const initialLanguage = readPreference('language') === 'pl' ? 'pl' : 'en';
+  document.documentElement.lang = initialLanguage;
+  document.documentElement.dataset.theme = ['light', 'dark'].includes(initialTheme)
+    ? initialTheme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  const loader = document.querySelector('.entry-loader');
+  if (initialLanguage === 'pl') loader.querySelector('[data-copy]').textContent = 'Ładowanie portfolio';
+  loader.hidden = false;
+  function dismissLoader() { loader.hidden = true; }
+  document.addEventListener('DOMContentLoaded', dismissLoader, { once: true });
+</script>
 <div class="site-settings" role="group" aria-label="Portfolio settings" data-copy-label="Portfolio settings">
   <div class="language-switch" role="group" aria-label="Language" data-copy-label="Language">
-    <button type="button" lang="en" aria-label="English" data-language="en" aria-pressed="true">EN</button>
-    <button type="button" lang="pl" aria-label="Polski" data-language="pl" aria-pressed="false">PL</button>
+    <button type="button" lang="en" aria-label="EN — English" data-language="en" aria-pressed="true">EN</button>
+    <button type="button" lang="pl" aria-label="PL — Polski" data-language="pl" aria-pressed="false">PL</button>
   </div>
   <button type="button" class="theme-switch" aria-label="Dark mode" data-copy-label="Dark mode" aria-pressed="false">
     <span aria-hidden="true" class="theme-light">☀</span><span aria-hidden="true" class="theme-dark">☾</span>
@@ -173,21 +128,25 @@
           <span class="greeting-ink" aria-hidden="true"></span>
         </p>
       </div>
-      <nav class="hotspots home-links" aria-label="About and contact" data-copy-label="About and contact">
-        <button class="hotspot david" data-go="4" data-preview-side="right"><span class="hotspot-art"><img class="david-idle" src="widgets/flat-david.png" alt="" fetchpriority="high" draggable="false"><span class="david-greeting" aria-hidden="true"></span></span><strong data-copy="About me">About me</strong></button>
-        <button class="hotspot mail" data-go="5"><span class="hotspot-art"><canvas id="mail-art" width="64" height="49" aria-hidden="true"></canvas></span><strong data-copy="Contact">Contact</strong></button>
+      <nav class="hotspots home-links" aria-label="About me" data-copy-label="About me">
+        <a class="hotspot david" href="#about" draggable="false" data-go="4" data-preview-side="right"><span class="hotspot-art"><img class="david-idle" src="widgets/flat-david.png" alt="" fetchpriority="high" draggable="false"><span class="david-greeting" aria-hidden="true"></span></span><strong data-copy="About me">About me</strong></a>
       </nav>
       <section class="home-projects" aria-labelledby="home-projects-title">
-        <h2 id="home-projects-title" data-copy="My Projects">My Projects</h2>
+        <div class="shelf" aria-hidden="true"><i></i><span class="recent-note" data-copy="Recent projects">Recent projects</span><i></i></div>
+        <h2 id="home-projects-title" data-copy="Recent projects">Recent projects</h2>
         <nav class="hotspots project-links" aria-labelledby="home-projects-title">
-          <button class="hotspot dogklejki" data-go="1"><span class="hotspot-art"></span><strong></strong></button>
-          <button class="hotspot spoove" data-go="2"><span class="hotspot-art"></span><strong></strong></button>
-          <button class="hotspot amedare" data-go="3"><span class="hotspot-art"></span><strong></strong></button>
+          <a class="hotspot dogklejki" href="#dogklejki" draggable="false" data-go="1"><span class="hotspot-art"><img alt="" src="projects/dogklejki/logo.png" draggable="false"></span><strong>Dogklejki</strong></a>
+          <a class="hotspot spoove" href="#spoove" draggable="false" data-go="2"><span class="hotspot-art"><img alt="" src="projects/spoove/logo.png" draggable="false"></span><strong>Spoove</strong></a>
+          <a class="hotspot amedare" href="#amedare" draggable="false" data-go="3"><span class="hotspot-art"><img alt="" src="projects/amedare/logo.png" draggable="false"></span><strong>Amedare</strong></a>
         </nav>
+        <div class="hotspots contact-slot">
+          <a class="hotspot mail" href="#contact" draggable="false" data-go="5"><span class="hotspot-art"><canvas id="mail-art" width="64" height="49" aria-hidden="true"></canvas></span><strong data-copy="Contact">Contact</strong></a>
+        </div>
+        <a class="open-library" href="#projects" data-go="6" data-copy="See all projects">See all projects</a>
       </section>
       <div class="previews" aria-hidden="true">
         <section class="hover-preview portrait-preview" data-preview="4">
-          <img src="about-david.jpg" alt="" width="1440" height="1920">
+          <img data-preview-src="about-david.jpg" alt="" width="1440" height="1920">
           <strong data-copy="Meet Dawid">Meet Dawid</strong>
         </section>
         <section class="hover-preview contact-preview" data-preview="5">
@@ -352,7 +311,7 @@
             <div class="deck">
               <button class="deck-stack" type="button" aria-label="Next slide" data-copy-label="Next slide">
                 <img draggable="false" src="david-and-dog.jpg" alt="Dawid and his Rottweiler taking a break by a park bench" data-copy-alt="Dawid and his Rottweiler taking a break by a park bench" width="800" height="1067">
-                <video src="about-clip.mp4" muted playsinline preload="metadata" width="720" height="1280" aria-label="Bench press at the gym" data-copy-label="Bench press at the gym"></video>
+                <video src="about-clip.mp4" muted playsinline preload="none" width="720" height="1280" aria-label="Bench press at the gym" data-copy-label="Bench press at the gym"></video>
                 <img draggable="false" src="david-portrait.jpg" alt="Dawid wearing sunglasses and a white T-shirt" data-copy-alt="Dawid wearing sunglasses and a white T-shirt" width="505" height="650">
                 <img draggable="false" src="david-gaming.webp" alt="Playing Counter-Strike in front of a crowd" data-copy-alt="Playing Counter-Strike in front of a crowd" width="853" height="1844">
                 <img draggable="false" src="rottweiler-ball.webp" alt="Rottweiler lying on a wooden floor with a ball in his mouth" data-copy-alt="Rottweiler lying on a wooden floor with a ball in his mouth" width="720" height="960">
@@ -388,6 +347,32 @@
     </article>
   </section>
 </template>
+<template id="bookcase-template">
+  <section class="panel project bookcase-panel" inert aria-labelledby="index-title">
+    <div class="project-bar">
+      <button data-go="0" data-copy="← Home">← Home</button>
+      <button class="reset-case" hidden>Reset positions</button>
+    </div>
+    <article class="article directory">
+      <div class="book-scene" data-layout="museum">
+        <div class="cabinet">
+          <h2 id="index-title" data-copy="My Projects" tabindex="-1">My Projects</h2>
+          <div class="museum-art" aria-hidden="true">
+            <div class="museum-wall"><div class="museum-windows"></div></div>
+            <div class="museum-floor"></div>
+            <div class="museum-wing"><i class="museum-standard"></i></div>
+            <div class="museum-wing opposite"><i class="museum-standard"></i></div>
+            <div class="museum-lights"></div>
+            <div class="museum-plinths"></div>
+            <div class="museum-barrier"></div>
+          </div>
+          <nav class="hotspots project-links case-items" aria-labelledby="index-title"></nav>
+        </div>
+      </div>
+      <div class="previews" aria-hidden="true"></div>
+    </article>
+  </section>
+</template>
 <template id="contact-template">
   <section class="panel project personal contact-panel" inert aria-labelledby="contact-title">
     <div class="project-bar"><button data-go="0" data-copy="← Home">← Home</button><button data-go="4" data-copy="About me ↗">About me ↗</button></div>
@@ -395,16 +380,20 @@
       <h2 tabindex="-1" id="contact-title" data-copy="Say hello.">Say hello.</h2>
       <div class="contact-field">
         <nav class="hotspots contact-links" aria-label="Contact" data-copy-label="Contact">
-          <a class="hotspot contact-link" data-widget="email" href="mailto:dawid.wrobel2131@gmail.com" draggable="false">
+          <div class="perch" data-place="email" aria-hidden="true"><i></i></div>
+          <a class="hotspot contact-link" data-widget="email" data-place="email" href="mailto:dawid.wrobel2131@gmail.com" draggable="false">
             <span class="hotspot-art"><canvas aria-hidden="true"></canvas></span><strong data-copy="Email">Email</strong>
           </a>
-          <a class="hotspot contact-link" data-widget="linkedin" href="https://www.linkedin.com/in/wrobeldawid/" target="_blank" rel="noopener noreferrer" draggable="false">
+          <div class="perch" data-place="linkedin" aria-hidden="true"><i></i></div>
+          <a class="hotspot contact-link" data-widget="linkedin" data-place="linkedin" href="https://www.linkedin.com/in/wrobeldawid/" target="_blank" rel="noopener noreferrer" draggable="false">
             <span class="hotspot-art"><canvas aria-hidden="true"></canvas></span><strong>LinkedIn</strong>
           </a>
-          <a class="hotspot contact-link" data-widget="github" href="https://github.com/wrobel2131" target="_blank" rel="noopener noreferrer" draggable="false">
+          <div class="perch" data-place="github" aria-hidden="true"><i></i></div>
+          <a class="hotspot contact-link" data-widget="github" data-place="github" href="https://github.com/wrobel2131" target="_blank" rel="noopener noreferrer" draggable="false">
             <span class="hotspot-art"><canvas aria-hidden="true"></canvas></span><strong>GitHub</strong>
           </a>
-          <a class="hotspot contact-link" data-widget="instagram" href="https://www.instagram.com/dwrb21/" target="_blank" rel="noopener noreferrer" draggable="false">
+          <div class="perch" data-place="instagram" aria-hidden="true"><i></i></div>
+          <a class="hotspot contact-link" data-widget="instagram" data-place="instagram" href="https://www.instagram.com/dwrb21/" target="_blank" rel="noopener noreferrer" draggable="false">
             <span class="hotspot-art"><canvas aria-hidden="true"></canvas></span><strong>Instagram</strong>
           </a>
         </nav>
@@ -426,157 +415,5 @@
     </article>
   </section>
 </template>
-<script src="vendor/lenis-1.3.30.min.js"></script>
-<script src="touch-hold.js"></script>
-<script src="motion.js"></script>
-<script src="pixel-objects.js"></script>
-<script src="media-deck.js"></script>
-<script src="career.js"></script>
-<script src="fetch.js"></script>
-<script src="case-process.js"></script>
-<script src="case-visuals.js"></script>
-<script src="project-cases.js"></script>
-<script>
-  const projects = [dogklejkiProject, spooveProject, amedareProject];
-  const track = document.querySelector('.track');
-  const camera = document.querySelector('.camera');
-
-  projects.forEach((project, index) => {
-    const panel = renderProjectCase(project);
-    if (project.logo) {
-      const widget = track.querySelector('.project-links [data-go="' + (index + 1) + '"]');
-      const logo = new Image();
-      logo.src = project.logo;
-      logo.alt = '';
-      logo.draggable = false;
-      widget.querySelector('.hotspot-art').append(logo);
-      widget.querySelector('strong').textContent = project.title;
-    }
-    track.append(panel);
-  });
-
-  for (const id of ['about-template', 'contact-template']) {
-    track.append(document.getElementById(id).content.firstElementChild.cloneNode(true));
-  }
-  const panels = [...track.children];
-  const positions = [[0, 0], [0, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]];
-  const sectionHashes = new Map([[0, ''], [4, '#about'], [5, '#contact']]);
-  projects.forEach((project, index) => sectionHashes.set(index + 1, '#' + project.slug));
-  panels.forEach((panel, index) => {
-    const [x, y] = positions[index];
-    panel.style.left = (x * 100) + '%';
-    panel.style.top = (y * 100) + '%';
-  });
-
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const activateSectionScroll = createSectionScroll(reducedMotion);
-  installPixelCursor(document.querySelector('.viewport'), reducedMotion);
-  const home = panels[0];
-  const previews = document.querySelector('.previews');
-  let active = 0;
-  let homeTrigger;
-
-  function projectPreview(project, index) {
-    const preview = document.createElement('section');
-    preview.className = 'hover-preview project-preview case-preview';
-    preview.dataset.preview = String(index + 1);
-    const image = new Image();
-
-    portfolioPreferences.setImage(image, project.media.poster ?? project.media.src);
-    image.alt = '';
-    const visual = project.media.sides ? renderPhoneGroup(project.media, image) : image;
-    visual.classList.add('case-preview-image');
-    preview.append(visual);
-    const caption = document.createElement('div');
-    caption.className = 'preview-caption';
-    const title = document.createElement('strong');
-    title.textContent = project.title;
-    const category = document.createElement('span');
-    portfolioPreferences.copy(category, project.category);
-    caption.append(title, category);
-    preview.append(caption);
-    previews.append(preview);
-  }
-
-  projects.forEach(projectPreview);
-  const homeWidgets = installWidgetField(home, previews, reducedMotion, home.querySelector('.hero'));
-  const contactField = track.querySelector('.contact-field');
-  paintContactSprites(contactField);
-  const contactWidgets = installWidgetField(contactField, contactField.querySelector('.previews'), reducedMotion, track.querySelector('#contact-title'));
-
-  function moveTo(index, { instant = false } = {}) {
-    if (index === active || !panels[index]) return;
-    if (active === 0) homeTrigger = document.activeElement;
-    const previousAnimation = panels[active].querySelector('[data-case-animation]');
-    if (previousAnimation) previousAnimation.src = previousAnimation.dataset.casePoster;
-    panels[active].inert = true;
-    active = index;
-    homeWidgets.hidePreview();
-    contactWidgets.hidePreview();
-    const destination = panels[index];
-    destination.inert = false;
-    // Keep the safe area independent of the animated camera in iOS Safari.
-    for (const mode of ['light', 'dark']) {
-      const color = destination.style.getPropertyValue('--case-background-' + mode);
-      document.documentElement.style.setProperty('--edge-' + mode, color);
-    }
-    const animation = destination.querySelector('[data-case-animation]');
-    if (animation) animation.src = animation.dataset.caseAnimation;
-    destination.scrollTop = 0;
-    activateSectionScroll(index === 0 ? null : destination);
-    const [x, y] = positions[index];
-    if (!instant && !reducedMotion.matches) {
-      camera.animate([{ scale: 1 }, { scale: .963, offset: .36 }, { scale: 1 }], {
-        duration: 880, easing: 'ease-in-out',
-      });
-    }
-    if (instant) track.style.transition = 'none';
-    track.style.transform = 'translate3d(' + (-100 * x) + '%, ' + (-100 * y) + '%, 0)';
-    if (instant) {
-      // Apply the starting position before restoring transitions for navigation.
-      track.getBoundingClientRect();
-      track.style.removeProperty('transition');
-      return;
-    }
-    const target = index === 0 && homeTrigger instanceof HTMLButtonElement
-      ? homeTrigger : destination.querySelector('h1, h2');
-    target.focus({ preventScroll: true });
-  }
-
-  function showHashSection(options) {
-    const match = [...sectionHashes].find(([, hash]) => hash === location.hash);
-    moveTo(match?.[0] ?? 0, options);
-  }
-
-  function navigateTo(index) {
-    if (index === active || !panels[index]) return;
-    const hash = sectionHashes.get(index) ?? '';
-    if (location.hash !== hash) {
-      const url = new URL(location.href);
-      url.hash = hash;
-      history.pushState(null, '', url);
-    }
-    moveTo(index);
-  }
-
-  showHashSection({ instant: true });
-  portfolioPreferences.initialize();
-  initializeMediaDeck(document.querySelector('.about-photos'));
-  initializeCareer(document.querySelector('.about-panel'));
-  initializeFetch(document.querySelector('.about-panel'));
-
-  window.addEventListener('hashchange', () => showHashSection());
-  document.addEventListener('click', event => {
-    const button = event.target.closest('button[data-go]');
-    if (button) navigateTo(Number(button.dataset.go));
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    if (active !== 0) navigateTo(0);
-    else {
-      homeWidgets.hidePreview();
-    }
-  });
-</script>
 </body>
 </html>

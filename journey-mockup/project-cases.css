@@ -97,7 +97,7 @@
 .case-source { display: block; width: fit-content; color: var(--ink); font-size: .9rem; text-underline-offset: .2em; margin: 12px 0; }
 .case-feature, .case-equipment-section { margin-top: clamp(58px, 7vw, 96px); }
 .case-feature > h4, .case-equipment-section > h4 { margin: 0 0 18px; font-size: clamp(23px, 3vw, 32px); line-height: 1.2; letter-spacing: -.045em; }
-.case-equipment-field { position: relative; height: clamp(330px, 52cqw, 440px); isolation: isolate; overflow: clip; }
+.case-equipment-field { position: relative; height: clamp(330px, 52cqw, 440px); z-index: 2; }
 .case-equipment-field :is(.hotspots, .previews) { position: absolute; inset: 0; }
 .case-equipment-field .hotspot { width: 32%; }
 .case-equipment-field .hotspot strong { white-space: normal; font-size: clamp(12px, 1.8cqw, 15px); text-wrap: balance; }

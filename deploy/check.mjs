@@ -16,11 +16,19 @@ function checkFile(path) {
   return file;
 }
 
-for (const [, path] of html.matchAll(/<(?:script\b[^>]*?src|link\b[^>]*?href)="([^"]+)"/g)) {
+const canonical = 'https://dwrobel.dev/';
+if (!html.includes(`<link rel="canonical" href="${canonical}">`) || /\bnoindex\b/i.test(html)) {
+  throw new Error('Invalid canonical URL or indexing disabled');
+}
+checkFile('robots.txt');
+checkFile('sitemap.xml');
+JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+for (const [tag, path] of html.matchAll(/<(?:script\b[^>]*?src|link\b[^>]*?href)="([^"]+)"/g)) {
+  if (tag.includes('rel="canonical"')) continue;
   const file = checkFile(path);
   if (path.endsWith('.js')) new Script(readFileSync(file, 'utf8'), { filename: path });
 }
 for (const [, source] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
   new Script(source, { filename: 'index.html' });
 }
-console.log('Verified local scripts and stylesheets:', files.size);
+console.log('Verified local assets and SEO files:', files.size);

@@ -16,7 +16,8 @@ Wykonaj sprawdzenia dotyczące danego projektu i wspólnych elementów. Napraw z
 - Przesuń palcem w lewo i w prawo w każdym przewodniku. Jeden gest zmienia wskazówkę o jedną pozycję, również na granicy listy. Sprawdź przyciski, zgodność grotu z opisem po zmianie języka, pionowe przewijanie i powiększanie. Sprawdź odstęp 44 px pod otwierającym materiałem na telefonie oraz powrót do koloru strony głównej w pasku statusu Safari po wyjściu z projektu.
 - Obejrzyj pełny cykl demonstracji wraz z przerwą i powrotem do początku. Wyjdź poza widok i wróć. Przy ograniczonym ruchu powinien zostać czytelny plakat i komplet kroków. Nie może być widocznych kontrolek odtwarzania ani zbędnych podpisów.
 - Przejdź także przez edycję, zapis, wszystkie opcje ustawień i różnice uprawnień, jeśli występują. Sprawdź zgodność z kodem. Dla API obejrzyj panel po zalogowaniu. Dla strony sprawdź pętlę, link i krótki tytuł w spisie i nagłówku.
-- W sklepie sprawdź wyśrodkowanie strzałek względem całych kroków i kolejność podświetleń na każdej szerokości. Sprzęt sprawdź myszą, dotykiem, klawiaturą i po zmianie szerokości. Widżety oraz podglądy muszą pozostać w sekcji.
+- W sklepie sprawdź wyśrodkowanie strzałek względem całych kroków i kolejność podświetleń na każdej szerokości. Sprzęt sprawdź myszą, dotykiem, klawiaturą i po zmianie szerokości.
+- Na stronie głównej, w Muzeum, Kontakcie i w sekcji sprzętu przeciągnij widżet do krawędzi widocznej strony, także poza obszar początkowej grupy. Sprawdź dostęp do nawigacji, podglądy oraz powrót z projektu do miejsca, z którego został otwarty.
 
 ## Z czystej kopii
 

@@ -1,6 +1,6 @@
 # Publikacja portfolio
 
-GitHub Actions wdraża wyłącznie statyczną zawartość katalogu `journey-mockup/` z oznaczonego commita. Usługa Cloudflare Workers Static Assets obsługuje jedną domenę produkcyjną. Adresy workers.dev i podglądy wersji są wyłączone. Push gałęzi, pull request, przesunięcie lub usunięcie tagu nie publikują strony.
+GitHub Actions buduje stronę z katalogu `journey-mockup/` w oznaczonym commicie. Publikuje wyłącznie wynik w `deploy/dist/`. Usługa Cloudflare Workers Static Assets obsługuje jedną domenę produkcyjną. Adresy workers.dev i podglądy wersji są wyłączone. Push gałęzi, pull request, przesunięcie lub usunięcie tagu nie publikują strony.
 
 ## Przed pierwszym wydaniem
 
@@ -11,6 +11,8 @@ GitHub Actions wdraża wyłącznie statyczną zawartość katalogu `journey-mock
 ## Kontrola lokalna
 
 W katalogu `deploy/` użyj Node.js 26 i wykonaj `npm ci --ignore-scripts`, a następnie `npm run check`. Kontrola sprawdza skrypty i arkusze oraz uruchamia `wrangler deploy --dry-run` bez publikacji. Nie potwierdza uprawnień API ani DNS.
+
+Uruchom `npm run preview`, aby obejrzeć lokalnie pliki przygotowane do publikacji. Po zmianach w źródłach uruchom ponownie `npm run build`. Skrypt łączy i minimalizuje style i skrypty w kolejności z HTML. Osadza style w dokumencie, a dla skryptu generuje nazwę zależną od treści i długi czas przechowywania w pamięci podręcznej. Plik źródłowy `journey-mockup/index.html` nadal można otworzyć bez serwera.
 
 ## Wydanie produkcyjne
 

@@ -89,6 +89,7 @@ function spreadWidgets(items, field, gap = 9) {
   };
 
   function room(item, axis, direction) {
+    if (item.pinned) return 0;
     const [start, end, size] = edges[axis];
     return Math.max(0, direction < 0 ? item[axis] - field[start] : field[end] - item[axis] - item[size]);
   }
@@ -134,10 +135,22 @@ function previewOffset(point, midX, midY) {
 
 function installWidgetField(fieldElement, previews, reducedMotion, heading) {
   const panel = fieldElement.closest('.panel');
+  const toolbar = panel.querySelector(':scope > .project-bar');
   const hotspots = [...fieldElement.querySelectorAll('.hotspot')];
   let hoverTarget;
   let previewState;
   let previewFrame = 0;
+
+  // The navigation group sets the initial positions, not the limits of a drag.
+  // Use the visible panel even for equipment partway down a scrolled case study.
+  function visibleArea() {
+    const bounds = panel.getBoundingClientRect();
+    return {
+      left: bounds.left, right: bounds.left + panel.clientWidth,
+      top: toolbar ? toolbar.getBoundingClientRect().bottom : bounds.top,
+      bottom: bounds.top + panel.clientHeight,
+    };
+  }
 
   function hidePreview() {
     hoverTarget = null;
@@ -170,7 +183,11 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
       hidePreview();
       const element = [...previews.children].find(card => card.dataset.preview === (widget.dataset.widget || widget.dataset.go));
       if (!element) return;
-      previewState = { widget, element, field: fieldElement.getBoundingClientRect(),
+      for (const image of element.querySelectorAll('[data-preview-src]')) {
+        portfolioPreferences.setImage(image, image.dataset.previewSrc);
+        delete image.dataset.previewSrc;
+      }
+      previewState = { widget, element, field: visibleArea(), origin: previews.getBoundingClientRect(),
         heading: heading?.getBoundingClientRect(), width: element.offsetWidth, height: element.offsetHeight,
         neighbors: hotspots.filter(item => item !== widget).map(item => item.getBoundingClientRect()), time: 0 };
     }
@@ -214,8 +231,8 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
     // Hold on to the chosen side through small movements and borderline fits.
     if (current && ((current.primaryShift < 23 && current.headingCover < 700) || current.score < best.score + 34)) best = current;
     state.side = best.side;
-    state.toX = best.x - field.left;
-    state.toY = best.y - field.top;
+    state.toX = best.x - state.origin.left;
+    state.toY = best.y - state.origin.top;
     if (fresh) {
       state.x = state.toX;
       state.y = state.toY;
@@ -257,7 +274,7 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
     const top = Math.max(field.top, Math.min(field.bottom - bounds.height, bounds.top + dy));
     const previous = hotspots.map(widget => ({ widget, rect: widget.getBoundingClientRect() }));
     const starts = previous.map(({ widget, rect }) => ({
-      widget, width: rect.width, height: rect.height,
+      widget, pinned: widget === object, width: rect.width, height: rect.height,
       x: widget === object ? left : rect.left,
       y: widget === object ? top : rect.top,
     }));
@@ -310,7 +327,7 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
       if (event.button !== 0 || drag) return;
       suppressedWidget = null;
       const bounds = object.getBoundingClientRect();
-      drag = { object, bounds, field: fieldElement.getBoundingClientRect(), id: event.pointerId,
+      drag = { object, bounds, field: visibleArea(), id: event.pointerId,
         startX: event.clientX, startY: event.clientY, dx: 0, dy: 0, moved: false };
       object.setPointerCapture(event.pointerId);
     });
@@ -378,7 +395,7 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
       const step = { ArrowLeft: [-18, 0], ArrowRight: [18, 0], ArrowUp: [0, -18], ArrowDown: [0, 18] }[event.key];
       if (!event.altKey || !step) return;
       event.preventDefault();
-      settleWidget(object, fieldElement.getBoundingClientRect(), object.getBoundingClientRect(), ...step);
+      settleWidget(object, visibleArea(), object.getBoundingClientRect(), ...step);
       hidePreview();
     });
   }
@@ -396,16 +413,18 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
 
   window.addEventListener('resize', () => {
     hidePreview();
-    const field = fieldElement.getBoundingClientRect();
-    if (drag) return;
+    if (drag || !hotspots.some(widget => widget.style.left)) return;
+    const field = visibleArea();
     for (const object of hotspots) {
       if (!object.style.left) continue;
       const bounds = object.getBoundingClientRect();
+      // Scrolling may have taken this part of the article off screen.
+      if (bounds.bottom <= field.top || bounds.top >= field.bottom) continue;
       if (bounds.left < field.left || bounds.right > field.right || bounds.top < field.top || bounds.bottom > field.bottom) {
         settleWidget(object, field, bounds, 0, 0);
       }
     }
   });
 
-  return { hidePreview };
+  return { hidePreview, movePreview };
 }

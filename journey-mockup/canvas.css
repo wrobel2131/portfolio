@@ -31,43 +31,9 @@
 .home > * { width: auto; margin: 0; max-width: none }
 .project { background: var(--project-paper, #f8f6ec) }
 .project-bar { background-color: var(--project-paper, #f8f6ec) }
-.project .cover { border: 0; position: relative; isolation: isolate; box-shadow: 0 0 0 1px var(--ink); }
-.project .cover h2 { overflow-wrap: anywhere; font-size: clamp(39px, 7.1vw, 101px); letter-spacing: -.085em }
-.project .cover .eyebrow { font-size: 9.625px; line-height: 9.625px; font-weight: 600; letter-spacing: normal }
-.rep-project { --project-paper: #eff2e5 }
-.rep-project .cover {
-  background-image: linear-gradient(90deg, #32412121 1px, transparent 1px), linear-gradient(#32412121 1px, transparent 1px);
-  background-size: 21px 21px;
-}
-.rep-project .sample { transform: rotate(-5deg); border-left: 9px solid #3c4926 }
-.rep-project .sample-row span:last-child { background: #dfe9c8; padding-inline: 5px }
-.walk-project { --project-paper: #f7ede3 }
-.walk-project .cover {
-  background-image: repeating-linear-gradient(130deg, #fff4d728 0 14px, transparent 14px 28px);
-}
-.walk-project .sample { transform: rotate(6deg); background: #ffefd7; box-shadow: 8px 8px 0 #92583d }
-.walk-project .sample-row span:first-child::before { content: "◆ "; color: #9c4a34 }
-.deploy-project { --project-paper: #efedf4 }
-.deploy-project .cover { background: #242135; color: #f9f5fc }
-.deploy-project .sample { transform: none; background: #363249; border-color: #9d91bc; box-shadow: 6px 6px 0 #675b7b }
-.deploy-project .sample-row + .sample-row { border-color: #746b87 }
-.deploy-project .sample-row span:last-child { color: #c9eda5 }
-.deploy-project .sample-row:nth-child(2) span:last-child { color: #ffdc8a }
-.deploy-project .sample-header .icon { color: var(--ink) }
 .personal-article > h2 { font-size: clamp(52px, 12vw, 148px); line-height: 1; letter-spacing: -.085em; margin: .15em 0 .45em }
 .about-panel { --project-paper: #e6ebdf }
 .contact-panel { --project-paper: #f5e8d7 }
-.about-layout { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 20px; }
-.about-layout section { padding-top: 20px; border-top: 1px solid var(--line); margin-bottom: 27px }
-.about-layout h3 { margin: 0 0 10px }
-.about-layout p { color: var(--subtle); line-height: 1.55 }
-.about-layout picture img { max-width: 100%; image-rendering: pixelated }
-
-@media (max-width: 650px) {
-  .about-layout { grid-template-columns: 1fr }
-  .project .cover h2 { font-size: clamp(37px, 10vw, 66px) }
-}
-
 .pixel-cursor {
   position: fixed; inset: 0 auto auto 0; z-index: 20;
   width: 18px; height: 18px; border-radius: 50%;

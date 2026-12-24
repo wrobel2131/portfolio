@@ -1,0 +1,216 @@
+// The museum is the panel directly below Home on the canvas.
+let directoryWidgets;
+let directoryTrigger;
+
+// Home and the museum directly adjoin each other. A straight pan keeps the
+// neighbouring case studies outside the frame throughout the movement.
+function prepareMuseumPan(from, to, instant) {
+  const vertical = (from === 0 && to === 6) || (from === 6 && to === 0);
+  const pan = vertical && !instant && !reducedMotion.matches;
+  track.classList.toggle('museum-pan', pan);
+  return pan;
+}
+
+function followMuseumPan() {
+  const slide = () => track.getAnimations().find(a => a.transitionProperty === 'transform');
+  const movement = slide();
+  // An immediate reversal cancels this transition and starts another one.
+  const restore = () => {
+    if (!slide()) track.classList.remove('museum-pan');
+  };
+  if (movement) movement.finished.then(restore, restore);
+  else restore();
+}
+
+function caseReturnIndex(index) {
+  return index > 0 && index <= projects.length && history.state?.fromProjects ? 6 : 0;
+}
+
+function prepareDirectoryMove(index) {
+  directoryWidgets?.hidePreview();
+  if (index < 1 || index > projects.length) return;
+  const back = panels[index].querySelector('.project-bar button');
+  back.dataset.go = caseReturnIndex(index);
+  if (back.dataset.go === '6') {
+    back.removeAttribute('data-copy');
+    back.textContent = document.documentElement.lang === 'pl' ? '← Projekty' : '← Projects';
+    directoryTrigger = panels[6].querySelector('.case-items [data-go="' + index + '"]');
+  } else {
+    portfolioPreferences.copy(back, '← Home');
+    directoryTrigger = null;
+  }
+}
+
+function directoryFocus(index) {
+  if (index !== 6) return;
+  const target = directoryTrigger;
+  directoryTrigger = null;
+  if (target?.getClientRects().length) return target;
+  return panels[6].querySelector('.book-scene h2');
+}
+
+function createDirectory(items, seeAll) {
+  const panel = panels[6];
+  const field = panel.querySelector('.directory');
+  const scene = field.querySelector('.book-scene');
+  const nav = scene.querySelector('.case-items');
+  const cards = field.querySelector('.previews');
+  const reset = panel.querySelector('.reset-case');
+  const widgets = items.map(item => {
+    const widget = item.cloneNode(true);
+    cards.append(previews.querySelector('[data-preview="' + item.dataset.go + '"]').cloneNode(true));
+    return widget;
+  });
+  nav.append(...widgets);
+  scene.dataset.count = widgets.length;
+  const arrange = () => layoutMuseum(scene, widgets);
+  arrange();
+  new ResizeObserver(arrange).observe(scene);
+  directoryWidgets = installWidgetField(field, cards, reducedMotion, scene.querySelector('h2'));
+  const miniature = document.createElement('section');
+  miniature.className = 'hover-preview project-preview index-preview';
+  miniature.dataset.preview = seeAll.dataset.go;
+  miniature.inert = true;
+  previews.append(miniature);
+
+  function previewDirectory(event) {
+    if (event.pointerType === 'touch' || home.inert) return;
+    if (!miniature.classList.contains('visible')) {
+      const copy = scene.cloneNode(true);
+      for (const element of copy.querySelectorAll('[id], [href], [data-go], [data-widget]')) {
+        element.removeAttribute('id');
+        element.removeAttribute('href');
+        element.removeAttribute('data-go');
+        element.removeAttribute('data-widget');
+      }
+      copy.querySelector('nav')?.removeAttribute('aria-labelledby');
+      miniature.replaceChildren(copy);
+      const width = scene.offsetWidth;
+      const height = Math.min(scene.offsetHeight, field.offsetHeight);
+      const scale = Math.min(miniature.clientWidth / width, home.clientHeight * .38 / height);
+      miniature.style.height = (height * scale + miniature.offsetHeight - miniature.clientHeight) + 'px';
+      Object.assign(copy.style, {
+        width: width + 'px', height: height + 'px',
+        left: (miniature.clientWidth - width * scale) / 2 + 'px',
+        transform: 'scale(' + scale + ')',
+      });
+    }
+    const rect = seeAll.getBoundingClientRect();
+    const point = event.type === 'focus'
+      ? { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 }
+      : { x: event.clientX, y: event.clientY };
+    homeWidgets.movePreview(seeAll, rect, point);
+  }
+  seeAll.addEventListener('pointerenter', previewDirectory);
+  seeAll.addEventListener('pointermove', previewDirectory);
+  seeAll.addEventListener('focus', e => { if (seeAll.matches(':focus-visible')) previewDirectory(e); });
+  for (const type of ['pointerleave', 'blur']) {
+    seeAll.addEventListener(type, () => {
+      if (miniature.classList.contains('visible')) homeWidgets.hidePreview();
+    });
+  }
+
+  function restore() {
+    directoryWidgets.hidePreview();
+    for (const widget of widgets) {
+      widget.style.removeProperty('left');
+      widget.style.removeProperty('top');
+      widget.classList.remove('last-moved');
+    }
+    reset.hidden = true;
+  }
+  reset.addEventListener('click', restore);
+  new MutationObserver(() => {
+    reset.hidden = !widgets.some(widget => widget.style.left);
+  }).observe(nav, { subtree: true, attributes: true, attributeFilter: ['style'] });
+
+  function localize() {
+    reset.textContent = document.documentElement.lang === 'pl' ? 'Ustaw od nowa' : 'Reset positions';
+    prepareDirectoryMove(active);
+  }
+  localize();
+  document.addEventListener('portfolio-language', localize);
+}
+
+// The glass arches line up with the gaps in the back row, leaving the
+// artwork silhouetted against the quiet parts of the gallery wall.
+function layoutMuseum(scene, widgets) {
+  const count = widgets.length;
+  const wide = scene.clientWidth >= scene.clientHeight &&
+    (scene.clientWidth >= 700 || scene.clientWidth > 1.3 * scene.clientHeight);
+  const rows = Math.ceil(count / (wide ? 5 : 3));
+  scene.dataset.museumRows = rows;
+  const art = scene.querySelector('.museum-art');
+  const windows = art.querySelector('.museum-windows');
+  const stands = art.querySelector('.museum-plinths');
+  const lights = art.querySelector('.museum-lights');
+  const barrier = art.querySelector('.museum-barrier');
+  // In a single portrait row the arches sit above the icons. Elsewhere,
+  // leave a small gap on each side of the icon at its actual rendered size.
+  const above = rows === 1 && scene.clientHeight >= scene.clientWidth;
+  const clearance = above ? 0 : widgets[0].querySelector('.hotspot-art').clientHeight + 8;
+  const frontCount = count - Math.round(count * (rows - 1) / rows);
+  const spans = Math.max(frontCount, Math.round(barrier.clientWidth / (4.4 * Math.max(1, barrier.clientHeight))));
+  const tall = stands.clientHeight > scene.clientWidth * 1.3;
+  const shallow = stands.clientHeight < 250;
+  windows.replaceChildren();
+  stands.replaceChildren();
+  lights.replaceChildren();
+  // Align posts with the gaps in the front row, adding posts for panoramic views.
+  barrier.replaceChildren(...Array.from({ length: spans }, () => document.createElement('i')));
+
+  // Display height, top edge of the pedestal and its foot, in hall percentages.
+  const tiers = [
+    [tall ? { level: 60, spread: 8, foot: 82 } :
+      shallow ? { level: 52, spread: 8, foot: 87 } : { level: 57, spread: 11, foot: 86 }],
+    [{ level: 34, spread: 3.8, foot: 49 }, { level: 72, spread: 5, foot: 90 }],
+    [{ level: 23, spread: 2, foot: 35 }, { level: 51, spread: 2.5, foot: 63 },
+      { level: 78, spread: 3, foot: 91 }],
+  ][rows - 1];
+  const profiles = [[], [0], [-.65, .6], [.32, -1, .72],
+    [.65, -.82, -.2, .95], [.6, -.36, -1, -.06, .83]];
+  let index = 0;
+  tiers.forEach(({ level, spread, foot }, row) => {
+    const n = Math.round(count * (row + 1) / rows) - index;
+    const front = row === rows - 1;
+    const stride = (front ? 90 : 80 + row * 5) / n;
+    for (let col = 0; col < n; col++) {
+      const x = 50 + (col - (n - 1) / 2) * stride;
+      const shape = profiles[n][row % 2 ? n - 1 - col : col];
+      const y = level + shape * spread;
+      const stand = document.createElement('div');
+      stand.style.left = x + '%';
+      stand.style.top = y + '%';
+      stand.style.height = (foot + shape * spread * .25 - y) + '%';
+      stand.style.setProperty('--span', stride * .76 + '%');
+
+      // Point the visible sides towards the center of the room. Both skew
+      // angles project the same depth onto the top, edge and foot.
+      const slope = (50 - x) / 30;
+      stand.dataset.side = slope > 0 ? 'right' : slope < 0 ? 'left' : 'center';
+      stand.style.setProperty('--reach', Math.abs(slope));
+      stand.style.setProperty('--top-angle', -Math.atan(slope) + 'rad');
+      if (slope) stand.style.setProperty('--side-angle', -Math.atan(1 / slope) + 'rad');
+      stand.innerHTML = '<i class="museum-shaft"></i><i class="museum-cap"></i><i class="museum-foot"></i>';
+      stands.append(stand);
+
+      if (!row) {
+        const fixture = document.createElement('div');
+        fixture.style.left = x + '%';
+        fixture.style.height = y + '%';
+        fixture.style.setProperty('--span', stride * .95 + '%');
+        fixture.innerHTML = '<i class="museum-beam"></i><i class="museum-lamp"></i>';
+        lights.append(fixture);
+      }
+      const widget = widgets[index++];
+      widget.style.setProperty('--museum-x', x + '%');
+      widget.style.setProperty('--museum-y', y + '%');
+      if (!row && col) {
+        const arch = document.createElement('i');
+        arch.style.left = (x - stride / 2) + '%';
+        arch.style.setProperty('--span', `min(${stride * .6}%, ${stride}% - ${clearance}px)`);
+        windows.append(arch);
+      }
+    }
+  });
+}

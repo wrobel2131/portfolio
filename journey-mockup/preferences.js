@@ -14,7 +14,8 @@ const portfolioPreferences = (() => {
     'Hi, I’m': 'Cześć, tu',
     'Hi, I’m Dawid.': 'Cześć, tu Dawid.',
     'I’m a software engineer.': 'Jestem inżynierem oprogramowania.',
-    'About and contact': 'O mnie i kontakt',
+    'Recent projects': 'Ostatnie projekty',
+    'See all projects': 'Zobacz wszystkie projekty',
     'About me': 'O mnie',
     'About me.': 'O mnie.',
     'Contact': 'Kontakt',
@@ -142,32 +143,22 @@ const portfolioPreferences = (() => {
     'Features': 'Funkcje',
     'Monetization': 'Monetyzacja',
     'Process diagram': 'Schemat procesu',
-    ...dogklejkiPolish,
-    ...spoovePolish,
-    ...amedarePolish,
   };
   const root = document.documentElement;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
-
-  function read(key) {
-    try { return localStorage.getItem('david-portfolio-' + key); }
-    catch { return null; }
-  }
 
   function store(key, value) {
     try { localStorage.setItem('david-portfolio-' + key, value); }
     catch { /* The preference still works for the open page. */ }
   }
 
-  let language = read('language') === 'pl' ? 'pl' : 'en';
-  let savedTheme = read('theme');
-  let theme = savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : systemDark.matches ? 'dark' : 'light';
+  let language = initialLanguage;
+  let savedTheme = initialTheme;
+  let theme = root.dataset.theme;
   let typingTimer;
   let subtitleTimer;
   let entered = false;
-  root.lang = language;
-  root.dataset.theme = theme;
 
   function translate(text) {
     return language === 'pl' ? polish[text] ?? text : text;
@@ -187,6 +178,12 @@ const portfolioPreferences = (() => {
   const description = document.querySelector('meta[name="description"]');
   const englishDescription = description.content;
 
+  function localize(root) {
+    for (const node of root.querySelectorAll('[data-copy]')) node.textContent = translate(node.dataset.copy);
+    for (const node of root.querySelectorAll('[data-copy-label]')) node.setAttribute('aria-label', translate(node.dataset.copyLabel));
+    for (const node of root.querySelectorAll('[data-copy-alt]')) node.alt = translate(node.dataset.copyAlt);
+  }
+
   function renderLanguage() {
     for (const image of document.querySelectorAll('[data-copy-src]')) {
       const path = translate(image.dataset.copySrc);
@@ -197,13 +194,22 @@ const portfolioPreferences = (() => {
     description.content = language === 'pl'
       ? 'Poznaj projekty Dawida Wróbla. Zobacz, jak powstawały sklep internetowy Dogklejki oraz aplikacje Spoove i Amedare.'
       : englishDescription;
-    for (const node of document.querySelectorAll('[data-copy]')) node.textContent = translate(node.dataset.copy);
-    for (const node of document.querySelectorAll('[data-copy-label]')) node.setAttribute('aria-label', translate(node.dataset.copyLabel));
-    for (const node of document.querySelectorAll('[data-copy-alt]')) node.alt = translate(node.dataset.copyAlt);
+    localize(document);
     for (const button of document.querySelectorAll('[data-language]')) button.setAttribute('aria-pressed', String(button.dataset.language === language));
   }
 
   function renderTheme() {
+    if (root.dataset.theme === theme || reducedMotion.matches || !document.startViewTransition) {
+      applyTheme();
+      return;
+    }
+    // A rapid second click can cancel the first snapshot.
+    document.startViewTransition(applyTheme).ready.catch(error => {
+      if (error.name !== 'AbortError') throw error;
+    });
+  }
+
+  function applyTheme() {
     root.dataset.theme = theme;
     document.querySelector('.theme-switch').setAttribute('aria-pressed', String(theme === 'dark'));
   }
@@ -261,23 +267,7 @@ const portfolioPreferences = (() => {
     step();
   }
 
-  // Run before the parser reaches any home content or waits for footer scripts.
-  function showLoader() {
-    const loader = document.querySelector('.entry-loader');
-    const label = loader.querySelector('[data-copy]');
-    label.textContent = translate(label.dataset.copy);
-    loader.hidden = false;
-
-    // Release the overlay if a later script fails before starting the animation.
-    document.addEventListener('DOMContentLoaded', dismissLoader, { once: true });
-  }
-
-  function dismissLoader() {
-    document.querySelector('.entry-loader').hidden = true;
-  }
-
   function enterPortfolio() {
-    const loader = document.querySelector('.entry-loader');
     const viewport = document.querySelector('.viewport');
     function enter() {
       if (entered) return;
@@ -293,31 +283,25 @@ const portfolioPreferences = (() => {
     }
     const bar = loader.querySelector('.loader-track span');
     const percent = loader.querySelector('.loader-percent');
-    const greeting = new Image();
-    greeting.src = 'widgets/david-salute.png';
-    const assets = [
-      document.querySelector('.david-idle').decode(),
-      greeting.decode(),
-      document.fonts.ready,
-    ];
-    const minimum = 1160;
-    const deadline = 1240;
-    let start;
-    let assetsReady = false;
-    Promise.allSettled(assets).then(() => { assetsReady = true; });
-
-    function paint(time) {
-      start ??= time;
-      const elapsed = time - start;
-      const done = elapsed >= minimum && (assetsReady || elapsed >= deadline);
-      const progress = done ? 100 : Math.min(98, Math.floor(elapsed / minimum * 100));
-      bar.style.width = progress + '%';
-      percent.textContent = progress + '%';
-      if (done) setTimeout(enter, 75);
-      else requestAnimationFrame(paint);
+    // Wait only for assets visible on entry, with a fallback for slow connections.
+    const assets = [document.fonts.ready, ...Array.from(
+      document.querySelectorAll('.panel:not([inert]) .hotspot img'), image => image.decode()
+    )];
+    const deadline = setTimeout(enter, 1240);
+    let loaded = 0;
+    for (const asset of assets) {
+      const advance = () => {
+        if (entered) return;
+        const progress = Math.round(++loaded / assets.length * 100);
+        bar.style.width = progress + '%';
+        percent.textContent = progress + '%';
+        if (loaded === assets.length) {
+          clearTimeout(deadline);
+          enter();
+        }
+      };
+      asset.then(advance, advance);
     }
-
-    requestAnimationFrame(paint);
     viewport.inert = true;
     document.removeEventListener('DOMContentLoaded', dismissLoader);
   }
@@ -389,6 +373,7 @@ const portfolioPreferences = (() => {
   }
 
   function initialize() {
+    Object.assign(polish, dogklejkiPolish, spoovePolish, amedarePolish);
     renderLanguage();
     renderTheme();
     setupLanguageSwitch();
@@ -404,8 +389,7 @@ const portfolioPreferences = (() => {
       renderTheme();
     });
     reducedMotion.addEventListener('change', event => { if (event.matches) finishGreeting(); });
-    enterPortfolio();
   }
 
-  return { copy, setImage, translate, showLoader, initialize };
+  return { copy, setImage, translate, localize, initialize, enterPortfolio };
 })();

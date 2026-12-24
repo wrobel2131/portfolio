@@ -1,14 +1,40 @@
 /* Keep stationary pointers from opening previews as widgets pass by. */
 .track.museum-pan { transition-timing-function: cubic-bezier(.45, 0, .32, 1); }
-.track.museum-pan :is(.hotspot, .open-library, .projects-picker) { pointer-events: none; }
+.track.museum-pan :is(.hotspot, .open-library) { pointer-events: none; }
 
-/* Use every pixel under the original navigation. Only the exhibits need
-   clearance for the comparison controls, so the floor continues behind them. */
-.bookcase-panel .article.directory:has(> [data-layout=museum]) {
+/* The hall fills the canvas under the navigation. Its miniature on Home
+   uses the same scene at the same layout dimensions before scaling. */
+.bookcase-panel {
+  display: flex;
+  flex-direction: column;
+  scroll-padding: 68px 0 84px;
+}
+.bookcase-panel .project-bar { flex: none; z-index: 8; }
+.bookcase-panel .directory {
+  position: relative; flex: 1;
+  width: 100%; padding: 0;
   min-height: 0;
   margin-bottom: 0;
 }
-.book-scene[data-layout=museum] .cabinet {
+.book-scene, .directory > .previews { position: absolute; inset: 0; container-type: size; }
+.book-scene { display: grid; place-items: center; }
+.directory > .previews { pointer-events: none; }
+.home .index-preview {
+  background: var(--paper);
+  padding: 0; overflow: hidden; max-height: none;
+  width: min(45cqw, 460px);
+}
+.index-preview > * { position: absolute; top: 0; transform-origin: top left; margin: 0; }
+.index-preview * { pointer-events: none; }
+@media (max-width: 650px) {
+  .home .index-preview { width: min(65cqw, 265px); }
+}
+@media (max-height: 520px) {
+  .bookcase-panel .project-bar { padding-block: 0; }
+}
+.book-scene .cabinet {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   height: 100%;
   top: 0;
@@ -18,49 +44,49 @@
   --wall-height: calc(.48 * var(--room));
   --horizon: calc(var(--frieze) + var(--wall-height));
 }
-body:has(.projects-picker) .book-scene[data-layout=museum] .cabinet {
-  --clearance: calc(48px + max(10px, env(safe-area-inset-bottom)));
-}
-.book-scene[data-layout=museum]:not([data-count="3"]) .cabinet {
+.book-scene:not([data-count="3"]) .cabinet {
   --mark-height: min(11cqw, 16cqh, 126px);
   --caption-gap: clamp(4px, min(1.7cqw, 1.1cqh), 10px);
   --label-size: clamp(8px, min(2.7cqw, 2.5cqh), 18px);
 }
-.book-scene[data-layout=museum][data-museum-rows="2"] .cabinet {
+.book-scene[data-museum-rows="2"] .cabinet {
   --mark-height: min(10cqw, 12cqh, 104px);
   --wall-height: calc(.30 * var(--room));
 }
-.book-scene[data-layout=museum][data-museum-rows="3"] .cabinet {
+.book-scene[data-museum-rows="3"] .cabinet {
   --mark-height: min(13cqw, 10cqh, 92px);
   --wall-height: calc(.21 * var(--room));
 }
-.book-scene[data-layout=museum] .case-items,
+.book-scene .case-items,
 .museum-lights, .museum-plinths {
   position: absolute;
   inset: var(--frieze) 0 var(--clearance);
 }
-.book-scene[data-layout=museum] .case-items .hotspot {
+.book-scene .case-items .hotspot {
+  color: inherit;
+  text-decoration: none;
   left: var(--museum-x);
   top: calc(var(--museum-y) - (var(--mark-height) - var(--caption-gap) - 1.2 * var(--label-size) - 3px) / 2);
 }
-.book-scene[data-layout=museum]:not([data-count="3"]) .case-items .hotspot .hotspot-art {
+.book-scene:not([data-count="3"]) .case-items .hotspot .hotspot-art {
   width: var(--mark-height);
 }
+.book-scene:not([data-count="3"]) .project-links .dogklejki img { max-width: 100%; left: 0; }
 @container (orientation: portrait) {
-  .book-scene[data-layout=museum][data-museum-rows="1"] .museum-windows {
+  .book-scene[data-museum-rows="1"] .museum-windows {
     bottom: clamp(0px, 70cqw - 100%, var(--mark-height));
   }
-  .book-scene[data-layout=museum][data-museum-rows="2"] .cabinet {
+  .book-scene[data-museum-rows="2"] .cabinet {
     --mark-height: min(14cqw, 12cqh, 104px);
   }
 }
 @media (max-height: 520px) {
-  body:has(.bookcase-panel:not([inert]) [data-layout=museum]) .site-settings { top: 2px; }
+  body:has(.bookcase-panel:not([inert])) .site-settings { top: 2px; }
   body:has(.museum-pan) .site-settings { transition: top 220ms ease-out; }
 }
 
-[data-layout=museum] .cabinet,
-.bookcase-panel:has([data-layout=museum]) .project-bar {
+.book-scene .cabinet,
+.bookcase-panel .project-bar {
   --unit: clamp(1px, min(.22cqw, .35cqh), 3px);
   --outline: #63544a;
   --wall: #f0dfc1;
@@ -75,19 +101,20 @@ body:has(.projects-picker) .book-scene[data-layout=museum] .cabinet {
   --side: #a5896d;
   --cornice: linear-gradient(90deg, var(--stone), var(--capital) 18% 82%, var(--stone));
 }
-[data-layout=museum] .cabinet {
+.book-scene .cabinet {
   --depth: min(2.45cqh, 1.8cqw, 23px);
   --cap: calc(2 * var(--caption-gap) + 1.2 * var(--label-size));
   --beam-base: min(7cqw, 9.5cqh, 81px);
   --rail: min(.17 * var(--room), 15cqw, 110px);
 }
-[data-layout=museum] .museum-art {
-  display: block;
+.museum-art {
+  position: absolute; inset: 0;
+  pointer-events: none;
   image-rendering: pixelated;
   background: var(--wall);
 }
-[data-theme=dark] [data-layout=museum] .cabinet,
-[data-theme=dark] .bookcase-panel:has([data-layout=museum]) .project-bar {
+[data-theme=dark] .book-scene .cabinet,
+[data-theme=dark] .bookcase-panel .project-bar {
   --outline: #121526;
   --wall: #292f4b;
   --capital: #37384e;
@@ -111,7 +138,7 @@ body:has(.projects-picker) .book-scene[data-layout=museum] .cabinet {
 }
 /* Continue the stonework behind the navigation. Keep the high-contrast
    moulding at the edges, outside the two rows of lettering. */
-.bookcase-panel:has([data-layout=museum]) .project-bar {
+.bookcase-panel .project-bar {
   color: var(--ink);
   border-bottom-color: transparent;
   background:
@@ -122,8 +149,8 @@ body:has(.projects-picker) .book-scene[data-layout=museum] .cabinet {
     inset 0 calc(2 * var(--unit)) var(--rim),
     inset 0 calc(3 * var(--unit)) var(--shade);
 }
-.bookcase-panel:has([data-layout=museum]) .project-bar::before,
-.bookcase-panel:has([data-layout=museum]) .project-bar::after {
+.bookcase-panel .project-bar::before,
+.bookcase-panel .project-bar::after {
   content: "";
   position: absolute;
   pointer-events: none;
@@ -131,33 +158,37 @@ body:has(.projects-picker) .book-scene[data-layout=museum] .cabinet {
   border-inline: var(--unit) solid var(--outline);
   z-index: -1;
 }
-.bookcase-panel:has([data-layout=museum]) .project-bar::before {
+.bookcase-panel .project-bar::before {
   box-shadow: inset var(--unit) 0 var(--rim), inset calc(-1 * var(--unit)) 0 var(--rim),
     inset .96vw 0 var(--stone), inset -.96vw 0 var(--stone),
     inset calc(.96vw + var(--unit)) 0 var(--shade), inset calc(-.96vw - var(--unit)) 0 var(--shade);
 }
-.bookcase-panel:has([data-layout=museum]) .project-bar::after {
+.bookcase-panel .project-bar::after {
   inset-inline: calc(8% - var(--unit));
   border-width: calc(2 * var(--unit));
   mask-image: linear-gradient(black, #0003 20% 75%, black);
 }
-.bookcase-panel:has([data-layout=museum]) .project-bar button {
+.bookcase-panel .project-bar button {
   /* Two-line labels still fit the original 38px button on narrow phones. */
   padding-block: 4px;
 }
-.bookcase-panel:has([data-layout=museum]) .project-bar button:focus-visible {
+.bookcase-panel .project-bar button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -3px;
 }
-.bookcase-panel [data-layout=museum] .museum-wing { box-shadow: none; }
-body:has(.bookcase-panel:not([inert]) [data-layout=museum])::before { background: transparent; }
-.bookcase-panel .book-scene[data-layout=museum] .cabinet h2 {
+.bookcase-panel .museum-wing { box-shadow: none; }
+body:has(.bookcase-panel:not([inert]))::before { background: transparent; }
+.bookcase-panel .book-scene .cabinet h2 {
   border-top: 0;
   box-shadow: inset 0 calc(-2 * var(--unit)) var(--shade);
 }
 
 /* The existing translated heading is carved into the gallery's cornice. */
-.book-scene[data-layout=museum] .cabinet h2 {
+.book-scene .cabinet h2 {
+  position: absolute;
+  letter-spacing: -.085em;
+  line-height: 1;
+  margin: 0;
   inset: 0 8% auto;
   z-index: 1;
   height: var(--frieze);
@@ -173,15 +204,15 @@ body:has(.bookcase-panel:not([inert]) [data-layout=museum])::before { background
   border-bottom: 0;
   box-shadow: inset 0 calc(2 * var(--unit)) var(--rim), inset 0 calc(-2 * var(--unit)) var(--shade);
 }
-.book-scene[data-layout=museum] .cabinet h2::before,
-.book-scene[data-layout=museum] .cabinet h2::after {
+.book-scene .cabinet h2::before,
+.book-scene .cabinet h2::after {
   content: "";
   width: min(11cqw, 1.2 * var(--frieze));
   height: min(2.4cqw, .27 * var(--frieze));
   background: var(--inlay);
   clip-path: polygon(0 40%,80% 40%,80% 20%,85% 20%,85% 0,90% 0,90% 20%,95% 20%,95% 40%,100% 40%,100% 60%,95% 60%,95% 80%,90% 80%,90% 100%,85% 100%,85% 80%,80% 80%,80% 60%,0 60%);
 }
-.book-scene[data-layout=museum] .cabinet h2::after { transform: scaleX(-1); }
+.book-scene .cabinet h2::after { transform: scaleX(-1); }
 .museum-wall {
   position: absolute;
   inset: var(--frieze) 8% auto;
@@ -206,7 +237,7 @@ body:has(.bookcase-panel:not([inert]) [data-layout=museum])::before { background
   position: absolute; top: 50%; transform: translate(-50%, -50%);
   width: min(var(--span), 75cqh * 40 / 56);
   aspect-ratio: 40 / 56;
-  background: url("art/museum-window.svg") center / 100% 100%, var(--sky) center / cover;
+  background: url("art/museum-window.svg") center / 100% 100%, url("art/day.svg") center / cover;
   clip-path: polygon(0 100%,0 91%,5% 91%,5% 25%,10% 25%,10% 18%,15% 18%,15% 12.5%,22.5% 12.5%,22.5% 7%,32.5% 7%,32.5% 3.5%,42.5% 3.5%,42.5% 0,57.5% 0,57.5% 3.5%,67.5% 3.5%,67.5% 7%,77.5% 7%,77.5% 12.5%,85% 12.5%,85% 18%,90% 18%,90% 25%,95% 25%,95% 91%,100% 91%,100% 100%);
 }
 .museum-windows i:not(:first-child) {
@@ -367,7 +398,7 @@ body:has(.bookcase-panel:not([inert]) [data-layout=museum])::before { background
   background: repeating-linear-gradient(90deg, var(--side) 0 26%, var(--shade) 26% 50%);
 }
 
-/* Brass posts and stepped velvet swags from the flat Exhibit, in the foreground. */
+/* Brass posts and stepped velvet swags in the foreground. */
 .museum-barrier {
   position: absolute; inset: auto 4% calc(var(--clearance) + .02 * var(--room));
   display: flex; height: var(--rail);
