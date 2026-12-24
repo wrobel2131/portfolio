@@ -1,16 +1,22 @@
-/* Reuse the shelf from the first study. Let the bookends make room for a fourth item. */
-.home-projects[data-view=shelf] { touch-action: pan-y pinch-zoom; }
+/* Keep the original 10px widget gap, including the front edge of the shelf. */
+.home-projects[data-view=shelf] {
+  --caption-gap: 10px;
+  --plank: 8px;
+  --edge-size: 2px;
+  --below-labels: clamp(24px, 5cqh, 54px);
+  touch-action: pan-y pinch-zoom;
+}
 .home-projects[data-view=shelf] .project-links .hotspot { left: var(--slot); }
-.home-projects .shelf::after { display: none; }
+.home-projects .shelf::before, .home-projects .shelf::after { content: none; }
+.home-projects .shelf { box-shadow: inset 0 2px var(--wood-light), 0 2px var(--pixel-shadow); }
 .home-projects .shelf i:last-child { right: 2%; }
 .home-projects .contact-slot { inset: 0; }
 .home-projects .mail { left: 90%; top: 50%; }
 .home-projects .mail .hotspot-art { height: var(--mark-height); }
-.home-projects[data-size="4"] .shelf::before { width: min(7cqw, 10cqh); left: 1%; }
 
 .pager {
   position: absolute;
-  top: calc(50% + (var(--mark-height) + var(--caption-gap) + var(--label-size) * 1.2) / 2 + clamp(6px, 2cqh, 25px));
+  top: calc(50% + (var(--mark-height) + var(--caption-gap) + var(--label-size) * 1.2) / 2 + var(--below-labels));
   left: 50%; transform: translateX(-50%);
   display: flex; align-items: center;
   font: 600 clamp(13px, 1.15cqw, 17px)/1.2 var(--mono);
@@ -32,11 +38,29 @@
 .pages button::before { content: ""; width: 8px; height: 8px; border: 2px solid var(--subtle); box-sizing: border-box; }
 .pages [aria-pressed=true]::before { border-color: var(--ink); background: var(--ink); width: 11px; height: 11px; }
 .pager .open-library {
-  display: flex; gap: 9px; align-items: center; min-height: 36px;
+  display: flex; align-items: center; gap: .75em;
   color: var(--ink);
-  position: relative; margin-left: 18px; padding: 0 10px;
+  position: relative; margin-left: 18px; padding: 0 1em;
   width: auto;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--paper));
+  box-shadow: 2px 2px var(--line);
+  text-decoration: none;
 }
+/* A tiny four-pane glyph echoes the compartments in the destination. */
+.pager .open-library::after {
+  content: "";
+  order: -1;
+  width: .34em; height: .34em;
+  margin: 0 .5em .5em 0;
+  background: currentColor;
+  box-shadow: .5em 0, 0 .5em, .5em .5em;
+}
+.pager .open-library:is(:hover, :focus-visible) {
+  border-color: var(--ink);
+  box-shadow: 2px 2px var(--ink);
+}
+.pager .open-library:active { translate: 1px 1px; box-shadow: 1px 1px var(--ink); }
 .open-library::before {
   content: ""; height: 19px; width: 1px; background: var(--line); position: absolute; left: -10px;
 }
@@ -81,7 +105,7 @@
   .home-projects .hotspot strong { font-size: var(--label-size); letter-spacing: -.045em; }
   .home-projects .hotspot-art { width: 17cqw; }
   .pager { font-size: 12px; }
-  .pager .open-library { margin-left: 11px; padding-inline: 5px; gap: 6px; }
+  .pager:not(.single) .open-library { margin-left: 11px; padding-inline: 6px; gap: 6px; }
   .open-library::before { left: -6px; }
   .library-row button { width: 30%; }
   .pager button { width: 34px; }
@@ -89,17 +113,16 @@
 }
 @media (max-height: 730px) and (min-height: 521px) {
   .home-projects[data-view=shelf] { inset-block: 46% 16%; }
-  .pager { top: calc(50% + (var(--mark-height) + var(--caption-gap) + var(--label-size) * 1.2) / 2 + 5px); }
+  .home-projects[data-view=shelf] { --below-labels: 4.5cqh; }
   .pager button { height: 34px; }
 }
 @media (max-height: 520px) {
   .home-projects[data-view=shelf] { inset-block: 47% 12%; }
-  .pager { top: calc(50% + (var(--mark-height) + var(--caption-gap) + var(--label-size) * 1.2) / 2 + 4px); }
+  .home-projects[data-view=shelf] { --below-labels: 3.75cqh; }
   .pager button { height: 29px; }
 }
 .pager.single :is(.prev, .next, .pages), .single .open-library::before { display: none; }
 .single .open-library { margin: 0; }
-.pager .open-library { text-decoration: none; }
 .library footer {
   justify-content: space-between;
   position: sticky;
@@ -150,14 +173,14 @@
 @media (max-width: 400px) {
   .pager:not(.single) { font-size: 10px; }
   .pager:not(.single) button:not(.open-library) { width: 26px; }
-  .pager:not(.single) .pages button { width: 21px; }
+  .pager:not(.single) .pages button { width: 19px; }
 }
 
-/* The tack sits on the front edge, directly below the books. */
+/* Pin the note over the left end, clear of the first caption. */
 .recent-note {
   position: absolute;
-  left: 7%; top: calc(-1 * var(--edge-size));
-  width: min(14%, 21cqh, 168px);
+  left: 1%; top: calc(-1 * var(--edge-size));
+  width: min(13%, 20cqh, 158px);
   aspect-ratio: 56/39;
   transform-origin: 50% 10%;
   transform: translateX(-50%) rotate(-4deg);
@@ -167,22 +190,20 @@
   padding: .48em .5em .1em;
   background: url("art/note.svg") center / 100% 100% no-repeat;
   color: #482e20;
-  font: 600 min(1.47cqw, 2.7cqh, 22px)/1.02 var(--mono);
+  font: 600 min(1.44cqw, 2.6cqh, 21px)/1.02 var(--mono);
   letter-spacing: -.055em;
   image-rendering: pixelated;
 }
 .home-projects .shelf i:first-child { left: 4%; }
 .home-projects[data-size="4"] .recent-note {
-  left: 5%; width: min(11%, 19cqh, 135px);
+  width: min(11%, 19cqh, 135px);
   font-size: min(1.32cqw, 2.25cqh, 18px);
 }
 @media (max-width: 650px) {
-  .home-projects[data-view=shelf][data-size="3"] .project-links .hotspot:nth-child(1) { left: 27%; }
-  .home-projects[data-view=shelf][data-size="3"] .project-links .hotspot:nth-child(2) { left: 48%; }
-  .home-projects[data-view=shelf][data-size="3"] .project-links .hotspot:nth-child(3) { left: 68.5%; }
-  .home-projects .mail { left: 89%; }
+  .home-projects[data-view=shelf][data-size="3"] .project-links .hotspot:nth-child(1) { left: 24.5%; }
+  .home-projects[data-view=shelf][data-size="3"] .project-links .hotspot:nth-child(2) { left: 44.5%; }
+  .home-projects[data-view=shelf][data-size="3"] .project-links .hotspot:nth-child(3) { left: 64.5%; }
   .home-projects .shelf i:last-child { right: 0; width: var(--plank); }
   :lang(pl) .home-projects .shelf-example strong { font-size: calc(.94 * var(--label-size)); }
-  .recent-note { left: 7%; width: 18%; font-size: 2.58cqw; padding-block: .4em .25em; }
-  .home-projects .shelf::before { width: 12cqw; left: 1%; }
+  .recent-note { left: 5%; width: 17.5%; font-size: 2.58cqw; padding-block: .4em .25em; }
 }

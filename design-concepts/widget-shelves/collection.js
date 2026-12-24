@@ -88,7 +88,7 @@ function createProjectShelf() {
     const focused = links.contains(document.activeElement);
     // Put the custom order in the tab sequence as well as on the shelf.
     links.prepend(...visible);
-    const positions = { 2: [30, 60], 3: [22, 44.5, 67], 4: [17.5, 35.5, 53.5, 71.5] };
+    const positions = { 2: [23, 52], 3: [16.5, 38.5, 60.5], 4: [13, 30, 47, 64] };
     for (const item of items) {
       const slot = visible.indexOf(item);
       item.hidden = slot === -1;

@@ -109,21 +109,65 @@ function createDirectory(items, seeAll) {
     reset.hidden = scene.hidden || !buttons.some(button => button.style.left);
   }).observe(nav, { subtree: true, attributes: true, attributeFilter: ['style'] });
 
+  // Read each row left to right. A dot is a group of books, an x is a widget.
+  const layouts = {
+    wide: {
+      3: ['x.x.', '.x..'],
+      4: ['x.x.', '.x.x'],
+      5: ['x.xx', '.xx.'],
+      6: ['x.x.', '.x.x', 'x.x.'],
+      7: ['xx.x', '.xx.', 'x..x'],
+      8: ['x.x.', '.x.x', 'xx..', '..xx'],
+      9: ['xx.x', '.xx.', 'x..x', '.xx.'],
+    },
+    narrow: {
+      3: ['x.x', '.x.'],
+      4: ['xx.', '.xx'],
+      5: ['x.x', '.x.', 'x.x'],
+      6: ['xx.', 'x.x', '.xx'],
+      7: ['x.x', 'xxx', '.xx'],
+      8: ['x.x', '.xx', 'xx.', 'x.x'],
+      9: ['xx.', 'x.x', '.xx', 'xxx'],
+    },
+  };
+  const narrow = matchMedia('(max-width: 580px) and (orientation: portrait)');
+  narrow.addEventListener('change', arrange);
+
   function arrange() {
-    const rows = Math.ceil(count / 3);
-    cabinet.style.setProperty('--rows', rows);
+    const rows = layouts[narrow.matches ? 'narrow' : 'wide'][count];
+    const collections = [
+      ['spines', 'novels'], ['novels', 'stack'], ['novels', 'volumes'],
+      ['stack', 'volumes'], ['volumes', 'spines'], ['spines', 'stack'],
+      ['volumes', 'novels'],
+    ];
+    cabinet.style.setProperty('--rows', rows.length);
+    cabinet.style.setProperty('--columns', rows[0].length);
     boards.replaceChildren();
-    let start = 0;
-    for (let row = 0; row < rows; row++) {
-      const size = Math.ceil((count - start) / (rows - row));
-      const slots = size === 3 ? [21, 50, 79] : [32, 68];
-      boards.append(document.createElement('div'));
-      for (const position of slots) {
-        const button = buttons[start++];
-        button.style.setProperty('--column', position + '%');
-        button.style.setProperty('--level', (row + 1) * 100 / rows + '%');
-      }
-    }
+    let next = 0, group = 0;
+    rows.forEach((row, y) => {
+      const tier = document.createElement('div');
+      tier.className = 'tier';
+      boards.append(tier);
+      [...row].forEach((slot, x) => {
+        const cubby = document.createElement('div');
+        cubby.className = 'cubby';
+        tier.append(cubby);
+        if (slot === 'x') {
+          const button = buttons[next++];
+          button.style.setProperty('--column', (x + .5) * 100 / row.length + '%');
+          button.style.setProperty('--level', (y + 1) * 100 / rows.length + '%');
+        } else {
+          const books = document.createElement('div');
+          books.className = 'books';
+          for (const type of collections[group++ % collections.length]) {
+            const bundle = document.createElement('i');
+            bundle.className = type;
+            books.append(bundle);
+          }
+          cubby.append(books);
+        }
+      });
+    });
     restore();
   }
 
