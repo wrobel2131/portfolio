@@ -1,9 +1,24 @@
-<div class="directory">
-  <nav class="project-bar">
-    <a class="index-home" data-copy="← Home" href="../design-concepts/widget-shelves/index.html">← Home</a>
-  </nav>
-  <div class="index-content">
-    <h1 id="index-title" data-copy="My Projects" tabindex="-1">My Projects</h1>
-    <div class="project-index"></div>
-  </div>
-</div>
+<template id="bookcase-template">
+  <section class="panel project bookcase-panel" inert aria-labelledby="index-title">
+    <div class="project-bar">
+      <button data-go="0" data-copy="← Home">← Home</button>
+      <button class="reset-case" hidden>Reset positions</button>
+    </div>
+    <article class="article directory">
+      <div class="book-scene">
+        <div class="cabinet">
+          <h2 id="index-title" data-copy="My Projects" tabindex="-1">My Projects</h2>
+          <div class="crown" aria-hidden="true"></div>
+          <div class="boards" aria-hidden="true"></div>
+          <div class="baseboard" aria-hidden="true"></div>
+          <nav class="hotspots case-items" aria-labelledby="index-title"></nav>
+        </div>
+      </div>
+      <div class="previews" aria-hidden="true"></div>
+      <div class="index-content" hidden>
+        <h2 id="alternate-title" data-copy="My Projects" tabindex="-1">My Projects</h2>
+        <div class="project-index"></div>
+      </div>
+    </article>
+  </section>
+</template>

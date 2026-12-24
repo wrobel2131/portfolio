@@ -1,4 +1,5 @@
-<template id="bookends"><div class="shelf" aria-hidden="true"><i></i><i></i></div></template>
+<template id="bookends"><div class="shelf" aria-hidden="true"><i></i>
+  <span class="recent-note">Recent projects</span><i></i></div></template>
 <template id="shelf-controls">
   <div class="pager" role="group">
     <button class="prev">
@@ -8,10 +9,7 @@
     <button class="next">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 2h3v2H8v2H6v1h9v2H6v1h2v2h2v2H7v-2H5v-2H3V9H1V7h2V6h2V4h2z"/></svg>
     </button>
-    <a class="open-library" target="_blank" rel="noopener">
-      <span></span>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 2h9v9h-2V6h-2v2H8v2H6v2H4v2H2v-3h2V9h2V7h2V5h2V4H5z"/></svg>
-    </a>
+    <button class="open-library" data-go="6">See all projects</button>
     <span class="page-status" aria-live="polite"></span>
   </div>
 </template>

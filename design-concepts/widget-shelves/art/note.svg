@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 39" shape-rendering="crispEdges">
+  <!-- Folded paper -->
+  <path fill="#392f2c" fill-opacity=".19" d="M3 7h53v25h-2v2h-2v2h-2v2H3z"/>
+  <path fill="#523b2b" d="M0 4h54v26h-2v2h-2v2h-2v2H0z"/>
+  <path fill="#ffe397" d="M1 5h52v24h-6v6H1z"/>
+  <path fill="#fff1b7" d="M2 6h50v22h-6v6H2z"/>
+  <path fill="#fffbd7" d="M1 5h52v1H2v28H1z"/>
+  <path fill="#c89253" d="M1 34h45v1H1zM52 6h1v22h-1zM44 28h2v6h-2z"/>
+  <path fill="#523b2b" d="M46 28h7v1h-6v6h-1z"/>
+  <path fill="#efb967" d="M47 29h5v1h-2v2h-2v2h-1z"/>
+  <path fill="#fff3ba" d="M47 29h4v1h-3v2h-1z"/>
+  <!-- Red thumbtack -->
+  <path fill="#9f6946" d="M26 6h7v3h-2v1h-5z"/>
+  <path fill="#482c24" d="M25 0h5v1h1v1h1v4h-1v1h-1v1h-5V7h-1V6h-1V2h1V1h1z"/>
+  <path fill="#a7382d" d="M25 1h5v1h1v4h-1v1h-5V6h-1V2h1z"/>
+  <path fill="#ed5d43" d="M25 1h4v1h1v3h-1v1h-4V5h-1V2h1z"/>
+  <path fill="#ffd7a4" d="M25 2h2v1h-1v1h-1z"/>
+</svg>

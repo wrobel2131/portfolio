@@ -10,7 +10,7 @@
   const requested = params.get('count');
   if ([...sizing.options].some(option => option.value === requested)) sizing.value = requested;
 
-  for (const item of document.querySelectorAll('.home-links .hotspot, .contact-link')) {
+  for (const item of document.querySelectorAll('.contact-link')) {
     item.dataset.place = item.dataset.go || item.dataset.widget;
     const base = document.createElement('div');
     base.className = 'perch';
@@ -71,10 +71,13 @@
     shelf.update(Number(sizing.value), true);
   });
   document.addEventListener('keydown', e => {
-    if ((home.inert && contact.inert) || document.querySelector('dialog[open]') ||
+    if ((home.inert && contact.inert && active !== 6) || document.querySelector('dialog[open]') ||
         e.target === sizing || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'h') collapse();
-    if (/^[123]$/.test(e.key)) scene(choices[Number(e.key) - 1]);
+    if (/^[123]$/.test(e.key)) {
+      if (active === 6) bar.querySelectorAll('[data-layout]')[Number(e.key) - 1].click();
+      else if (!contact.inert) scene(choices[Number(e.key) - 1]);
+    }
   });
   localize();
   shelf.update(Number(sizing.value));

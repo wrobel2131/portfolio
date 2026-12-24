@@ -1,10 +1,10 @@
 # Interactive portfolio studies
 
-Run `node design-concepts/widget-shelves/build.mjs` from the repository root. Open the generated [homepage](index.html) and [project index](projects.html) locally, or serve the repository root and visit `/design-concepts/widget-shelves/`. Both entry points reuse the portfolio’s artwork, original pages, theme and language settings. The build leaves the deployment directory untouched.
+Run `node design-concepts/widget-shelves/build.mjs` from the repository root. Open the generated [homepage](index.html) locally, or serve the repository root and visit `/design-concepts/widget-shelves/`. The study reuses the portfolio’s artwork, original pages, widget motion, theme and language settings. The build leaves the deployment directory untouched.
 
-## Homepage and contact page
+## Homepage and Contact
 
-Switch between **Studio**, **Islands** and **Windows** using the toolbar or keys 1–3. Press H to hide or restore the toolbar. Open Contact to see the same setting applied to the four existing social links. Clicking a scene again restores the personal and social widgets to their original positions.
+About me retains its original position, greeting and drag behavior. The shelf holds the recent projects and Contact. Open Contact to try **Studio**, **Islands** and **Windows** using the toolbar or keys 1–3. Choosing a scene restores the social widgets to their original positions. Use H to hide or restore the toolbar.
 
 Choose a total of 3–9 projects. The first three entries open their existing case studies. The remaining six use labeled examples so you can test larger collections.
 
@@ -15,6 +15,8 @@ Use **Edit shelf** to try either arrangement.
 
 ## Project index
 
-**See all projects** opens a new tab. Try **Library**, **Gallery** or **List** with the toolbar or keys 1–3. Stars identify the featured selection. The original cases return to the same index and layout.
+Hover or focus **See all projects** to preview the current collection. Activate it to move down the same canvas to [#projects](index.html#projects). Reloading keeps you in that section. Escape returns from a case to the section you used to open it.
 
-When served locally, the URL records the scene, count, shelf mode and numbered picks. The index also records its view. Example links are [three featured projects](index.html?scene=studio&count=9&mode=featured&picks=1,2,3) and [gallery](projects.html?count=6&view=gallery). These are preview settings. No changes are saved to the published portfolio.
+Try **Bookcase**, **Gallery** or **List** with the toolbar or keys 1–3. The bookcase uses the homepage’s hover previews and draggable widgets. Drag with a mouse, hold and drag on touch, or use Alt and an arrow key on a focused widget. **Reset positions** restores the arrangement. Moving widgets only affects this session. Stars in Gallery and List identify the featured selection.
+
+When served locally, the URL records the scene, count, shelf mode, picks and layout. Try [three featured projects](index.html?count=9&mode=featured&picks=1,2,3) or [nine projects on the bookcase](index.html?count=9#projects). The old `projects.html` link redirects to this canvas.

@@ -2,6 +2,11 @@ function createProjectShelf() {
   const section = home.querySelector('.home-projects');
   const links = section.querySelector('.project-links');
   const items = [...links.querySelectorAll('button')];
+  const mail = home.querySelector('.mail');
+  const contactSlot = document.createElement('div');
+  contactSlot.className = 'hotspots contact-slot';
+  contactSlot.append(mail);
+  section.append(contactSlot);
   const library = document.querySelector('.library');
   const rows = library.querySelector('.library-rows');
   const wide = matchMedia('(min-width: 900px)');
@@ -32,10 +37,7 @@ function createProjectShelf() {
     url.searchParams.set('picks', picks.map(n => n + 1).join(','));
     url.searchParams.set('count', count);
     url.searchParams.set('scene', document.documentElement.dataset.scene || 'studio');
-    if (location.protocol !== 'file:') history.replaceState(null, '', url);
-    const directory = new URL('projects.html', location.href);
-    directory.search = url.search;
-    seeAll.href = directory.href;
+    if (location.protocol !== 'file:') history.replaceState(history.state, '', url);
   }
 
   for (const sample of samples) {
@@ -44,7 +46,15 @@ function createProjectShelf() {
     preview.dataset.preview = sample.dataset.widget;
     preview.append(document.createElement('strong'), document.createElement('span'));
     previews.append(preview);
-    sample.addEventListener('click', () => showExample(names[items.indexOf(sample)].textContent, sample.querySelector('img').src));
+  }
+
+  const directory = createDirectory(items, seeAll);
+  // Drag suppression happens at the button. Only actual clicks reach the panel.
+  for (const group of [links, document.querySelector('.case-items')]) {
+    group.addEventListener('click', event => {
+      const sample = event.target.closest('.shelf-example');
+      if (sample) showExample(sample.querySelector('strong').textContent, sample.querySelector('img').src);
+    });
   }
 
   // Distribute the remainder across the first shelves. 7 becomes 4+3 or 3+2+2.
@@ -78,7 +88,7 @@ function createProjectShelf() {
     const focused = links.contains(document.activeElement);
     // Put the custom order in the tab sequence as well as on the shelf.
     links.prepend(...visible);
-    const positions = { 2: [32, 68], 3: [22, 50, 78], 4: [19, 40, 60, 81] };
+    const positions = { 2: [30, 60], 3: [22, 44.5, 67], 4: [17.5, 35.5, 53.5, 71.5] };
     for (const item of items) {
       const slot = visible.indexOf(item);
       item.hidden = slot === -1;
@@ -183,8 +193,13 @@ function createProjectShelf() {
     pager.setAttribute('aria-label', pl ? 'Półki z projektami' : 'Project shelves');
     pager.querySelector('.prev').setAttribute('aria-label', pl ? 'Poprzednia półka' : 'Previous shelf');
     pager.querySelector('.next').setAttribute('aria-label', pl ? 'Następna półka' : 'Next shelf');
-    seeAll.querySelector('span').textContent = (pl ? 'Zobacz wszystkie projekty' : 'See all projects') + ' (' + count + ')';
-    seeAll.title = pl ? 'Otwórz w nowej karcie' : 'Open in a new tab';
+    const recent = pl ? 'Ostatnie projekty' : 'Recent projects';
+    section.querySelector('.recent-note').textContent = recent;
+    const heading = section.querySelector('h2');
+    heading.removeAttribute('data-copy');
+    heading.textContent = recent;
+    seeAll.textContent = pl ? 'Zobacz wszystkie projekty' : 'See all projects';
+    directory.update(total, mode === 'featured' ? picks : []);
     syncURL();
     groupItems();
     show(Math.max(0, pages.findIndex(group => group.includes(first))));

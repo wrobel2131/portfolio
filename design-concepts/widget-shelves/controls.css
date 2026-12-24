@@ -12,7 +12,7 @@
   user-select: none;
 }
 body:has(.viewport[inert]) .stage-controls,
-body:has(.home[inert]):has(.contact-panel[inert]) .stage-controls { display: none; }
+body:has(.home[inert]):has(.contact-panel[inert]):has(.bookcase-panel[inert]) .stage-controls { display: none; }
 .stage-controls :is(button, .scenes, .sizing) { display: flex; align-items: center; gap: 8px; }
 .stage-controls .scenes { gap: 2px; }
 .stage-controls button, .sizing select {
@@ -33,6 +33,7 @@ body:has(.home[inert]):has(.contact-panel[inert]) .stage-controls { display: non
 }
 .sizing::before { left: 0; }
 .sizing::after { right: -3px; }
+body:has(.home:not([inert])) .sizing::before { display: none; }
 .sizing select {
   padding: 0 4px 0 8px;
   border-radius: 6px;
@@ -44,7 +45,11 @@ body:has(.home[inert]):has(.contact-panel[inert]) .stage-controls { display: non
 .stage-controls.compact { left: auto; right: 12px; }
 .compact .hide-stage svg { transform: rotate(180deg); }
 .stage-controls.compact > :not(.hide-stage), .change-page .house,
-body:has(.home[inert]) :is(.sizing, .edit-shelf, .change-page .envelope) { display: none; }
+body:has(.bookcase-panel[inert]) .stage-controls .directory-tools,
+body:has(.contact-panel[inert]) .stage-controls .scenes:first-child,
+body:has(.bookcase-panel:not([inert])) .stage-controls .change-page,
+body:has(.contact-panel:not([inert])) .stage-controls .sizing,
+body:has(.home[inert]) :is(.edit-shelf, .change-page .envelope) { display: none; }
 body:has(.home[inert]) .change-page .house { display: block; }
 
 @media (max-width: 650px) {

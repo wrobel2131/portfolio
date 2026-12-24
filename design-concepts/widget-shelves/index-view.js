@@ -54,26 +54,12 @@ function renderProjectIndex(container, items, view, pl, onSelect) {
       button.append(number);
     }
     button.append(artwork(item), title);
-    if (view !== 'library') {
-      button.append(make('span', 'index-category', item.category), make('span', 'index-arrow'));
-    }
+    button.append(make('span', 'index-category', item.category), make('span', 'index-arrow'));
     return button;
   }
 
   const catalogue = make('div', 'index-catalogue');
   catalogue.dataset.format = view;
-  const entries = items.map(entry);
-  if (view === 'library') {
-    // Keep the homepage's three-icon rhythm, balancing the last two rows.
-    while (entries.length) {
-      const tier = make('div', 'index-tier');
-      const plank = make('span', 'index-plank');
-      plank.setAttribute('aria-hidden', 'true');
-      tier.append(plank, ...entries.splice(0, entries.length === 4 ? 2 : 3));
-      catalogue.append(tier);
-    }
-  } else {
-    catalogue.append(...entries);
-  }
+  catalogue.append(...items.map(entry));
   container.replaceChildren(catalogue);
 }

@@ -1,92 +1,191 @@
-(() => {
-  const panel = document.querySelector('.directory');
-  const tools = document.querySelector('.directory-tools');
-  const options = [...tools.querySelectorAll('[data-layout]')];
-  const count = tools.querySelector('select');
-  const collapse = tools.querySelector('.hide-stage');
-  const params = new URLSearchParams(location.search);
-  const picks = (params.get('picks') || '1,2,3').split(',').map(Number);
-  const samples = [...document.querySelectorAll('.project-links .shelf-example img')];
-  const homeLink = panel.querySelector('.index-home');
-  let view = options.find(b => b.dataset.layout === params.get('view'))?.dataset.layout || 'library';
-  if ([...count.options].some(option => option.value === params.get('count'))) count.value = params.get('count');
+// The bookcase occupies the open space directly below Home on the site's canvas.
+let directoryWidgets;
+let directoryTrigger;
 
-  function updateURL() {
-    const url = new URL(location.href);
-    url.searchParams.set('view', view);
-    url.searchParams.set('count', count.value);
-    if (location.protocol !== 'file:') history.replaceState(null, '', url);
-    const back = new URL('index.html', location.href);
-    back.search = url.search;
-    homeLink.href = back.href;
+function caseReturnIndex(index) {
+  return index > 0 && index <= projects.length && history.state?.fromProjects ? 6 : 0;
+}
+
+function prepareDirectoryMove(index) {
+  directoryWidgets?.hidePreview();
+  if (index < 1 || index > projects.length) return;
+  const back = panels[index].querySelector('.project-bar button');
+  back.dataset.go = caseReturnIndex(index);
+  if (back.dataset.go === '6') {
+    back.removeAttribute('data-copy');
+    back.textContent = document.documentElement.lang === 'pl' ? '← Projekty' : '← Projects';
+    const alternate = panels[6].querySelector('.index-content:not([hidden])');
+    directoryTrigger = alternate
+      ? alternate.querySelector('[data-index="' + (index - 1) + '"]')
+      : panels[6].querySelector('.case-items [data-go="' + index + '"]');
+  } else {
+    portfolioPreferences.copy(back, '← Home');
+    directoryTrigger = null;
+  }
+}
+
+function directoryFocus(index) {
+  if (index !== 6) return;
+  const target = directoryTrigger;
+  directoryTrigger = null;
+  if (target?.getClientRects().length) return target;
+  return panels[6].querySelector('.index-content:not([hidden]) h2, .book-scene:not([hidden]) h2');
+}
+
+function createDirectory(items, seeAll) {
+  const panel = panels[6];
+  const field = panel.querySelector('.directory');
+  const scene = field.querySelector('.book-scene');
+  const cabinet = scene.querySelector('.cabinet');
+  const boards = scene.querySelector('.boards');
+  const nav = scene.querySelector('.case-items');
+  const cards = field.querySelector('.previews');
+  const reset = panel.querySelector('.reset-case');
+  const alternate = field.querySelector('.index-content');
+  const tools = document.querySelector('.directory-tools');
+  const options = [...tools.querySelectorAll('button')];
+  const requested = new URLSearchParams(location.search).get('view');
+  let view = options.find(b => b.dataset.layout === requested)?.dataset.layout || 'bookcase';
+  let count, picks;
+
+  // Bind once, like Home. The same buttons stay mounted as the count changes.
+  const buttons = items.map(item => item.cloneNode(true));
+  nav.append(...buttons);
+  directoryWidgets = installWidgetField(field, cards, reducedMotion, scene.querySelector('h2'));
+  const miniature = document.createElement('section');
+  miniature.className = 'hover-preview project-preview index-preview';
+  miniature.dataset.preview = seeAll.dataset.go;
+  miniature.inert = true;
+  previews.append(miniature);
+
+  function previewDirectory(event) {
+    if (event.pointerType === 'touch' || home.inert) return;
+    if (!miniature.classList.contains('visible')) {
+      const current = scene.hidden ? alternate : scene;
+      const copy = current.cloneNode(true);
+      for (const element of copy.querySelectorAll('[id], [data-go], [data-widget]')) {
+        element.removeAttribute('id');
+        element.removeAttribute('data-go');
+        element.removeAttribute('data-widget');
+      }
+      copy.querySelector('nav')?.removeAttribute('aria-labelledby');
+      miniature.replaceChildren(copy);
+      const width = current.offsetWidth;
+      const height = Math.min(current.offsetHeight, field.offsetHeight);
+      const scale = Math.min(miniature.clientWidth / width, home.clientHeight * .38 / height);
+      miniature.style.height = (height * scale + miniature.offsetHeight - miniature.clientHeight) + 'px';
+      Object.assign(copy.style, {
+        width: width + 'px', height: height + 'px',
+        left: (miniature.clientWidth - width * scale) / 2 + 'px',
+        transform: 'scale(' + scale + ')',
+      });
+    }
+    const rect = seeAll.getBoundingClientRect();
+    const point = event.type === 'focus'
+      ? { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 }
+      : { x: event.clientX, y: event.clientY };
+    homeWidgets.movePreview(seeAll, rect, point);
+  }
+  seeAll.addEventListener('pointerenter', previewDirectory);
+  seeAll.addEventListener('pointermove', previewDirectory);
+  seeAll.addEventListener('focus', e => { if (seeAll.matches(':focus-visible')) previewDirectory(e); });
+  for (const type of ['pointerleave', 'blur']) {
+    seeAll.addEventListener(type, () => {
+      if (miniature.classList.contains('visible')) homeWidgets.hidePreview();
+    });
+  }
+
+  function restore() {
+    directoryWidgets.hidePreview();
+    for (const button of buttons) {
+      button.style.removeProperty('left');
+      button.style.removeProperty('top');
+      button.classList.remove('last-moved');
+    }
+    reset.hidden = true;
+  }
+  reset.addEventListener('click', restore);
+  new MutationObserver(() => {
+    reset.hidden = scene.hidden || !buttons.some(button => button.style.left);
+  }).observe(nav, { subtree: true, attributes: true, attributeFilter: ['style'] });
+
+  function arrange() {
+    const rows = Math.ceil(count / 3);
+    cabinet.style.setProperty('--rows', rows);
+    boards.replaceChildren();
+    let start = 0;
+    for (let row = 0; row < rows; row++) {
+      const size = Math.ceil((count - start) / (rows - row));
+      const slots = size === 3 ? [21, 50, 79] : [32, 68];
+      boards.append(document.createElement('div'));
+      for (const position of slots) {
+        const button = buttons[start++];
+        button.style.setProperty('--column', position + '%');
+        button.style.setProperty('--level', (row + 1) * 100 / rows + '%');
+      }
+    }
+    restore();
   }
 
   function render() {
     const pl = document.documentElement.lang === 'pl';
-    const labels = pl ? ['Regał', 'Galeria', 'Lista'] : ['Library', 'Gallery', 'List'];
-    const pageTitle = portfolioPreferences.translate('My Projects');
-    document.title = pageTitle + ' · Dawid Wróbel';
-    tools.setAttribute('aria-label', pl ? 'Podgląd projektów' : 'Project preview');
-    tools.querySelector('.scenes').setAttribute('aria-label', pl ? 'Układ' : 'Layout');
-    tools.querySelector('.sizing span').textContent = pl ? 'Projekty' : 'Projects';
-    count.setAttribute('aria-label', pl ? 'Liczba projektów' : 'Number of projects');
+    const labels = pl ? ['Regał', 'Galeria', 'Lista'] : ['Bookcase', 'Gallery', 'List'];
+    tools.setAttribute('aria-label', pl ? 'Układ projektów' : 'Project layout');
+    reset.textContent = pl ? 'Ustaw od nowa' : 'Reset positions';
     options.forEach((button, i) => {
       button.setAttribute('aria-pressed', String(button.dataset.layout === view));
       button.querySelector('span').textContent = labels[i];
       button.title = labels[i] + ' (' + (i + 1) + ')';
     });
-    for (const back of document.querySelectorAll('.project-case .project-bar [data-go="0"]')) {
-      back.textContent = pl ? '← Projekty' : '← Projects';
-    }
-    const items = Array.from({length: Number(count.value)}, (_, i) => {
+    scene.hidden = view !== 'bookcase';
+    alternate.hidden = !scene.hidden;
+    panel.setAttribute('aria-labelledby', scene.hidden ? 'alternate-title' : 'index-title');
+    reset.hidden = scene.hidden || !buttons.some(button => button.style.left);
+    if (!scene.hidden) return;
+    const translate = portfolioPreferences.translate;
+    const entries = buttons.slice(0, count).map((button, i) => {
       const project = projects[i];
-      const translate = portfolioPreferences.translate;
-      const featured = params.get('mode') !== 'paged' && picks.includes(i + 1);
-      if (project) return {
-        name: project.title, category: translate(project.category), logo: project.logo,
-        image: translate(project.media.poster ?? project.media.src),
-        sides: project.media.sides?.map(translate), sample: false, featured,
-      };
       return {
-        name: (pl ? 'Przykład ' : 'Sample ') + String(i + 1).padStart(2, '0'),
-        logo: samples[i - projects.length].src, image: null, featured,
-        category: pl ? 'Miejsce na projekt' : 'Future project', sample: true,
+        name: button.querySelector('strong').textContent,
+        logo: button.querySelector('img').src, featured: picks.includes(i),
+        category: project ? translate(project.category) : (pl ? 'Miejsce na projekt' : 'Future project'),
+        image: project && translate(project.media.poster ?? project.media.src),
+        sides: project?.media.sides?.map(translate),
       };
     });
-    renderProjectIndex(panel.querySelector('.project-index'), items, view, pl, index => {
-      if (items[index].sample) showExample(items[index].name, items[index].logo);
-      else {
-        panel.querySelector('[data-index="' + index + '"]').focus({preventScroll:true});
-        navigateTo(index + 1);
-      }
+    renderProjectIndex(alternate.querySelector('.project-index'), entries, view, pl, i => {
+      if (!projects[i]) showExample(entries[i].name, entries[i].logo);
+      else navigateTo(i + 1);
     });
-    updateURL();
-    updateToggle();
   }
 
-  function updateToggle() {
-    const pl = document.documentElement.lang === 'pl';
-    const hidden = tools.classList.contains('compact');
-    collapse.title = (hidden ? (pl ? 'Pokaż pasek' : 'Show controls') : (pl ? 'Ukryj pasek' : 'Hide controls')) + ' (H)';
-    collapse.setAttribute('aria-label', collapse.title);
-    collapse.setAttribute('aria-expanded', String(!hidden));
-  }
-  collapse.addEventListener('click', () => {
-    tools.classList.toggle('compact');
-    collapse.focus();
-    updateToggle();
-  });
   options.forEach(option => option.addEventListener('click', () => {
+    directoryWidgets.hidePreview();
     view = option.dataset.layout;
     panel.scrollTop = 0;
     render();
+    const url = new URL(location.href);
+    url.searchParams.set('view', view);
+    if (location.protocol !== 'file:') history.replaceState(history.state, '', url);
   }));
-  document.addEventListener('keydown', e => {
-    if (home.inert || e.target === count || e.altKey || e.ctrlKey || e.metaKey || document.querySelector('dialog[open]')) return;
-    if (/^[123]$/.test(e.key)) options[Number(e.key) - 1].click();
-    if (e.key === 'h') collapse.click();
-  });
-  count.addEventListener('change', render);
-  document.addEventListener('portfolio-language', render);
-  render();
-})();
+
+  function update(total, featured) {
+    const changed = count !== total;
+    count = total;
+    picks = featured;
+    directoryWidgets.hidePreview();
+    cards.replaceChildren();
+    buttons.forEach((button, i) => {
+      button.hidden = i >= count;
+      button.querySelector('strong').textContent = items[i].querySelector('strong').textContent;
+      const key = button.dataset.go || button.dataset.widget;
+      const preview = previews.querySelector('[data-preview="' + key + '"]').cloneNode(true);
+      preview.classList.remove('visible');
+      cards.append(preview);
+    });
+    if (changed) arrange();
+    prepareDirectoryMove(active);
+    render();
+  }
+  return { update };
+}

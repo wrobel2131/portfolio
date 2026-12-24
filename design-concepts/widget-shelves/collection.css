@@ -1,10 +1,12 @@
 /* Reuse the shelf from the first study. Let the bookends make room for a fourth item. */
 .home-projects[data-view=shelf] { touch-action: pan-y pinch-zoom; }
 .home-projects[data-view=shelf] .project-links .hotspot { left: var(--slot); }
-.home-projects[data-view=shelf][data-size="4"] .shelf::before,
-.home-projects[data-view=shelf][data-size="4"] .shelf::after { width: min(7cqw, 10cqh); }
-[data-size="4"] .shelf::before { left: 1%; }
-[data-size="4"] .shelf::after { right: 1%; }
+.home-projects .shelf::after { display: none; }
+.home-projects .shelf i:last-child { right: 2%; }
+.home-projects .contact-slot { inset: 0; }
+.home-projects .mail { left: 90%; top: 50%; }
+.home-projects .mail .hotspot-art { height: var(--mark-height); }
+.home-projects[data-size="4"] .shelf::before { width: min(7cqw, 10cqh); left: 1%; }
 
 .pager {
   position: absolute;
@@ -24,21 +26,20 @@
 .pager button, .library .dismiss { width: 40px; height: 40px; }
 .pager svg, .dismiss svg { width: 21px; height: 21px; fill: currentColor; }
 .pager .next svg { transform: scaleX(-1); }
-.pager button:is(:hover, :focus-visible), .library .dismiss:hover { background: var(--surface-raised); }
+.pager button:not(.open-library):is(:hover, :focus-visible), .library .dismiss:hover { background: var(--surface-raised); }
 .pages { display: flex; }
 .pages button { width: 24px; }
 .pages button::before { content: ""; width: 8px; height: 8px; border: 2px solid var(--subtle); box-sizing: border-box; }
 .pages [aria-pressed=true]::before { border-color: var(--ink); background: var(--ink); width: 11px; height: 11px; }
 .pager .open-library {
   display: flex; gap: 9px; align-items: center; min-height: 36px;
-  color: var(--ink); text-decoration: none;
+  color: var(--ink);
   position: relative; margin-left: 18px; padding: 0 10px;
   width: auto;
 }
 .open-library::before {
   content: ""; height: 19px; width: 1px; background: var(--line); position: absolute; left: -10px;
 }
-.open-library svg { width: 15px; height: 15px; }
 .page-status { width: 1px; height: 1px; overflow: hidden; position: absolute; clip-path: inset(50%); }
 .pager button:focus-visible, .library button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 
@@ -75,9 +76,10 @@
 .library-row button:enabled:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 .library .sample-note { font-size: clamp(11px, 1.4vw, 14px); color: var(--subtle); margin: 0; padding: 12px 0 18px; }
 @media (max-width: 650px) {
-  .home-projects[data-size="3"] .project-links .hotspot:nth-child(1) { left: 20%; }
-  .home-projects[data-size="3"] .project-links .hotspot:nth-child(3) { left: 80%; }
-  .home-projects[data-view=shelf] { inset-block: 48% 13%; }
+  .home-projects[data-view=shelf] { inset: 48% 4% 13%; --label-size: clamp(9px, 2.85cqw, 13px); }
+  .home-projects .hotspot { padding-inline: 1px; }
+  .home-projects .hotspot strong { font-size: var(--label-size); letter-spacing: -.045em; }
+  .home-projects .hotspot-art { width: 17cqw; }
   .pager { font-size: 12px; }
   .pager .open-library { margin-left: 11px; padding-inline: 5px; gap: 6px; }
   .open-library::before { left: -6px; }
@@ -95,11 +97,9 @@
   .pager { top: calc(50% + (var(--mark-height) + var(--caption-gap) + var(--label-size) * 1.2) / 2 + 4px); }
   .pager button { height: 29px; }
 }
-.pager.single :is(button, .pages), .single .open-library::before { display: none; }
+.pager.single :is(.prev, .next, .pages), .single .open-library::before { display: none; }
 .single .open-library { margin: 0; }
-.single .open-library span { text-decoration: underline; text-underline-offset: 5px; text-decoration-color: var(--line); }
-.single .open-library:is(:hover, :focus-visible) span { text-decoration-color: currentColor; }
-.open-library:is(:hover, :focus-visible) span { text-decoration: underline; text-underline-offset: 4px; }
+.pager .open-library { text-decoration: none; }
 .library footer {
   justify-content: space-between;
   position: sticky;
@@ -149,7 +149,40 @@
 .example img { image-rendering: pixelated; }
 @media (max-width: 400px) {
   .pager:not(.single) { font-size: 10px; }
-  .pager:not(.single) .open-library svg { display: none; }
-  .pager:not(.single) button { width: 26px; }
+  .pager:not(.single) button:not(.open-library) { width: 26px; }
   .pager:not(.single) .pages button { width: 21px; }
+}
+
+/* The tack sits on the front edge, directly below the books. */
+.recent-note {
+  position: absolute;
+  left: 7%; top: calc(-1 * var(--edge-size));
+  width: min(14%, 21cqh, 168px);
+  aspect-ratio: 56/39;
+  transform-origin: 50% 10%;
+  transform: translateX(-50%) rotate(-4deg);
+  display: grid;
+  align-content: center;
+  text-align: center;
+  padding: .48em .5em .1em;
+  background: url("art/note.svg") center / 100% 100% no-repeat;
+  color: #482e20;
+  font: 600 min(1.47cqw, 2.7cqh, 22px)/1.02 var(--mono);
+  letter-spacing: -.055em;
+  image-rendering: pixelated;
+}
+.home-projects .shelf i:first-child { left: 4%; }
+.home-projects[data-size="4"] .recent-note {
+  left: 5%; width: min(11%, 19cqh, 135px);
+  font-size: min(1.32cqw, 2.25cqh, 18px);
+}
+@media (max-width: 650px) {
+  .home-projects[data-view=shelf][data-size="3"] .project-links .hotspot:nth-child(1) { left: 27%; }
+  .home-projects[data-view=shelf][data-size="3"] .project-links .hotspot:nth-child(2) { left: 48%; }
+  .home-projects[data-view=shelf][data-size="3"] .project-links .hotspot:nth-child(3) { left: 68.5%; }
+  .home-projects .mail { left: 89%; }
+  .home-projects .shelf i:last-child { right: 0; width: var(--plank); }
+  :lang(pl) .home-projects .shelf-example strong { font-size: calc(.94 * var(--label-size)); }
+  .recent-note { left: 7%; width: 18%; font-size: 2.58cqw; padding-block: .4em .25em; }
+  .home-projects .shelf::before { width: 12cqw; left: 1%; }
 }
