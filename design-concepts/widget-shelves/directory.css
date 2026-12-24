@@ -14,14 +14,14 @@
 .book-scene, .directory > .previews { position: absolute; inset: 0; container-type: size; }
 .book-scene { display: grid; place-items: center; }
 .directory > .previews { pointer-events: none; }
-/* Walnut against light paper, pale honey oak against charcoal. */
+/* Pale oak on light paper, walnut on charcoal. */
 .cabinet {
-  --outline: #351b19;
-  --wood: #85422e;
-  --lit: #c97a4e;
-  --shadow: #5e2a21;
-  --recess: #4a2822;
-  --panel: #542f26;
+  --outline: #67422e;
+  --wood: #e4ad75;
+  --lit: #ffe2aa;
+  --shadow: #b0754b;
+  --recess: #f3e5d1;
+  --panel: #eddbc0;
   --texture: url("art/grain.svg") 0 0 / 206px 86px;
   --px: clamp(2px, min(.22cqw, .4cqh), 3px);
   --post: clamp(10px, min(1.65cqw, 2.4cqh), 21px);
@@ -44,12 +44,12 @@
   box-shadow: inset var(--px) 0 var(--lit), inset calc(-1 * var(--px)) 0 var(--shadow);
 }
 [data-theme=dark] .cabinet {
-  --outline: #67422e;
-  --wood: #e4ad75;
-  --lit: #ffe2aa;
-  --shadow: #b0754b;
-  --recess: #f3e5d1;
-  --panel: #eddbc0;
+  --outline: #351b19;
+  --wood: #85422e;
+  --lit: #c97a4e;
+  --shadow: #5e2a21;
+  --recess: #4a2822;
+  --panel: #542f26;
 }
 .cabinet h2, .index-content h2 {
   font-size: var(--heading);
