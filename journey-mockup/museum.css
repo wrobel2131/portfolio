@@ -20,7 +20,7 @@
 }
 
 /* Keep stationary pointers from opening previews as widgets pass by. */
-.track.museum-pan { transition-timing-function: cubic-bezier(.45, 0, .32, 1); }
+.track.museum-pan { transition-timing-function: cubic-bezier(.36, 0, .48, 1); }
 .track.museum-pan :is(.hotspot, .open-library) { pointer-events: none; }
 
 /* The hall fills the canvas under the navigation. Its miniature on Home
@@ -28,7 +28,7 @@
 .bookcase-panel {
   display: flex;
   flex-direction: column;
-  scroll-padding: 68px 0 84px;
+  overflow: clip;
 }
 .bookcase-panel .project-bar { flex: none; z-index: 8; }
 .bookcase-panel .directory {
@@ -102,8 +102,8 @@
   }
 }
 @media (max-height: 520px) {
-  body:has(.bookcase-panel:not([inert])) .site-settings { top: 2px; }
-  body:has(.museum-pan) .site-settings { transition: top 220ms ease-out; }
+  body:has(.bookcase-panel:not([inert])) .site-settings { translate: 0 -8px; }
+  body:has(.museum-pan) .site-settings { transition: translate 220ms ease-out; }
 }
 
 .book-scene .cabinet,
@@ -130,6 +130,7 @@
 }
 .museum-art {
   position: absolute; inset: 0;
+  z-index: 0;
   pointer-events: none;
   image-rendering: pixelated;
   background: var(--wall);
@@ -302,24 +303,16 @@ body:has(.bookcase-panel:not([inert]))::before { background: transparent; }
 }
 [data-theme=dark] .museum-standard { filter: brightness(.58) saturate(.75); }
 
-/* The rear edge is narrower than the foreground, with tile rows receding
-   towards the windows. The floor is clipped independently of the displays. */
+/* Keep the projected floor flat in both the moving room and its scaled preview.
+   A rotated 3D layer can cover the foreground during WebKit compositing. */
 .museum-floor {
   position: absolute; inset: var(--horizon) 0 0;
-  /* The projected tiles extend beyond the room. A clip path alone still
-     lets their transformed bounds create scrollbars on the parent panel. */
   overflow: clip;
   clip-path: polygon(8% 0,92% 0,100% 25%,100% 100%,0 100%,0 25%);
   border-bottom: calc(3 * var(--unit)) solid var(--outline);
   background: var(--slab);
 }
-.museum-floor::before {
-  content: "";
-  position: absolute; inset: 0 0 -33%;
-  transform-origin: center top;
-  transform: perspective(90cqh) rotateX(60deg);
-  background: repeating-conic-gradient(var(--tile) 0 25%, var(--slab) 0 50%) center top / 12% 12cqw;
-}
+.museum-floor svg { display: block; fill: var(--tile); }
 .museum-floor::after {
   content: "";
   position: absolute; inset: 0;

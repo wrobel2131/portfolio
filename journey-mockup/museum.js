@@ -91,7 +91,23 @@ function createDirectory(seeAll) {
 
   function previewDirectory(event) {
     if (event.pointerType === 'touch' || home.inert) return;
+    const rect = seeAll.getBoundingClientRect();
     if (!miniature.classList.contains('visible')) {
+      miniature.style.removeProperty('width');
+      const width = scene.offsetWidth;
+      const height = Math.min(scene.offsetHeight, field.offsetHeight);
+      // Fit the room under the desktop link, or above the centered mobile link.
+      // Match the frame to the room's aspect ratio so it has no empty sidebars.
+      const gapBelow = home.getBoundingClientRect().bottom - rect.bottom;
+      const below = gapBelow > home.clientHeight * .2 && gapBelow > 110;
+      const frame = miniature.offsetWidth - miniature.clientWidth;
+      const available = below ? gapBelow - 32 - frame : home.clientHeight * .38;
+      const scale = Math.min(miniature.clientWidth / width, available / height);
+      seeAll.dataset.previewSide = below ? 'below' : 'above';
+      miniature.style.width = width * scale + frame + 'px';
+      miniature.style.height = height * scale + frame + 'px';
+
+      // Size the copy off-DOM so its first layout already matches the room.
       const copy = scene.cloneNode(true);
       for (const element of copy.querySelectorAll('[id], [href], [data-go], [data-widget]')) {
         element.removeAttribute('id');
@@ -100,27 +116,13 @@ function createDirectory(seeAll) {
         element.removeAttribute('data-widget');
       }
       copy.querySelector('nav')?.removeAttribute('aria-labelledby');
-      miniature.replaceChildren(copy);
-      const width = scene.offsetWidth;
-      const height = Math.min(scene.offsetHeight, field.offsetHeight);
-      // Fit the room under the desktop link, or above the centered mobile link.
-      // Match the frame to the room's aspect ratio so it has no empty sidebars.
-      const gapBelow = home.getBoundingClientRect().bottom - seeAll.getBoundingClientRect().bottom;
-      const below = gapBelow > home.clientHeight * .2 && gapBelow > 110;
-      seeAll.dataset.previewSide = below ? 'below' : 'above';
-      miniature.style.removeProperty('width');
-      const frame = miniature.offsetWidth - miniature.clientWidth;
-      const available = below ? gapBelow - 32 - frame : home.clientHeight * .38;
-      const scale = Math.min(miniature.clientWidth / width, available / height);
-      miniature.style.width = width * scale + frame + 'px';
-      miniature.style.height = height * scale + frame + 'px';
       Object.assign(copy.style, {
         width: width + 'px', height: height + 'px',
         left: '0',
         transform: 'scale(' + scale + ')',
       });
+      miniature.replaceChildren(copy);
     }
-    const rect = seeAll.getBoundingClientRect();
     const point = event.type === 'focus'
       ? { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 }
       : { x: event.clientX, y: event.clientY };
@@ -136,6 +138,32 @@ function createDirectory(seeAll) {
   }
 
   document.addEventListener('portfolio-language', () => prepareDirectoryMove(active));
+}
+
+// Project the checkerboard once per layout, using the original 60° tilt
+// and 90cqh perspective. Overlapping row and column bands cancel via evenodd.
+function layoutFloor(floor, sceneHeight) {
+  const width = floor.clientWidth, height = floor.clientHeight;
+  if (!width || !height || !sceneHeight) return;
+  const tile = width * .06;
+  const distance = .9 * sceneHeight;
+  const spread = 1 + height * Math.sqrt(3) / distance;
+  const x = (column, scale) => width / 2 + column * tile * scale;
+  const y = row => {
+    const depth = row * tile;
+    const denominator = 2 - Math.sqrt(3) * depth / distance;
+    return denominator > 0 ? Math.min(height, depth / denominator) : height;
+  };
+  let path = '';
+  for (let col = -8; col <= 8; col += 2) {
+    path += `M${x(col, 1)} 0h${tile}L${x(col + 1, spread)} ${height}H${x(col, spread)}Z`;
+  }
+  for (let row = 1; y(row) < height; row += 2) {
+    path += `M0 ${y(row)}H${width}V${y(row + 1)}H0Z`;
+  }
+  const svg = floor.querySelector('svg');
+  svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  svg.querySelector('path').setAttribute('d', path);
 }
 
 // The glass arches line up with the gaps in the back row, leaving the
@@ -159,6 +187,7 @@ function layoutMuseum(scene, widgets) {
   const spans = Math.max(frontCount, Math.round(barrier.clientWidth / (4.4 * Math.max(1, barrier.clientHeight))));
   const tall = stands.clientHeight > scene.clientWidth * 1.3;
   const shallow = stands.clientHeight < 250;
+  layoutFloor(art.querySelector('.museum-floor'), scene.clientHeight);
   windows.replaceChildren();
   stands.replaceChildren();
   lights.replaceChildren();

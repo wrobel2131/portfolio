@@ -76,7 +76,8 @@ function moveTo(index, { instant = false } = {}) {
   const animation = destination.querySelector('[data-case-animation]');
   if (animation) animation.src = animation.dataset.caseAnimation;
   destination.scrollTop = 0;
-  activateSectionScroll(index === 0 ? null : destination);
+  // Home and the museum fit the viewport. Neither needs a scroll animation loop.
+  activateSectionScroll(index === 0 || index === 6 ? null : destination);
   const [x, y] = positions[index];
   if (!instant && !reducedMotion.matches && !museumPan) {
     camera.animate([{ scale: 1 }, { scale: .963, offset: .36 }, { scale: 1 }], {
