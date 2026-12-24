@@ -12,6 +12,24 @@
   --sky: url("art/night.svg");
 }
 
+/* A single crossfade includes text, controls and every layer of the room.
+   Avoid a second colour tween underneath it. Without view transitions or
+   with reduced motion, the same elements switch together in one frame. */
+:root, .theme-light, .theme-dark,
+.project.project-case, .project-case .project-bar, .case-comparison {
+  transition: none;
+}
+::view-transition { pointer-events: none; }
+::view-transition-group(root) { animation-duration: var(--theme-duration); }
+::view-transition-old(root), ::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-fade var(--theme-duration) ease-out both;
+}
+@keyframes theme-fade { from { opacity: 0; } to { opacity: 1; } }
+
 @media (max-width: 650px) {
   .home-links .hotspot.david { left: 50%; }
 }

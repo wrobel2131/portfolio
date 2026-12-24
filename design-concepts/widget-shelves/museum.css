@@ -1,26 +1,39 @@
-/* Wide, shallow gallery. The room and the buttons share the same coordinates. */
+/* Use every pixel under the original navigation. Only the exhibits need
+   clearance for the comparison controls, so the floor continues behind them. */
+.bookcase-panel .article.directory:has(> [data-layout=museum]) {
+  min-height: 0;
+  margin-bottom: 0;
+}
 .book-scene[data-layout=museum] .cabinet {
-  width: min(94cqw, 1360px);
-  height: min(76cqh, 840px);
-  top: 5.5cqh;
-  --horizon: 48%;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  --frieze: clamp(32px, min(16cqw, 11cqh), 112px);
+  --clearance: env(safe-area-inset-bottom, 0px);
+  --room: calc(100% - var(--frieze) - var(--clearance));
+  --wall-height: calc(.48 * var(--room));
+  --horizon: calc(var(--frieze) + var(--wall-height));
+}
+body:has(.projects-picker) .book-scene[data-layout=museum] .cabinet {
+  --clearance: calc(48px + max(10px, env(safe-area-inset-bottom)));
 }
 .book-scene[data-layout=museum]:not([data-count="3"]) .cabinet {
   --mark-height: min(11cqw, 16cqh, 126px);
   --caption-gap: clamp(4px, min(1.7cqw, 1.1cqh), 10px);
   --label-size: clamp(8px, min(2.7cqw, 2.5cqh), 18px);
 }
-.book-scene[data-layout=museum] .cabinet h2 {
-  bottom: calc(100% + 3cqh);
-  font-size: min(8.5cqw, 10.4cqh, 94px);
-}
 .book-scene[data-layout=museum][data-museum-rows="2"] .cabinet {
   --mark-height: min(10cqw, 12cqh, 104px);
-  --horizon: 30%;
+  --wall-height: calc(.30 * var(--room));
 }
 .book-scene[data-layout=museum][data-museum-rows="3"] .cabinet {
   --mark-height: min(13cqw, 10cqh, 92px);
-  --horizon: 21%;
+  --wall-height: calc(.21 * var(--room));
+}
+.book-scene[data-layout=museum] .case-items,
+.museum-lights, .museum-plinths {
+  position: absolute;
+  inset: var(--frieze) 0 var(--clearance);
 }
 .book-scene[data-layout=museum] .case-items .hotspot {
   left: var(--museum-x);
@@ -30,20 +43,18 @@
   width: var(--mark-height);
 }
 @container (orientation: portrait) {
-  .book-scene[data-layout=museum][data-museum-rows="1"] .cabinet {
-    height: min(76cqh, 116cqw, 840px);
-  }
   .book-scene[data-layout=museum][data-museum-rows="1"] .museum-windows {
-    bottom: var(--mark-height);
+    bottom: clamp(0px, 70cqw - 100%, var(--mark-height));
   }
   .book-scene[data-layout=museum][data-museum-rows="2"] .cabinet {
     --mark-height: min(14cqw, 12cqh, 104px);
   }
 }
+@media (max-height: 520px) {
+  body:has(.bookcase-panel:not([inert]) [data-layout=museum]) .site-settings { top: 2px; }
+}
 
-[data-layout=museum] .museum-art {
-  display: block;
-  image-rendering: pixelated;
+[data-layout=museum] .cabinet {
   --unit: clamp(1px, min(.22cqw, .35cqh), 3px);
   --outline: #63544a;
   --wall: #f0dfc1;
@@ -59,9 +70,14 @@
   --depth: min(2.45cqh, 1.8cqw, 23px);
   --cap: calc(2 * var(--caption-gap) + 1.2 * var(--label-size));
   --beam-base: min(7cqw, 9.5cqh, 81px);
-  --rail: min(17%, 15cqw, 100px);
+  --rail: min(.17 * var(--room), 15cqw, 110px);
 }
-[data-theme=dark] [data-layout=museum] .museum-art {
+[data-layout=museum] .museum-art {
+  display: block;
+  image-rendering: pixelated;
+  background: var(--wall);
+}
+[data-theme=dark] [data-layout=museum] .cabinet {
   --outline: #121526;
   --wall: #292f4b;
   --capital: #37384e;
@@ -76,17 +92,43 @@
 }
 [data-museum-rows="2"] .museum-art {
   --beam-base: min(7.5cqw, 7.3cqh, 69px);
-  --rail: min(13%, 13cqw, 89px);
+  --rail: min(.13 * var(--room), 13cqw, 89px);
   --depth: min(1.7cqh, 1.55cqw, 16px);
 }
 [data-museum-rows="3"] .museum-art {
-  --rail: min(11%, 14cqw, 72px);
+  --rail: min(.11 * var(--room), 14cqw, 72px);
   --depth: min(1.25cqh, 1.5cqw, 13px);
 }
+/* The existing translated heading is carved into the gallery's cornice. */
+.book-scene[data-layout=museum] .cabinet h2 {
+  inset: 0 8% auto;
+  z-index: 1;
+  height: var(--frieze);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: min(3cqw, 38px);
+  font-size: min(7.5cqw, .57 * var(--frieze));
+  white-space: nowrap;
+  color: var(--ink);
+  background: linear-gradient(90deg, var(--stone), var(--capital) 18% 82%, var(--stone));
+  border: var(--unit) solid var(--outline);
+  border-bottom: 0;
+  box-shadow: inset 0 calc(2 * var(--unit)) var(--rim), inset 0 calc(-2 * var(--unit)) var(--shade);
+}
+.book-scene[data-layout=museum] .cabinet h2::before,
+.book-scene[data-layout=museum] .cabinet h2::after {
+  content: "";
+  width: min(11cqw, 1.2 * var(--frieze));
+  height: min(2.4cqw, .27 * var(--frieze));
+  background: var(--inlay);
+  clip-path: polygon(0 40%,80% 40%,80% 20%,85% 20%,85% 0,90% 0,90% 20%,95% 20%,95% 40%,100% 40%,100% 60%,95% 60%,95% 80%,90% 80%,90% 100%,85% 100%,85% 80%,80% 80%,80% 60%,0 60%);
+}
+.book-scene[data-layout=museum] .cabinet h2::after { transform: scaleX(-1); }
 .museum-wall {
   position: absolute;
-  inset: 0 8% auto;
-  height: var(--horizon);
+  inset: var(--frieze) 8% auto;
+  height: var(--wall-height);
   background: linear-gradient(90deg, #462b1d1c, transparent 12% 88%, #462b1d1c),
     repeating-linear-gradient(90deg, transparent 0 calc(10% - var(--unit)), #51332012 0 10%), var(--wall);
   border-inline: var(--unit) solid var(--outline);
@@ -178,7 +220,6 @@
     linear-gradient(90deg, #0c102460, transparent 34% 66%, #0c102460);
 }
 
-.museum-lights, .museum-plinths { position: absolute; inset: 0; }
 .museum-lights > div {
   position: absolute; top: 0; transform: translateX(-50%);
   width: min(var(--span), 2.8 * var(--mark-height) + 25px);
@@ -268,7 +309,7 @@
 
 /* Brass posts and stepped velvet swags from the flat Exhibit, in the foreground. */
 .museum-barrier {
-  position: absolute; inset: auto 4% 2%;
+  position: absolute; inset: auto 4% calc(var(--clearance) + .02 * var(--room));
   display: flex; height: var(--rail);
   filter: drop-shadow(0 calc(2 * var(--unit)) #18112040);
 }

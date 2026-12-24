@@ -20,8 +20,24 @@ const source = read('../../journey-mockup/index.html');
 // The text link uses the normal preview engine without becoming draggable.
 const motion = read('../../journey-mockup/motion.js')
   .replace('return { hidePreview };', 'return { hidePreview, movePreview };');
+// Keep the site's preference storage and system-theme listener. Fade the
+// complete rendered view, including SVGs that cannot interpolate as colours.
+const preferences = read('../../journey-mockup/preferences.js')
+  .replace('function renderTheme() {', `function renderTheme() {
+    if (root.dataset.theme === theme || reducedMotion.matches || !document.startViewTransition) {
+      applyTheme();
+      return;
+    }
+    // A second click can supersede the first snapshot before it is ready.
+    document.startViewTransition(applyTheme).ready.catch(error => {
+      if (error.name !== 'AbortError') throw error;
+    });
+  }
+
+  function applyTheme() {`);
 const page = source
   .replace('<link rel="icon"', '<base href="../../journey-mockup/">\n<link rel="icon"')
+  .replace('<script src="preferences.js"></script>', () => `<script>\n${preferences}\n</script>`)
   .replace('</head>', head + '\n</head>')
   .replaceAll('About and contact', 'About me')
   .replace('<template id="contact-template">', tag => directory + tag)
@@ -38,7 +54,8 @@ const page = source
   .replace('</body>', footer + '\n</body>');
 
 for (const token of ['class="hotspots project-links"', 'hidePreview, movePreview', " [0, 1]]", "[6, '#projects']",
-  "'bookcase-template'", 'prepareDirectoryMove(index)', 'caseReturnIndex(active)', 'directoryFocus(index)']) {
+  "'bookcase-template'", 'prepareDirectoryMove(index)', 'caseReturnIndex(active)', 'directoryFocus(index)',
+  'startViewTransition(applyTheme)']) {
   if (!page.includes(token)) throw new Error('Missing canvas integration: ' + token);
 }
 writeFileSync(new URL('index.html', import.meta.url), page);

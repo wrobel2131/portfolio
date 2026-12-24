@@ -17,6 +17,8 @@ function layoutMuseum(scene, buttons) {
   const clearance = above ? 0 : buttons[0].querySelector('.hotspot-art').clientHeight + 8;
   const frontCount = count - Math.round(count * (rows - 1) / rows);
   const spans = Math.max(frontCount, Math.round(barrier.clientWidth / (4.4 * Math.max(1, barrier.clientHeight))));
+  const tall = stands.clientHeight > scene.clientWidth * 1.3;
+  const shallow = stands.clientHeight < 250;
   windows.replaceChildren();
   stands.replaceChildren();
   lights.replaceChildren();
@@ -25,7 +27,8 @@ function layoutMuseum(scene, buttons) {
 
   // Display height, top edge of the pedestal and its foot, in hall percentages.
   const tiers = [
-    [scene.clientHeight < 310 ? { level: 52, spread: 8, foot: 87 } : { level: 57, spread: 11, foot: 86 }],
+    [tall ? { level: 60, spread: 8, foot: 82 } :
+      shallow ? { level: 52, spread: 8, foot: 87 } : { level: 57, spread: 11, foot: 86 }],
     [{ level: 34, spread: 3.8, foot: 49 }, { level: 72, spread: 5, foot: 90 }],
     [{ level: 23, spread: 2, foot: 35 }, { level: 51, spread: 2.5, foot: 63 },
       { level: 78, spread: 3, foot: 91 }],

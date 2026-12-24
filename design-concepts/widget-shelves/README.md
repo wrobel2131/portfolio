@@ -16,9 +16,11 @@ The homepage always shows the three real projects. Hovering over **See all proje
 
 1. [Trail](index.html?projects=map#projects) connects the widgets along a mountain trail. Moving a project reshapes the path.
 2. [Exhibit](index.html?projects=exhibit#projects) places spotlights above individual plinths.
-3. [Museum](index.html?projects=museum#projects) shows a gallery in perspective with fluted plinths, arched windows and velvet ropes. The lamps cast warm light in the light theme. The dark theme switches them off and reveals a night sky.
+3. [Museum](index.html?projects=museum#projects) fills the space below the navigation bar. The title sits above the exhibits. The lamps cast warm light in the light theme. The dark theme switches them off and reveals a night sky.
 4. [Orbit](index.html?projects=orbit#projects) places the widgets around a ringed planet.
 5. [Bookcase](index.html?projects=bookcase#projects) keeps the original shelves.
+
+Throughout the preview, text and artwork share one 140 ms crossfade when switching themes. With reduced motion or without browser support for view transitions, both switch immediately.
 
 ## Contact
 
