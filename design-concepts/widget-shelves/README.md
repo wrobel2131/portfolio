@@ -14,7 +14,7 @@ The [normal contact page](index.html#contact) uses Route, with the original soci
 
 1. [Clips](index.html?scene=clips#contact) hangs each widget from a line on a colored card.
 2. [Desk](index.html?scene=desk#contact) puts the links on a writing desk with labels on its drawers.
-3. [Route](index.html?scene=route#contact) places the links along a paper plane’s flight path.
+3. [Route](index.html?scene=route#contact) places the links along a paper plane’s flight path. Drag a widget, hold and drag on touch or press Alt and an arrow key to reshape the route. The links keep their original sequence.
 4. [Studio](index.html?scene=studio#contact) groups the links in pairs on staggered shelves.
 5. [Islands](index.html?scene=islands#contact) gives each link a floating platform.
 6. [Windows](index.html?scene=windows#contact) frames the links in pixel arches.
