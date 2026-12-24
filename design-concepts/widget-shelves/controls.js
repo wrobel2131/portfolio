@@ -49,7 +49,7 @@
         link.classList.remove('last-moved');
       }
     });
-  const projectPicker = installPicker(6, 'projects', 'projects-picker', projectLayouts, compare ? 'map' : 'bookcase',
+  const projectPicker = installPicker(6, 'projects', 'projects-picker', projectLayouts, 'museum',
     ['Project layout', 'Układ projektów'], showProjects, directoryWidgets.restore);
 
   if (compare) {

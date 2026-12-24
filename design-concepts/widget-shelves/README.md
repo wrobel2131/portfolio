@@ -4,9 +4,9 @@ Run `node design-concepts/widget-shelves/build.mjs` from the repository root. Se
 
 ## Projects
 
-The home shelf shows the first three projects and Contact. Hover or focus **See all projects** to preview the current bookcase. Click it to move to [#projects](index.html#projects) on the same canvas. Reloading preserves the section. Escape returns from a case study to the section it was opened from.
+The home shelf shows the first three projects and Contact. Hover or focus **See all projects** to preview the current project layout. Click it to move to [#projects](index.html#projects) on the same canvas. Reloading preserves the section. Escape returns from a case study to the section it was opened from.
 
-The bookcase uses the original project widgets, captions and previews. Projects fill the top row from left to right, then continue on the next row. The second row stays available for dragging even when only three projects exist. Drag with a mouse, hold and drag on touch or press Alt and an arrow key on a focused widget. **Reset positions** restores the original arrangement.
+Museum is the default project view. It uses the homepage’s original project icons, labels and previews. The optional bookcase fills from the top left. Drag with a mouse, hold and drag on touch or press Alt and an arrow key on a focused widget. **Reset positions** restores the original arrangement.
 
 ### Compare project layouts
 
@@ -16,7 +16,7 @@ The homepage always shows the three real projects. Hovering over **See all proje
 
 1. [Trail](index.html?projects=map#projects) connects the widgets along a mountain trail. Moving a project reshapes the path.
 2. [Exhibit](index.html?projects=exhibit#projects) places spotlights above individual plinths.
-3. [Museum](index.html?projects=museum#projects) shows a wider gallery with arched windows and staggered displays.
+3. [Museum](index.html?projects=museum#projects) shows a gallery in perspective with fluted plinths, arched windows and velvet ropes. The lamps cast warm light in the light theme. The dark theme switches them off and reveals a night sky.
 4. [Orbit](index.html?projects=orbit#projects) places the widgets around a ringed planet.
 5. [Bookcase](index.html?projects=bookcase#projects) keeps the original shelves.
 

@@ -188,6 +188,6 @@
 }
 
 /* Compact layouts use square art boxes instead of the wider shelf slots. */
-:is([data-layout=museum], [data-layout=map]:not([data-count="3"]),
+:is([data-layout=museum]:not([data-count="3"]), [data-layout=map]:not([data-count="3"]),
     [data-layout=exhibit]:not([data-count="3"]), [data-layout=orbit]:not([data-count="3"]))
 .project-links .dogklejki img { max-width: 100%; left: 0; }
