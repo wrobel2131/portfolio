@@ -67,6 +67,7 @@
 /* Each stop in the plane's flight is the center of the original artwork. */
 [data-scene=route] .perch { display: none; }
 [data-scene=route] .contact-links { --gap: 10px; }
+[data-scene=route] .contact-link .hotspot-art::before { content: none; }
 [data-scene=route] .contact-links [data-place] { --base: calc(var(--y) + var(--height) / 2); }
 [data-scene=route] .contact-links [data-place=email] { --x: 15%; --y: 50%; }
 [data-scene=route] .contact-links [data-place=linkedin] { --x: 38%; --y: 65%; }

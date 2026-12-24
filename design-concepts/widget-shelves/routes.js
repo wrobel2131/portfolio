@@ -5,15 +5,23 @@
     svg.classList.add(name);
     links.append(svg);
     const path = svg.querySelector('path');
-    const mask = svg.querySelector('mask');
-    mask.id = name + '-gaps';
-    path.setAttribute('mask', 'url(#' + mask.id + ')');
     const directory = links.closest('.directory');
+    const mask = svg.querySelector('mask');
+    // Only the project trail needs cutouts. On Contact, the transparent
+    // sprite margins and the space around each caption must show the route.
+    if (directory) {
+      mask.id = name + '-gaps';
+      path.setAttribute('mask', 'url(#' + mask.id + ')');
+    } else {
+      mask.remove();
+    }
     const portrait = matchMedia('(max-width: 650px) and (orientation: portrait)');
     const stops = [...links.querySelectorAll('.hotspot')].map(link => {
+      const art = link.querySelector('.hotspot-art');
+      if (!directory) return { link, art };
       const gap = document.createElementNS(svg.namespaceURI, 'rect');
       mask.append(gap);
-      return { link, art: link.querySelector('.hotspot-art'), gap };
+      return { link, art, gap };
     });
 
     let frame;
@@ -32,10 +40,11 @@
       const visible = stops.filter(({ link }) => !link.hidden);
       const points = visible.map(({ link, art }) => {
         const icon = art.getBoundingClientRect();
-        const bounds = link.getBoundingClientRect();
-        const padding = icon.width * .15;
         const x = (icon.left + icon.width / 2 - field.left) * sx;
         const y = (icon.top + icon.height / 2 - field.top) * sy;
+        if (!area) return { x, y };
+        const bounds = link.getBoundingClientRect();
+        const padding = icon.width * .15;
         return {
           x, y, width: Math.max(bounds.width, icon.width + 2 * padding) * sx,
           top: (icon.top - field.top - padding) * sy,
@@ -52,18 +61,17 @@
           layer.setAttribute('width', area.width * sx);
           layer.setAttribute('height', area.height * sy);
         }
+        for (const { gap, link } of stops) gap.style.display = link.hidden ? 'none' : '';
+        points.forEach((point, index) => {
+          const gap = visible[index].gap;
+          gap.setAttribute('x', point.x - point.width / 2);
+          gap.setAttribute('y', point.top);
+          gap.setAttribute('width', point.width);
+          gap.setAttribute('height', point.bottom - point.top);
+          gap.setAttribute('rx', point.radius * sx);
+          gap.setAttribute('ry', point.radius * sy);
+        });
       }
-      // Cut out each icon and its caption even if another segment crosses them.
-      for (const { gap, link } of stops) gap.style.display = link.hidden ? 'none' : '';
-      points.forEach((point, index) => {
-        const gap = visible[index].gap;
-        gap.setAttribute('x', point.x - point.width / 2);
-        gap.setAttribute('y', point.top);
-        gap.setAttribute('width', point.width);
-        gap.setAttribute('height', point.bottom - point.top);
-        gap.setAttribute('rx', point.radius * sx);
-        gap.setAttribute('ry', point.radius * sy);
-      });
       // Restart the dash pattern at each stop so unrelated segments stay still.
       const expanded = directory && points.length > 3 ? points.length : 0;
       const segments = points.map((point, i) => {
