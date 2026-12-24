@@ -56,9 +56,11 @@ body:has(.projects-picker) .book-scene[data-layout=museum] .cabinet {
 }
 @media (max-height: 520px) {
   body:has(.bookcase-panel:not([inert]) [data-layout=museum]) .site-settings { top: 2px; }
+  body:has(.museum-pan) .site-settings { transition: top 220ms ease-out; }
 }
 
-[data-layout=museum] .cabinet {
+[data-layout=museum] .cabinet,
+.bookcase-panel:has([data-layout=museum]) .project-bar {
   --unit: clamp(1px, min(.22cqw, .35cqh), 3px);
   --outline: #63544a;
   --wall: #f0dfc1;
@@ -71,6 +73,9 @@ body:has(.projects-picker) .book-scene[data-layout=museum] .cabinet {
   --inlay: #bf873c;
   --groove: #b19d83;
   --side: #a5896d;
+  --cornice: linear-gradient(90deg, var(--stone), var(--capital) 18% 82%, var(--stone));
+}
+[data-layout=museum] .cabinet {
   --depth: min(2.45cqh, 1.8cqw, 23px);
   --cap: calc(2 * var(--caption-gap) + 1.2 * var(--label-size));
   --beam-base: min(7cqw, 9.5cqh, 81px);
@@ -81,7 +86,8 @@ body:has(.projects-picker) .book-scene[data-layout=museum] .cabinet {
   image-rendering: pixelated;
   background: var(--wall);
 }
-[data-theme=dark] [data-layout=museum] .cabinet {
+[data-theme=dark] [data-layout=museum] .cabinet,
+[data-theme=dark] .bookcase-panel:has([data-layout=museum]) .project-bar {
   --outline: #121526;
   --wall: #292f4b;
   --capital: #37384e;
@@ -103,6 +109,53 @@ body:has(.projects-picker) .book-scene[data-layout=museum] .cabinet {
   --rail: min(.11 * var(--room), 14cqw, 72px);
   --depth: min(1.25cqh, 1.5cqw, 13px);
 }
+/* Continue the stonework behind the navigation. Keep the high-contrast
+   moulding at the edges, outside the two rows of lettering. */
+.bookcase-panel:has([data-layout=museum]) .project-bar {
+  color: var(--ink);
+  border-bottom-color: transparent;
+  background:
+    var(--cornice) center top / 84% 100% no-repeat,
+    linear-gradient(90deg, var(--wall), var(--stone) 8% 92%, var(--wall));
+  background-origin: border-box;
+  box-shadow: inset 0 var(--unit) var(--outline),
+    inset 0 calc(2 * var(--unit)) var(--rim),
+    inset 0 calc(3 * var(--unit)) var(--shade);
+}
+.bookcase-panel:has([data-layout=museum]) .project-bar::before,
+.bookcase-panel:has([data-layout=museum]) .project-bar::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: calc(3 * var(--unit)) 0 -1px;
+  border-inline: var(--unit) solid var(--outline);
+  z-index: -1;
+}
+.bookcase-panel:has([data-layout=museum]) .project-bar::before {
+  box-shadow: inset var(--unit) 0 var(--rim), inset calc(-1 * var(--unit)) 0 var(--rim),
+    inset .96vw 0 var(--stone), inset -.96vw 0 var(--stone),
+    inset calc(.96vw + var(--unit)) 0 var(--shade), inset calc(-.96vw - var(--unit)) 0 var(--shade);
+}
+.bookcase-panel:has([data-layout=museum]) .project-bar::after {
+  inset-inline: calc(8% - var(--unit));
+  border-width: calc(2 * var(--unit));
+  mask-image: linear-gradient(black, #0003 20% 75%, black);
+}
+.bookcase-panel:has([data-layout=museum]) .project-bar button {
+  /* Two-line labels still fit the original 38px button on narrow phones. */
+  padding-block: 4px;
+}
+.bookcase-panel:has([data-layout=museum]) .project-bar button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+.bookcase-panel [data-layout=museum] .museum-wing { box-shadow: none; }
+body:has(.bookcase-panel:not([inert]) [data-layout=museum])::before { background: transparent; }
+.bookcase-panel .book-scene[data-layout=museum] .cabinet h2 {
+  border-top: 0;
+  box-shadow: inset 0 calc(-2 * var(--unit)) var(--shade);
+}
+
 /* The existing translated heading is carved into the gallery's cornice. */
 .book-scene[data-layout=museum] .cabinet h2 {
   inset: 0 8% auto;
@@ -115,7 +168,7 @@ body:has(.projects-picker) .book-scene[data-layout=museum] .cabinet {
   font-size: min(7.5cqw, .57 * var(--frieze));
   white-space: nowrap;
   color: var(--ink);
-  background: linear-gradient(90deg, var(--stone), var(--capital) 18% 82%, var(--stone));
+  background: var(--cornice);
   border: var(--unit) solid var(--outline);
   border-bottom: 0;
   box-shadow: inset 0 calc(2 * var(--unit)) var(--rim), inset 0 calc(-2 * var(--unit)) var(--shade);
