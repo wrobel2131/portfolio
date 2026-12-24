@@ -76,7 +76,6 @@ function createDirectory(seeAll) {
   const scene = field.querySelector('.book-scene');
   const nav = scene.querySelector('.case-items');
   const cards = field.querySelector('.previews');
-  const reset = panel.querySelector('.reset-case');
   const widgets = [...nav.querySelectorAll('.hotspot')];
   cards.append(...projects.map(projectPreview));
   scene.dataset.count = widgets.length;
@@ -136,26 +135,7 @@ function createDirectory(seeAll) {
     });
   }
 
-  function restore() {
-    directoryWidgets.hidePreview();
-    for (const widget of widgets) {
-      widget.style.removeProperty('left');
-      widget.style.removeProperty('top');
-      widget.classList.remove('last-moved');
-    }
-    reset.hidden = true;
-  }
-  reset.addEventListener('click', restore);
-  new MutationObserver(() => {
-    reset.hidden = !widgets.some(widget => widget.style.left);
-  }).observe(nav, { subtree: true, attributes: true, attributeFilter: ['style'] });
-
-  function localize() {
-    reset.textContent = document.documentElement.lang === 'pl' ? 'Ustaw od nowa' : 'Reset positions';
-    prepareDirectoryMove(active);
-  }
-  localize();
-  document.addEventListener('portfolio-language', localize);
+  document.addEventListener('portfolio-language', () => prepareDirectoryMove(active));
 }
 
 // The glass arches line up with the gaps in the back row, leaving the
