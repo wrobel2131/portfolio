@@ -4,7 +4,7 @@ Run `node design-concepts/widget-shelves/build.mjs` from the repository root. Op
 
 ## Homepage and Contact
 
-About me retains its original position, greeting and drag behavior. The pinned note marks the recent projects. A wider gap separates them from Contact on the right. Open Contact to try **Studio**, **Islands** and **Windows** using the toolbar or keys 1–3. Choosing a scene restores the social widgets to their original positions. Use H to hide or restore the toolbar.
+About me starts centered on screens up to 650px wide and retains its desktop position on wider screens. The greeting and drag behavior are unchanged. The pinned note marks the recent projects. A wider gap separates them from Contact on the right. Open Contact to try **Studio**, **Islands** and **Windows** using the toolbar or keys 1–3. Choosing a scene restores the social widgets to their original positions. Use H to hide or restore the toolbar.
 
 Choose a total of 3–9 projects. The first three entries open their existing case studies. The remaining six use labeled examples so you can test larger collections.
 

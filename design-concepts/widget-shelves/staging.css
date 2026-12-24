@@ -12,6 +12,19 @@
   --sky: url("art/night.svg");
 }
 
+@media (max-width: 650px) {
+  .home-links .hotspot.david { left: 50%; }
+}
+
+/* On short phone screens keep the centered sprite between the greeting and shelf. */
+@media (max-width: 650px) and (max-height: 620px) {
+  .home-links .hotspot.david { top: 65%; padding-block: 0; }
+  .home-links .david .hotspot-art { height: min(34cqw, 16cqh); }
+}
+@media (max-width: 650px) and (max-height: 520px) {
+  .home .hero { top: 42px; }
+}
+
 .contact-links {
   --label: clamp(12px, 1.65cqw, 18px);
   --height: clamp(60px, min(11cqw, 24cqh), 142px);
