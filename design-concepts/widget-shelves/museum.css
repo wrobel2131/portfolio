@@ -197,6 +197,9 @@ body:has(.projects-picker) .book-scene[data-layout=museum] .cabinet {
    towards the windows. The floor is clipped independently of the displays. */
 .museum-floor {
   position: absolute; inset: var(--horizon) 0 0;
+  /* The projected tiles extend beyond the room. A clip path alone still
+     lets their transformed bounds create scrollbars on the parent panel. */
+  overflow: clip;
   clip-path: polygon(8% 0,92% 0,100% 25%,100% 100%,0 100%,0 25%);
   border-bottom: calc(3 * var(--unit)) solid var(--outline);
   background: var(--slab);
