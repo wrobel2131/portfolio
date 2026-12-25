@@ -1,0 +1,87 @@
+.home .signature {
+  position: absolute;
+  bottom: max(env(safe-area-inset-bottom), clamp(0px, 4cqh - 12px, 32px));
+  inset-inline: 8.5%;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  font: 600 clamp(12px, 1cqw, 14px)/1.4 var(--mono);
+  color: var(--subtle);
+  pointer-events: none;
+}
+.signature button {
+  pointer-events: auto;
+  border: 0;
+  min-height: 36px;
+  background: var(--paper);
+  padding: 0 4px;
+  text-underline-offset: .26em;
+}
+.signature button::before { content: '[ '; }
+.signature button::after { content: ' ]'; }
+.signature button:is(:hover, :focus-visible) { color: var(--ink); }
+.signature button:is(:hover, :focus-visible) span { text-decoration: underline; }
+/* Leave room for the museum preview beneath the project link on squarer displays. */
+@media (orientation: landscape) and (max-aspect-ratio: 4/3) and (min-width: 721px) {
+  .home .signature { justify-content: flex-end; }
+}
+@media (orientation: portrait), (max-width: 720px) and (max-aspect-ratio: 11/10) {
+  .home .signature { inset-inline: 12px; }
+}
+@media (max-height: 380px), (orientation: landscape) and (max-height: 480px) {
+  .home .signature { inset-inline: 8px; bottom: 0; gap: 4px; font-size: 11px; }
+  .signature button { min-height: 26px; }
+}
+
+.notice {
+  --pad: clamp(16px, 4vw, 32px);
+  width: min(590px, 100% - 24px);
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--pixel-shadow);
+  font: 400 14px/1.55 var(--mono);
+}
+.notice[open] { display: flex; flex-direction: column; }
+.notice::backdrop { background: rgb(10 10 10 / 48%); }
+.notice header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+.notice h2, .notice h3, .notice p { margin: 0; }
+.notice h2 { font-size: clamp(19px, 4.7vw, 28px); letter-spacing: -.065em; line-height: 1.1; }
+.notice button {
+  font: 600 12px/1 var(--mono);
+  min-height: 36px;
+  white-space: nowrap;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 2px 2px var(--line);
+}
+.notice button:hover { border-color: var(--ink); box-shadow: 2px 2px var(--ink); }
+.notice-body {
+  padding: 22px var(--pad) var(--pad);
+  overflow-y: auto;
+  outline-offset: -4px;
+  overscroll-behavior: contain;
+  color: var(--subtle);
+  overflow-wrap: anywhere;
+}
+.notice :is(.notice-lead, h3, a) { color: var(--ink); }
+.notice .notice-lead { font-weight: 600; }
+.notice section { margin-top: 18px; }
+.notice h3 { font-size: 1em; margin-bottom: 3px; }
+.notice p + p { margin-top: 8px; }
+.notice a { text-underline-offset: .2em; }
+[data-theme="dark"] :is(.signature button, .notice *):focus-visible { outline-color: #bf9bff; }

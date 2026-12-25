@@ -126,7 +126,19 @@ portfolioPreferences.initialize();
 showHashSection({ instant: true });
 portfolioPreferences.enterPortfolio();
 
-window.addEventListener('hashchange', () => showHashSection());
+const notice = document.getElementById('notice');
+const privacyButton = home.querySelector('.signature button');
+privacyButton.addEventListener('click', () => {
+  // Safari doesn't focus tapped buttons. Give the dialog a return target.
+  privacyButton.focus({ preventScroll: true });
+  notice.showModal();
+  notice.querySelector('.notice-body').scrollTop = 0;
+});
+
+window.addEventListener('hashchange', () => {
+  if (notice.open) notice.close();
+  showHashSection();
+});
 document.addEventListener('click', event => {
   const button = event.target.closest('[data-go]');
   if (!button || event.defaultPrevented) return;
