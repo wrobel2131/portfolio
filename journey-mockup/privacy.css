@@ -22,32 +22,28 @@
   inset: auto 0 0;
   height: var(--signature-height);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: transparent;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   font: 600 clamp(12px, 1vw, 14px)/1.4 var(--mono);
-  color: var(--subtle);
-}
-/* Keep the signature legible over both shades of the museum tiles. */
-body:has(.bookcase-panel:not([inert])) .signature { color: var(--ink); }
-/* Outline only the letters. Gaps between controls pass gestures to the article. */
-.project:not(.bookcase-panel) .project-bar,
-body:has(.project:not(.bookcase-panel, [inert])) .signature {
-  pointer-events: none;
   color: var(--ink);
-  text-shadow:
-    -1px 0 var(--edge), 1px 0 var(--edge), 0 -1px var(--edge), 0 1px var(--edge),
-    -1px -1px var(--edge), 1px -1px var(--edge), -1px 1px var(--edge), 1px 1px var(--edge);
 }
-.project-bar button, .signature button {
+/* Let the article scroll through the empty space on either side of the label. */
+body:has(.project:not(.bookcase-panel, [inert])) .signature { pointer-events: none; }
+.signature-label {
   pointer-events: auto;
-  text-shadow: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: min(34px, var(--signature-row) - 5px);
+  padding-inline: 10px 6px;
+  background: color-mix(in srgb, var(--edge) 62%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  box-shadow: 2px 2px var(--bar-line);
 }
 .signature button {
   border: 0;
-  height: 100%;
+  /* Keep the tap target as tall as the footer, including on short screens. */
+  height: var(--signature-row);
   background: transparent;
   padding: 0 4px;
   text-underline-offset: .26em;
@@ -55,7 +51,6 @@ body:has(.project:not(.bookcase-panel, [inert])) .signature {
 .signature button:focus-visible { outline-offset: -2px; }
 .signature button::before { content: '[ '; }
 .signature button::after { content: ' ]'; }
-.signature button:is(:hover, :focus-visible) { color: var(--ink); }
 .signature button:is(:hover, :focus-visible) span { text-decoration: underline; }
 
 .notice {

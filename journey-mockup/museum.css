@@ -108,12 +108,12 @@
   body:has(.museum-pan) .site-settings { transition: translate 220ms ease-out; }
 }
 
-.book-scene .cabinet,
-.bookcase-panel .project-bar {
+:root { --museum-capital: #f8eaca; }
+:root[data-theme=dark] { --museum-capital: #37384e; }
+.book-scene .cabinet {
   --unit: clamp(1px, min(.22cqw, .35cqh), 3px);
   --outline: #63544a;
   --wall: #f0dfc1;
-  --capital: #f8eaca;
   --stone: #d3b994;
   --tile: #eee1cd;
   --slab: #d5c9b9;
@@ -122,9 +122,7 @@
   --inlay: #bf873c;
   --groove: #b19d83;
   --side: #a5896d;
-  --cornice: linear-gradient(90deg, var(--stone), var(--capital) 18% 82%, var(--stone));
-}
-.book-scene .cabinet {
+  --cornice: linear-gradient(90deg, var(--stone), var(--museum-capital) 18% 82%, var(--stone));
   --depth: min(2.45cqh, 1.8cqw, 23px);
   --cap: clamp(8px, min(3cqw, 2.6cqh), 24px);
   --beam-base: min(7cqw, 9.5cqh, 81px);
@@ -137,11 +135,9 @@
   image-rendering: pixelated;
   background: var(--wall);
 }
-[data-theme=dark] .book-scene .cabinet,
-[data-theme=dark] .bookcase-panel .project-bar {
+[data-theme=dark] .book-scene .cabinet {
   --outline: #121526;
   --wall: #292f4b;
-  --capital: #37384e;
   --stone: #505574;
   --tile: #303752;
   --slab: #212740;
@@ -160,36 +156,9 @@
   --rail: min(.11 * var(--room), 14cqw, 72px);
   --depth: min(1.25cqh, 1.5cqw, 13px);
 }
-/* Continue the stonework behind the navigation. Keep the high-contrast
-   moulding at the edges, outside the two rows of lettering. */
-.bookcase-panel .project-bar {
-  color: var(--ink);
-  background:
-    var(--cornice) center top / 84% 100% no-repeat,
-    linear-gradient(90deg, var(--wall), var(--stone) 8% 92%, var(--wall));
-  background-origin: border-box;
-  box-shadow: inset 0 var(--unit) var(--outline),
-    inset 0 calc(2 * var(--unit)) var(--rim),
-    inset 0 calc(3 * var(--unit)) var(--shade);
-}
-.bookcase-panel .project-bar::before,
-.bookcase-panel .project-bar::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  inset: calc(3 * var(--unit)) 0 -1px;
-  border-inline: var(--unit) solid var(--outline);
-  z-index: -1;
-}
-.bookcase-panel .project-bar::before {
-  box-shadow: inset var(--unit) 0 var(--rim), inset calc(-1 * var(--unit)) 0 var(--rim),
-    inset .96vw 0 var(--stone), inset -.96vw 0 var(--stone),
-    inset calc(.96vw + var(--unit)) 0 var(--shade), inset calc(-.96vw - var(--unit)) 0 var(--shade);
-}
-.bookcase-panel .project-bar::after {
-  inset-inline: calc(8% - var(--unit));
-  border-width: calc(2 * var(--unit));
-  mask-image: linear-gradient(black, #0003 20% 75%, black);
+.bookcase-panel .project-bar,
+body:has(.bookcase-panel:not([inert])) .signature-label {
+  background: var(--museum-capital);
 }
 .bookcase-panel .project-bar button {
   /* Two-line labels still fit the original 38px button on narrow phones. */
@@ -385,7 +354,7 @@
     var(--rim) 13% 15%, var(--stone) 15% 20%);
 }
 .museum-cap, .museum-foot {
-  background: var(--capital);
+  background: var(--museum-capital);
   box-shadow: inset 0 var(--unit) var(--rim), inset 0 calc(-1 * var(--unit)) var(--groove),
     0 calc(2 * var(--unit)) #24172833;
 }

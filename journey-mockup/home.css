@@ -1,3 +1,5 @@
+.home { --home-bar-height: 55px; }
+.home .project-bar { height: var(--home-bar-height); border: 0; }
 .home .introduction {
   position: absolute;
   left: 8.5%;
@@ -65,7 +67,7 @@
 }
 @media (orientation: portrait), (max-width: 720px) and (max-aspect-ratio: 11/10) {
   .home .introduction { display: contents; }
-  .home .hero { position: absolute; top: max(12%, 52px); left: 9%; width: 82%; }
+  .home .hero { position: absolute; top: max(12%, var(--home-bar-height)); left: 9%; width: 82%; }
   .home .hero h1 { font-size: min(16.4cqw, 11.6cqh, 148px); }
   .hero p { margin-top: 1.7cqh; font-size: clamp(13px, 3.7cqw, 24px); }
   .home-links {
@@ -89,7 +91,8 @@
   .home-links { --figure: 17cqh; --letter: 9cqh; --center: 59%; }
 }
 @media (orientation: landscape) and (max-height: 450px) {
-  .home .introduction { left: 7%; }
+  /* Make room for the bar as the height available for the greeting shrinks. */
+  .home .introduction { left: 7%; top: clamp(0px, 320px - 100cqh, var(--home-bar-height)); }
   .hero p { margin-top: 10px; }
   .open-library { min-height: 34px; margin-top: 18px; }
 }

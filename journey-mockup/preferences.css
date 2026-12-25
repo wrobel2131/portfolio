@@ -25,7 +25,11 @@
 }
 html { --edge: var(--edge-light, var(--paper)); background: var(--edge); }
 html[data-theme='dark'] { --edge: var(--edge-dark, var(--paper)); }
-body { background: var(--edge); color: var(--ink); }
+body {
+  --bar-line: color-mix(in srgb, var(--ink) 24%, transparent);
+  background: var(--edge);
+  color: var(--ink);
+}
 @supports (-webkit-touch-callout: none) {
   body:has(.home:not([inert]))::before {
     content: ""; position: fixed; inset: 0 0 auto; height: 5px;
@@ -123,7 +127,12 @@ body { background: var(--edge); color: var(--ink); }
 }
 @keyframes theme-fade { from { opacity: 0; } to { opacity: 1; } }
 
-.project-bar { padding-right: calc(max(12px, (100% - 1120px) / 2) + 115px); }
+/* Use each panel's colour even while the camera is moving between panels. */
+.project-bar {
+  background: var(--case-paper, var(--paper));
+  box-shadow: inset 0 -1px var(--bar-line);
+  padding-right: calc(max(12px, (100% - 1120px) / 2) + 115px);
+}
 /* Reserve the full language and theme switch width in compact navigation. */
 @media (max-width: 400px) {
   .project-bar { padding-inline: 8px 127px; gap: 4px; }
