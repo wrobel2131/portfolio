@@ -128,7 +128,7 @@ function createDirectory(seeAll) {
   }
   seeAll.addEventListener('pointerenter', previewDirectory);
   seeAll.addEventListener('pointermove', previewDirectory);
-  seeAll.addEventListener('focus', e => { if (seeAll.matches(':focus-visible')) previewDirectory(e); });
+  seeAll.addEventListener('focus', e => { if (seeAll.matches(keyboardFocus)) previewDirectory(e); });
   for (const type of ['pointerleave', 'blur']) {
     seeAll.addEventListener(type, () => {
       if (miniature.classList.contains('visible')) homeWidgets.hidePreview();

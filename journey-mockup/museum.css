@@ -195,7 +195,7 @@
   /* Two-line labels still fit the original 38px button on narrow phones. */
   padding-block: 4px;
 }
-.bookcase-panel .project-bar button:focus-visible {
+.bookcase-panel .project-bar button:focus-visible:not(.pointer-input *) {
   outline: 2px solid currentColor;
   outline-offset: -3px;
 }

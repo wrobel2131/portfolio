@@ -56,7 +56,9 @@ function initializeCareer(panel) {
     button.addEventListener('pointerenter', event => {
       if (!pinned && event.pointerType !== 'touch') show(button);
     });
-    button.addEventListener('focus', () => show(button));
+    button.addEventListener('focus', () => {
+      if (button.matches(keyboardFocus)) show(button);
+    });
     button.addEventListener('click', () => {
       if (active === button && pinned) close();
       else show(button, true);
@@ -72,7 +74,7 @@ function initializeCareer(panel) {
     for (const node of [button, preview]) {
       node.addEventListener('pointerleave', () => {
         if (!pinned && active === button) timer = setTimeout(() => {
-          if (!button.matches(':focus-visible') && !preview.matches(':focus-within')) close();
+          if (!button.matches(keyboardFocus) && !preview.matches(':focus-within')) close();
         }, 200);
       });
       node.addEventListener('focusout', event => {

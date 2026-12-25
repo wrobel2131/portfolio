@@ -52,7 +52,7 @@ body:has(.project:not(.bookcase-panel, [inert])) .signature { pointer-events: no
 .signature button:focus-visible { outline-offset: -2px; }
 .signature button::before { content: '[ '; }
 .signature button::after { content: ' ]'; }
-.signature button:is(:hover, :focus-visible) span { text-decoration: underline; }
+.signature button:is(:hover, :focus-visible:not(.pointer-input *)) span { text-decoration: underline; }
 
 .notice {
   --pad: clamp(16px, 4vw, 32px);
