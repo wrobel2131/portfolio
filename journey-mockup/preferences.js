@@ -87,6 +87,7 @@ const portfolioPreferences = (() => {
     'Status': 'Status',
     'In progress': 'W trakcie',
     'Online shop': 'Sklep internetowy',
+    'Mobile app': 'Aplikacja',
     'Visit the site': 'Otwórz stronę',
     'An online shop with illustrated sticker sets for dog lovers, organized by breed.':
       'Sklep internetowy z zestawami ilustrowanych naklejek dla miłośników psów, uporządkowanymi według ras.',

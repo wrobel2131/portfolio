@@ -41,7 +41,6 @@
   display: block; width: 100%; height: clamp(85px, 20cqh, 206px);
   background: var(--surface); border: 1px solid var(--frame-ink); object-fit: contain;
 }
-.project-links .dogklejki img { max-width: 75%; left: 12.5%; }
 
 /* The side phones have space for their rotated corners even in the widget. */
 .case-phones, .case-phones.case-preview-image {

@@ -25,10 +25,12 @@ checkFile('sitemap.xml');
 JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 // Each portrait row fits three exhibits and the gallery defines three tiers.
 const gallery = html.match(/<nav class="[^"]*\bcase-items\b[^"]*"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
-const exhibits = [...gallery.matchAll(/href="#([\w-]+)"/g)];
+const exhibits = [...gallery.matchAll(/<a\b[^>]*href="#([\w-]+)"[^>]*>([\s\S]*?)<\/a>/g)];
 if (!exhibits.length || exhibits.length > 9) throw new Error('Review the museum layout for this project count');
-for (const [, slug] of exhibits) {
-  if (!gallery.includes(`src="projects/${slug}/`)) throw new Error('Missing museum artwork for ' + slug);
+for (const [, slug, content] of exhibits) {
+  const logo = content.match(/<img\b[^>]*>/)?.[0];
+  if (!logo?.includes(`src="projects/${slug}/`)) throw new Error('Missing museum artwork for ' + slug);
+  if (!logo.match(/\balt="([^"]*)"/)?.[1].trim()) throw new Error('Missing museum link name for ' + slug);
 }
 for (const [tag, path] of html.matchAll(/<(?:(?:script|img|video|source)\b[^>]*?\bsrc|link\b[^>]*?href)="([^"]+)"/g)) {
   if (tag.includes('rel="canonical"')) continue;
