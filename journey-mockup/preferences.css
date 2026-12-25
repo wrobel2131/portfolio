@@ -59,6 +59,8 @@ body {
 .fetch-hint { color: var(--ink); background: var(--surface); border-color: var(--line); }
 .fetch-hint::after { border-color: var(--line); }
 .pixel-cursor { color: var(--ink); }
+/* The active language chip uses the same colour as the cursor ring. */
+.site-settings:hover ~ .pixel-cursor.interactive::before { box-shadow: 0 0 0 1px var(--surface); }
 .fetch-ball::after { outline: 1px solid var(--surface); }
 :root[data-theme='dark'] :is(.hotspot-art, .fetch-player, .fetch-dog) {
   filter: drop-shadow(0 1px 0 #ffffff2d);
