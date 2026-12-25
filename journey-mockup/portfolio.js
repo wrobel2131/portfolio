@@ -127,7 +127,7 @@ showHashSection({ instant: true });
 portfolioPreferences.enterPortfolio();
 
 const notice = document.getElementById('notice');
-const privacyButton = home.querySelector('.signature button');
+const privacyButton = document.querySelector('.signature button');
 privacyButton.addEventListener('click', () => {
   // Safari doesn't focus tapped buttons. Give the dialog a return target.
   privacyButton.focus({ preventScroll: true });

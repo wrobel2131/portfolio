@@ -8,7 +8,7 @@
 .about-content { display: grid; gap: clamp(35px, 6vw, 84px); }
 .about-overview {
   /* Reserve the sticky bar, article padding and title space above the photo. */
-  --portrait-height: clamp(105px, calc(100dvh - var(--about-header-height) - clamp(22px, 5vw, 58px) - 104px), 540px);
+  --portrait-height: clamp(105px, calc(var(--panel-height) - var(--about-header-height) - clamp(22px, 5vw, 58px) - 104px), 540px);
   --portrait-width: calc(var(--portrait-height) * .75);
   display: grid;
   grid-template-columns: minmax(0, min(43%, max(245px, var(--portrait-width)))) minmax(0, 1fr);

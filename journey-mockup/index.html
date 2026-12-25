@@ -38,7 +38,7 @@
   button:focus-visible { outline: 3px solid #6a36c4; outline-offset: 4px }
   :focus-visible { outline-color: #6a36c4 }
   [hidden] { display: none !important }
-  .viewport { height: 100vh; height: 100dvh; overflow: hidden }
+  .viewport { height: var(--panel-height); overflow: hidden }
   .track { height: 100% }
   .panel { min-width: 0; height: 100% }
   h1, h2, p { margin-top: 0 }
@@ -146,13 +146,13 @@
           <span data-copy="Email LinkedIn GitHub Instagram">Email LinkedIn GitHub Instagram</span>
         </section>
       </div>
-      <footer class="signature">
-        <span>© 2026 Dawid Wróbel</span>
-        <button type="button" aria-haspopup="dialog" aria-controls="notice" aria-label="Privacy" data-copy-label="Privacy"><span data-copy="Privacy">Privacy</span></button>
-      </footer>
     </section>
   </div></div>
 </main>
+<footer class="signature">
+  <span>© 2026 Dawid Wróbel</span>
+  <button type="button" aria-haspopup="dialog" aria-controls="notice" aria-label="Privacy" data-copy-label="Privacy"><span data-copy="Privacy">Privacy</span></button>
+</footer>
 <dialog class="notice" id="notice" aria-labelledby="notice-title" closedby="any">
   <header>
     <h2 id="notice-title" data-copy="Privacy policy">Privacy policy</h2>

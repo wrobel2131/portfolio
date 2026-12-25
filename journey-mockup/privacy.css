@@ -1,46 +1,53 @@
-.home .signature {
-  position: absolute;
-  bottom: max(env(safe-area-inset-bottom), clamp(0px, 4cqh - 12px, 32px));
-  inset-inline: 8.5%;
-  z-index: 5;
+/* The camera and all scrollable panels end above the stationary footer. */
+:root {
+  --screen-height: 100vh;
+  --signature-row: clamp(40px, 5.5vh, 52px);
+  --signature-height: calc(var(--signature-row) + env(safe-area-inset-bottom, 0px));
+  --panel-height: calc(var(--screen-height) - var(--signature-height));
+}
+@supports (height: 100dvh) {
+  :root { --screen-height: 100dvh; }
+}
+@media (max-height: 380px), (orientation: landscape) and (max-height: 480px) {
+  :root { --signature-row: 30px; }
+}
+.entry-loader { bottom: var(--signature-height); }
+.signature {
+  position: fixed;
+  inset: auto 0 0;
+  height: var(--signature-height);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--edge);
   display: flex;
   gap: 8px;
   align-items: center;
   justify-content: center;
-  font: 600 clamp(12px, 1cqw, 14px)/1.4 var(--mono);
+  font: 600 clamp(12px, 1vw, 14px)/1.4 var(--mono);
   color: var(--subtle);
-  pointer-events: none;
+}
+/* Separate moving text from the footer on long pages. */
+body:has(:is(.project-case, .about-panel):not([inert])) .signature {
+  border-top: 1px solid var(--line);
 }
 .signature button {
-  pointer-events: auto;
   border: 0;
-  min-height: 36px;
-  background: var(--paper);
+  height: 100%;
+  background: transparent;
   padding: 0 4px;
   text-underline-offset: .26em;
 }
+.signature button:focus-visible { outline-offset: -2px; }
 .signature button::before { content: '[ '; }
 .signature button::after { content: ' ]'; }
 .signature button:is(:hover, :focus-visible) { color: var(--ink); }
 .signature button:is(:hover, :focus-visible) span { text-decoration: underline; }
-/* Leave room for the museum preview beneath the project link on squarer displays. */
-@media (orientation: landscape) and (max-aspect-ratio: 4/3) and (min-width: 721px) {
-  .home .signature { justify-content: flex-end; }
-}
-@media (orientation: portrait), (max-width: 720px) and (max-aspect-ratio: 11/10) {
-  .home .signature { inset-inline: 12px; }
-}
-@media (max-height: 380px), (orientation: landscape) and (max-height: 480px) {
-  .home .signature { inset-inline: 8px; bottom: 0; gap: 4px; font-size: 11px; }
-  .signature button { min-height: 26px; }
-}
 
 .notice {
   --pad: clamp(16px, 4vw, 32px);
   width: min(590px, 100% - 24px);
   max-width: none;
-  max-height: calc(100vh - 32px);
-  max-height: calc(100dvh - 32px);
+  bottom: var(--signature-height);
+  max-height: calc(var(--panel-height) - 32px);
   padding: 0;
   color: var(--ink);
   background: var(--paper);

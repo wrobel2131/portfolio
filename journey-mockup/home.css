@@ -84,6 +84,10 @@
     min-height: clamp(42px, 6cqh, 54px);
   }
 }
+@media (max-height: 440px) and (max-aspect-ratio: 11/10) {
+  .home .hero h1 { font-size: 8.5cqh; }
+  .home-links { --figure: 17cqh; --letter: 9cqh; --center: 59%; }
+}
 @media (orientation: landscape) and (max-height: 450px) {
   .home .introduction { left: 7%; }
   .hero p { margin-top: 10px; }
@@ -221,7 +225,7 @@
   isolation: isolate;
   flex: 1;
   width: 100%;
-  min-height: max(395px, min(41vw, 580px));
+  min-height: max(380px, min(41vw, 580px));
 }
 .contact-panel .personal-article > h2 {
   font-size: clamp(38px, 8.5cqw, 108px);
@@ -347,7 +351,7 @@
   .contact-links { --height: clamp(62px, min(19cqw, 16cqh), 105px); }
 }
 @media (orientation: landscape) and (max-height: 580px) {
-  .contact-panel .personal-article { min-height: 245px; padding-block: 12px; }
+  .contact-panel .personal-article { min-height: 230px; padding-block: 12px; }
   .contact-panel .personal-article > h2 { font-size: min(7cqw, 12dvh); }
   .contact-links { --height: min(10cqw, 21cqh); }
 }
