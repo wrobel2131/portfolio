@@ -40,7 +40,7 @@
   box-shadow: 2px 2px var(--line);
   text-decoration: none;
 }
-.open-library:is(:hover, :focus-visible) {
+.open-library:is(:hover, :focus-visible:not(.pointer-input *)) {
   border-color: var(--ink);
   box-shadow: 2px 2px var(--ink);
 }
@@ -110,7 +110,7 @@
   position: relative; z-index: 1; white-space: nowrap; color: #243024;
   font: 600 clamp(11px, 1.35cqw, 19px)/1.2 var(--mono); text-shadow: 0 1px #eff0e5;
 }
-.hotspot:hover strong, .hotspot:focus-visible strong { text-decoration: underline; text-underline-offset: .27em; }
+.hotspot:hover strong, .hotspot:focus-visible:not(.pointer-input *) strong { text-decoration: underline; text-underline-offset: .27em; }
 .hotspot-art {
   position: relative; display: grid; place-items: center;
   width: clamp(48px, min(13cqw, 18cqh), 175px);
@@ -125,7 +125,7 @@
   background: #2f3a292c; filter: blur(3px); border-radius: 50%; z-index: -1;
 }
 @media (hover: hover) { .hotspot:hover .hotspot-art { transform: translateY(-9px) scale(1.065); } }
-.hotspot:focus-visible .hotspot-art { transform: translateY(-9px) scale(1.065); }
+.hotspot:focus-visible:not(.pointer-input *) .hotspot-art { transform: translateY(-9px) scale(1.065); }
 .hotspot.dragging { cursor: grabbing; z-index: 5; }
 .hotspot.dragging .hotspot-art { transform: translateY(-5px) scale(1.045); }
 
@@ -186,7 +186,7 @@
   .hotspot-art { width: min(19cqw, 16cqh); height: min(16cqw, 12cqh); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hotspot:hover .hotspot-art, .hotspot:focus-visible .hotspot-art { transform: none; }
+  .hotspot:hover .hotspot-art, .hotspot:focus-visible:not(.pointer-input *) .hotspot-art { transform: none; }
 }
 .hotspot-art img, .hotspot-art canvas { object-position: center bottom; }
 .hotspot-art::before { bottom: -3px; }
@@ -198,8 +198,8 @@
   transform: translateX(-50%); image-rendering: pixelated;
   background: url("widgets/david-salute.png") 0 0 / 300% 100% no-repeat;
 }
-.david:not(.dragging):is(:hover, :focus-visible) .david-idle { visibility: hidden; }
-.david:not(.dragging):is(:hover, :focus-visible) .david-greeting {
+.david:not(.dragging):is(:hover, :focus-visible:not(.pointer-input *)) .david-idle { visibility: hidden; }
+.david:not(.dragging):is(:hover, :focus-visible:not(.pointer-input *)) .david-greeting {
   display: block; animation: greeting-salute .95s step-end;
 }
 @keyframes greeting-salute {
@@ -213,7 +213,7 @@
   .portrait-preview img { height: min(22cqh, 168px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .david:not(.dragging):is(:hover, :focus-visible) .david-greeting { animation: none; }
+  .david:not(.dragging):is(:hover, :focus-visible:not(.pointer-input *)) .david-greeting { animation: none; }
 }
 .hotspot-art img, .hotspot-art canvas { position: absolute; inset: 0; }
 

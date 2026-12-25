@@ -30,7 +30,7 @@
   clip-path: polygon(0 5px,5px 5px,5px 0,calc(100% - 5px) 0,calc(100% - 5px) 5px,100% 5px,100% calc(100% - 5px),calc(100% - 5px) calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,5px calc(100% - 5px),0 calc(100% - 5px));
 }
 .case-links a:first-child { background: var(--ink); color: var(--surface); }
-.case-links a:focus-visible { clip-path: none; outline: 3px solid var(--ink); }
+.case-links a:focus-visible:not(.pointer-input *) { clip-path: none; outline: 3px solid var(--ink); }
 .case-links a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .case-links a::after { content: ' ↗'; }
 .case-media, .case-photo, .case-mobile-gallery figure { margin: 0; min-width: 0; }
@@ -82,7 +82,7 @@
 .case-toc-desktop .case-subtopic:not(.is-open) { display: none; }
 .case-toc .case-subtopic button { font-size: .75rem; padding: 7px 0 7px 32px; font-weight: 400; }
 .case-toc .case-subtopic button[aria-current]::before { left: 13px; transform: scale(.75); }
-.case-toc button:focus-visible { outline-offset: -2px; }
+.case-toc button:focus-visible:not(.pointer-input *) { outline-offset: -2px; }
 .case-chapter { margin-top: var(--chapter-gap); }
 .case-chapter:last-child { min-height: calc(var(--panel-height) - 72px); }
 .case-chapter h3 { margin: 0 0 clamp(28px, 3.5vw, 42px); font-size: clamp(32px, 4vw, 52px); letter-spacing: -.06em; line-height: 1.12; }

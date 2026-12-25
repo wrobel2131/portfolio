@@ -319,7 +319,7 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
     }
     const previewButton = object.matches('button[data-widget][aria-describedby]');
     if (object.matches('a') || previewButton) object.addEventListener('focus', () => {
-      if (object.matches(':focus-visible')) showCenteredPreview();
+      if (object.matches(keyboardFocus)) showCenteredPreview();
     });
     object.addEventListener('blur', () => {
       if (!drag && hoverTarget === object) hidePreview();

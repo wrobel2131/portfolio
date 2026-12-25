@@ -23,6 +23,19 @@ panels.forEach((panel, index) => {
   panel.style.top = (y * 100) + '%';
 });
 
+// WebKit can match :focus-visible after a click moves focus to a heading or dialog.
+// Capture input before controls transfer focus, including when Escape restores it.
+const keyboardFocus = ':focus-visible:not(.pointer-input *)';
+window.addEventListener('pointerdown', () => {
+  document.documentElement.classList.add('pointer-input');
+}, true);
+window.addEventListener('keydown', event => {
+  if (event.key.startsWith('Arrow') ||
+      ['Tab', 'Enter', ' ', 'Escape', 'Home', 'End', 'PageUp', 'PageDown'].includes(event.key)) {
+    document.documentElement.classList.remove('pointer-input');
+  }
+}, true);
+
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const activateSectionScroll = createSectionScroll(reducedMotion);
 installPixelCursor(reducedMotion);
