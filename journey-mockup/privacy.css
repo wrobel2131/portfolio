@@ -1,0 +1,106 @@
+:root {
+  --screen-height: 100vh;
+  --signature-row: clamp(40px, 5.5vh, 52px);
+  --signature-height: calc(var(--signature-row) + env(safe-area-inset-bottom, 0px));
+  --panel-height: calc(var(--screen-height) - var(--signature-height));
+}
+@supports (height: 100dvh) {
+  :root { --screen-height: 100dvh; }
+}
+@media (max-height: 380px), (orientation: landscape) and (max-height: 480px) {
+  :root { --signature-row: 30px; }
+}
+/* Scroll through the whole screen. Only the end of the page needs clearance. */
+.panel.project {
+  height: 100%;
+  padding-bottom: var(--signature-height);
+  scroll-padding-block: 4rem var(--signature-height);
+}
+.entry-loader { bottom: var(--signature-height); }
+.signature {
+  position: fixed;
+  inset: auto 0 0;
+  height: var(--signature-height);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  display: grid;
+  place-items: center;
+  font: 600 clamp(12px, 1vw, 14px)/1.4 var(--mono);
+  color: var(--ink);
+}
+/* Let the article scroll through the empty space on either side of the label. */
+body:has(.project:not(.bookcase-panel, [inert])) .signature { pointer-events: none; }
+.signature-label {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: min(34px, var(--signature-row) - 5px);
+  padding-inline: 10px 6px;
+  /* The fixed label follows the theme, independent of the moving panels. */
+  background: color-mix(in srgb, var(--paper) 62%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  box-shadow: 2px 2px var(--bar-line);
+}
+.signature button {
+  border: 0;
+  /* Keep the tap target as tall as the footer, including on short screens. */
+  height: var(--signature-row);
+  background: transparent;
+  padding: 0 4px;
+  text-underline-offset: .26em;
+}
+.signature button:focus-visible { outline-offset: -2px; }
+.signature button::before { content: '[ '; }
+.signature button::after { content: ' ]'; }
+.signature button:is(:hover, :focus-visible) span { text-decoration: underline; }
+
+.notice {
+  --pad: clamp(16px, 4vw, 32px);
+  width: min(590px, 100% - 24px);
+  max-width: none;
+  bottom: var(--signature-height);
+  max-height: calc(var(--panel-height) - 32px);
+  padding: 0;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--pixel-shadow);
+  font: 400 14px/1.55 var(--mono);
+}
+.notice[open] { display: flex; flex-direction: column; }
+.notice::backdrop { background: rgb(10 10 10 / 48%); }
+.notice header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px var(--pad);
+  border-bottom: 1px solid var(--line);
+}
+.notice h2, .notice h3, .notice p { margin: 0; }
+.notice h2 { font-size: clamp(19px, 4.7vw, 28px); letter-spacing: -.065em; line-height: 1.1; }
+.notice button {
+  font: 600 12px/1 var(--mono);
+  min-height: 36px;
+  white-space: nowrap;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 2px 2px var(--line);
+}
+.notice button:hover { border-color: var(--ink); box-shadow: 2px 2px var(--ink); }
+.notice-body {
+  padding: 22px var(--pad) var(--pad);
+  overflow-y: auto;
+  outline-offset: -4px;
+  overscroll-behavior: contain;
+  color: var(--subtle);
+  overflow-wrap: anywhere;
+}
+.notice :is(.notice-lead, h3, a) { color: var(--ink); }
+.notice .notice-lead { font-weight: 600; }
+.notice section { margin-top: 18px; }
+.notice h3 { font-size: 1em; margin-bottom: 3px; }
+.notice p + p { margin-top: 8px; }
+.notice a { text-underline-offset: .2em; }
+[data-theme="dark"] :is(.signature button, .notice *):focus-visible { outline-color: #bf9bff; }

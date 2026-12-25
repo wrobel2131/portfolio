@@ -30,7 +30,6 @@
 }
 .home > * { width: auto; margin: 0; max-width: none }
 .project { background: var(--project-paper, #f8f6ec) }
-.project-bar { background-color: var(--project-paper, #f8f6ec) }
 .personal-article > h2 { font-size: clamp(52px, 12vw, 148px); line-height: 1; letter-spacing: -.085em; margin: .15em 0 .45em }
 .about-panel { --project-paper: #e6ebdf }
 .contact-panel { --project-paper: #f5e8d7 }

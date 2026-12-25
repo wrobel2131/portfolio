@@ -41,8 +41,7 @@
   height: 100%;
   top: 0;
   --frieze: clamp(32px, min(16cqw, 11cqh), 112px);
-  --clearance: env(safe-area-inset-bottom, 0px);
-  --room: calc(100% - var(--frieze) - var(--clearance));
+  --room: calc(100% - var(--frieze));
   --wall-height: calc(.48 * var(--room));
   --horizon: calc(var(--frieze) + var(--wall-height));
   --mark-height: clamp(38px, min(11cqw, 14dvh), 135px);
@@ -66,7 +65,7 @@
 .book-scene .case-items,
 .museum-lights, .museum-plinths {
   position: absolute;
-  inset: var(--frieze) 0 var(--clearance);
+  inset: var(--frieze) 0 0;
 }
 .book-scene .case-items .hotspot {
   padding: 0;
@@ -109,12 +108,13 @@
   body:has(.museum-pan) .site-settings { transition: translate 220ms ease-out; }
 }
 
+:root { --museum-capital: #f8eaca; }
+:root[data-theme=dark] { --museum-capital: #37384e; }
 .book-scene .cabinet,
 .bookcase-panel .project-bar {
   --unit: clamp(1px, min(.22cqw, .35cqh), 3px);
   --outline: #63544a;
   --wall: #f0dfc1;
-  --capital: #f8eaca;
   --stone: #d3b994;
   --tile: #eee1cd;
   --slab: #d5c9b9;
@@ -123,7 +123,7 @@
   --inlay: #bf873c;
   --groove: #b19d83;
   --side: #a5896d;
-  --cornice: linear-gradient(90deg, var(--stone), var(--capital) 18% 82%, var(--stone));
+  --cornice: linear-gradient(90deg, var(--stone), var(--museum-capital) 18% 82%, var(--stone));
 }
 .book-scene .cabinet {
   --depth: min(2.45cqh, 1.8cqw, 23px);
@@ -142,7 +142,6 @@
 [data-theme=dark] .bookcase-panel .project-bar {
   --outline: #121526;
   --wall: #292f4b;
-  --capital: #37384e;
   --stone: #505574;
   --tile: #303752;
   --slab: #212740;
@@ -165,7 +164,6 @@
    moulding at the edges, outside the two rows of lettering. */
 .bookcase-panel .project-bar {
   color: var(--ink);
-  border-bottom-color: transparent;
   background:
     var(--cornice) center top / 84% 100% no-repeat,
     linear-gradient(90deg, var(--wall), var(--stone) 8% 92%, var(--wall));
@@ -202,7 +200,6 @@
   outline-offset: -3px;
 }
 .bookcase-panel .museum-wing { box-shadow: none; }
-body:has(.bookcase-panel:not([inert]))::before { background: transparent; }
 .bookcase-panel .book-scene .cabinet h2 {
   border-top: 0;
   box-shadow: inset 0 calc(-2 * var(--unit)) var(--shade);
@@ -312,10 +309,13 @@ body:has(.bookcase-panel:not([inert]))::before { background: transparent; }
 
 /* Keep the projected floor flat in both the moving room and its scaled preview.
    A rotated 3D layer can cover the foreground during WebKit compositing. */
+.bookcase-panel .museum-floor { --extension: var(--signature-height); }
 .museum-floor {
-  position: absolute; inset: var(--horizon) 0 0;
+  /* Project the floor under the signature without moving the walls or rail. */
+  --corner: calc((100% - var(--extension, 0px)) * .25);
+  position: absolute; inset: var(--horizon) 0 calc(-1 * var(--extension, 0px));
   overflow: clip;
-  clip-path: polygon(8% 0,92% 0,100% 25%,100% 100%,0 100%,0 25%);
+  clip-path: polygon(8% 0,92% 0,100% var(--corner),100% 100%,0 100%,0 var(--corner));
   border-bottom: calc(3 * var(--unit)) solid var(--outline);
   background: var(--slab);
 }
@@ -385,7 +385,7 @@ body:has(.bookcase-panel:not([inert]))::before { background: transparent; }
     var(--rim) 13% 15%, var(--stone) 15% 20%);
 }
 .museum-cap, .museum-foot {
-  background: var(--capital);
+  background: var(--museum-capital);
   box-shadow: inset 0 var(--unit) var(--rim), inset 0 calc(-1 * var(--unit)) var(--groove),
     0 calc(2 * var(--unit)) #24172833;
 }
@@ -421,7 +421,7 @@ body:has(.bookcase-panel:not([inert]))::before { background: transparent; }
 
 /* Brass posts and stepped velvet swags in the foreground. */
 .museum-barrier {
-  position: absolute; inset: auto 4% calc(var(--clearance) + .02 * var(--room));
+  position: absolute; inset: auto 4% calc(.02 * var(--room));
   display: flex; height: var(--rail);
   filter: drop-shadow(0 calc(2 * var(--unit)) #18112040);
 }

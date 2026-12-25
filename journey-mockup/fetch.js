@@ -185,7 +185,7 @@ function initializeFetch(panel) {
       left: Math.max(0, screen.left - world.left) + radius,
       right: Math.min(yard.clientWidth, screen.right - world.left) - radius,
       top: Math.max(0, header.bottom - world.top) + radius,
-      bottom: Math.min(yard.clientHeight, screen.bottom - world.top) - radius,
+      bottom: Math.min(yard.clientHeight, screen.top + panelContentHeight(panel) - world.top) - radius,
     };
   }
 
@@ -299,9 +299,10 @@ function initializeFetch(panel) {
   function followPointer() {
     if (!pointer) return;
     const bounds = panel.getBoundingClientRect();
+    const bottom = bounds.top + panelContentHeight(panel);
     const edge = 55;
     const distance = pointer.y < bounds.top + edge ? pointer.y - bounds.top - edge
-      : pointer.y > bounds.bottom - edge ? pointer.y - bounds.bottom + edge : 0;
+      : pointer.y > bottom - edge ? pointer.y - bottom + edge : 0;
     if (distance) panel.scrollTop += Math.sign(distance) * Math.min(18, Math.abs(distance) * .28);
     aimAt(pointFromClient(pointer.x, pointer.y));
     requestAnimationFrame(followPointer);

@@ -1,3 +1,5 @@
+.home { --home-bar-height: 55px; }
+.home .project-bar { height: var(--home-bar-height); border: 0; }
 .home .introduction {
   position: absolute;
   left: 8.5%;
@@ -65,7 +67,7 @@
 }
 @media (orientation: portrait), (max-width: 720px) and (max-aspect-ratio: 11/10) {
   .home .introduction { display: contents; }
-  .home .hero { position: absolute; top: max(12%, 52px); left: 9%; width: 82%; }
+  .home .hero { position: absolute; top: max(12%, var(--home-bar-height)); left: 9%; width: 82%; }
   .home .hero h1 { font-size: min(16.4cqw, 11.6cqh, 148px); }
   .hero p { margin-top: 1.7cqh; font-size: clamp(13px, 3.7cqw, 24px); }
   .home-links {
@@ -84,8 +86,13 @@
     min-height: clamp(42px, 6cqh, 54px);
   }
 }
+@media (max-height: 440px) and (max-aspect-ratio: 11/10) {
+  .home .hero h1 { font-size: 8.5cqh; }
+  .home-links { --figure: 17cqh; --letter: 9cqh; --center: 59%; }
+}
 @media (orientation: landscape) and (max-height: 450px) {
-  .home .introduction { left: 7%; }
+  /* Make room for the bar as the height available for the greeting shrinks. */
+  .home .introduction { left: 7%; top: clamp(0px, 320px - 100cqh, var(--home-bar-height)); }
   .hero p { margin-top: 10px; }
   .open-library { min-height: 34px; margin-top: 18px; }
 }
@@ -221,7 +228,7 @@
   isolation: isolate;
   flex: 1;
   width: 100%;
-  min-height: max(395px, min(41vw, 580px));
+  min-height: max(380px, min(41vw, 580px));
 }
 .contact-panel .personal-article > h2 {
   font-size: clamp(38px, 8.5cqw, 108px);
@@ -347,7 +354,7 @@
   .contact-links { --height: clamp(62px, min(19cqw, 16cqh), 105px); }
 }
 @media (orientation: landscape) and (max-height: 580px) {
-  .contact-panel .personal-article { min-height: 245px; padding-block: 12px; }
+  .contact-panel .personal-article { min-height: 230px; padding-block: 12px; }
   .contact-panel .personal-article > h2 { font-size: min(7cqw, 12dvh); }
   .contact-links { --height: min(10cqw, 21cqh); }
 }

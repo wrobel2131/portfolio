@@ -133,6 +133,11 @@ function previewOffset(point, midX, midY) {
   };
 }
 
+// Content can scroll under the signature, but previews and drag targets should stay clear.
+function panelContentHeight(panel) {
+  return panel.clientHeight - parseFloat(getComputedStyle(panel).paddingBottom);
+}
+
 function installWidgetField(fieldElement, previews, reducedMotion, heading) {
   const panel = fieldElement.closest('.panel');
   const toolbar = panel.querySelector(':scope > .project-bar');
@@ -148,7 +153,7 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
     return {
       left: bounds.left, right: bounds.left + panel.clientWidth,
       top: toolbar ? toolbar.getBoundingClientRect().bottom : bounds.top,
-      bottom: bounds.top + panel.clientHeight,
+      bottom: bounds.top + panelContentHeight(panel),
     };
   }
 

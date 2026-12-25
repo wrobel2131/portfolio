@@ -23,6 +23,31 @@ const portfolioPreferences = (() => {
     'Meet Dawid': 'Poznaj Dawida',
     'Get in touch': 'Skontaktuj się',
     'Email LinkedIn GitHub Instagram': 'E-mail LinkedIn GitHub Instagram',
+    'Privacy': 'Prywatność',
+    'Privacy policy': 'Polityka prywatności',
+    'Close': 'Zamknij',
+    'This site uses no analytics scripts or advertising cookies.': 'Na stronie nie ma skryptów analitycznych ani reklamowych plików cookie.',
+    'I’m Dawid Wróbel, the data controller. You can reach me at': 'Administratorem danych jest Dawid Wróbel. Napisz do mnie na',
+    'Your settings': 'Twoje ustawienia',
+    'When you switch language or theme, your browser saves that choice on your device for this tab’s session. The settings stay on your device.':
+      'Gdy zmienisz język lub motyw, przeglądarka zapamięta Twój wybór na czas sesji tej karty. Ustawienia zostają na Twoim urządzeniu.',
+    'Hosting': 'Hosting',
+    'Cloudflare uses your IP address and technical request data to deliver and protect the site. Retention depends on the type of data, its purpose and legal requirements.':
+      'Cloudflare potrzebuje Twojego adresu IP i danych technicznych żądania, aby wyświetlić stronę i chronić ją przed nadużyciami. Okres przechowywania zależy od rodzaju danych, celu ich użycia i wymogów prawa.',
+    'Email and links': 'E-mail i linki',
+    'Emailing me is optional. I use Gmail to reply and keep your address and message until I’ve resolved your enquiry. External sites have their own privacy policies.':
+      'Kontakt jest dobrowolny. Jeśli do mnie napiszesz, odpowiem przez Gmail. Twój adres i wiadomość przechowuję do zakończenia sprawy, której dotyczy zapytanie. Zewnętrzne serwisy mają własne zasady prywatności.',
+    'Legal basis and data transfers': 'Podstawa prawna i przekazywanie danych',
+    'My legitimate interests are running a secure portfolio and responding to enquiries (Article 6(1)(f) GDPR).':
+      'Moje prawnie uzasadnione interesy to bezpieczne prowadzenie portfolio i odpowiadanie na zapytania (art. 6 ust. 1 lit. f RODO).',
+    'Providers may process data outside the EEA, including in the US. Safeguards include adequacy decisions or standard contractual clauses. For details, see':
+      'Dostawcy mogą przetwarzać dane poza EOG, m.in. w USA. Korzystają z decyzji o odpowiednim stopniu ochrony lub standardowych klauzul umownych. Szczegóły znajdziesz w dokumentach',
+    'and': 'i',
+    'Your rights': 'Twoje prawa',
+    'You can request access, correction, erasure or restriction of processing by email. You can also lodge a complaint with a supervisory authority, such as the President of the Polish Data Protection Office (UODO).':
+      'Możesz napisać do mnie w sprawie dostępu do danych, ich sprostowania, usunięcia lub ograniczenia przetwarzania. Możesz też złożyć skargę do organu nadzorczego, w Polsce do Prezesa UODO.',
+    'You can object to processing based on legitimate interests on grounds relating to your particular situation.':
+      'Ze względu na swoją szczególną sytuację możesz wnieść sprzeciw wobec przetwarzania danych opartego na prawnie uzasadnionym interesie.',
     '← Home': '← Strona główna',
     'Contact ↗': 'Kontakt ↗',
     'About me ↗': 'O mnie ↗',
@@ -148,7 +173,7 @@ const portfolioPreferences = (() => {
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
 
   function store(key, value) {
-    try { localStorage.setItem('david-portfolio-' + key, value); }
+    try { sessionStorage.setItem('david-portfolio-' + key, value); }
     catch { /* The preference still works for the open page. */ }
   }
 

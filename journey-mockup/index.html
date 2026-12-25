@@ -38,14 +38,14 @@
   button:focus-visible { outline: 3px solid #6a36c4; outline-offset: 4px }
   :focus-visible { outline-color: #6a36c4 }
   [hidden] { display: none !important }
-  .viewport { height: 100vh; height: 100dvh; overflow: hidden }
+  .viewport { height: var(--screen-height); overflow: hidden }
   .track { height: 100% }
-  .panel { min-width: 0; height: 100% }
+  .panel { min-width: 0; height: var(--panel-height) }
   h1, h2, p { margin-top: 0 }
   h1 span { display: block }
   .project { overflow-y: auto; overscroll-behavior: contain; background: #f8f6ec; scrollbar-color: #919183 #f8f6ec }
   .project-bar {
-    position: sticky; top: 0; z-index: 1; background: #f8f6ec; border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 1; border-bottom: 1px solid transparent;
     display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px max(16px, calc((100% - 1120px) / 2));
   }
   .project-bar button { padding: 8px 11px; background: transparent; border: 1px solid transparent; font: 700 11px/1.2 var(--mono); min-height: 38px }
@@ -65,6 +65,7 @@
 <link rel="stylesheet" href="project-cases.css">
 <link rel="stylesheet" href="preferences.css">
 <link rel="stylesheet" href="museum.css">
+<link rel="stylesheet" href="privacy.css">
 <script defer src="preferences.js"></script>
 <script defer src="dogklejki-case.js"></script>
 <script defer src="spoove-case.js"></script>
@@ -92,7 +93,7 @@
 <script>
   // Set the palette and localized loading text before the deferred scripts run.
   function readPreference(key) {
-    try { return localStorage.getItem('david-portfolio-' + key); }
+    try { return sessionStorage.getItem('david-portfolio-' + key); }
     catch { return null; }
   }
   const initialTheme = readPreference('theme');
@@ -115,9 +116,10 @@
     <span aria-hidden="true" class="theme-light">☀</span><span aria-hidden="true" class="theme-dark">☾</span>
   </button>
 </div>
-<main class="viewport">
-  <div class="camera"><div class="track">
+<div class="viewport">
+  <main class="camera"><div class="track">
     <section class="panel home" aria-labelledby="home-title">
+      <div class="project-bar" aria-hidden="true"></div>
       <div class="introduction">
         <div class="hero">
           <h1 id="home-title" tabindex="-1" aria-label="Hi, I’m Dawid." data-copy-label="Hi, I’m Dawid.">
@@ -146,8 +148,50 @@
         </section>
       </div>
     </section>
-  </div></div>
-</main>
+  </div></main>
+  <footer class="signature">
+    <div class="signature-label">
+      <span>© 2026 Dawid Wróbel</span>
+      <button type="button" aria-haspopup="dialog" aria-controls="notice" aria-label="Privacy" data-copy-label="Privacy"><span data-copy="Privacy">Privacy</span></button>
+    </div>
+  </footer>
+</div>
+<dialog class="notice" id="notice" aria-labelledby="notice-title" closedby="any">
+  <header>
+    <h2 id="notice-title" data-copy="Privacy policy">Privacy policy</h2>
+    <form method="dialog">
+      <button autofocus><span data-copy="Close">Close</span> <span aria-hidden="true">×</span></button>
+    </form>
+  </header>
+  <div class="notice-body" tabindex="0" role="region" aria-labelledby="notice-title">
+    <p class="notice-lead" data-copy="This site uses no analytics scripts or advertising cookies.">This site uses no analytics scripts or advertising cookies.</p>
+    <p><span data-copy="I’m Dawid Wróbel, the data controller. You can reach me at">I’m Dawid Wróbel, the data controller. You can reach me at</span> <a href="mailto:dawid.wrobel2131@gmail.com">dawid.wrobel2131@gmail.com</a>.</p>
+    <section>
+      <h3 data-copy="Your settings">Your settings</h3>
+      <p data-copy="When you switch language or theme, your browser saves that choice on your device for this tab’s session. The settings stay on your device.">When you switch language or theme, your browser saves that choice on your device for this tab’s session. The settings stay on your device.</p>
+    </section>
+    <section>
+      <h3 data-copy="Hosting">Hosting</h3>
+      <p data-copy="Cloudflare uses your IP address and technical request data to deliver and protect the site. Retention depends on the type of data, its purpose and legal requirements.">Cloudflare uses your IP address and technical request data to deliver and protect the site. Retention depends on the type of data, its purpose and legal requirements.</p>
+    </section>
+    <section>
+      <h3 data-copy="Email and links">Email and links</h3>
+      <p data-copy="Emailing me is optional. I use Gmail to reply and keep your address and message until I’ve resolved your enquiry. External sites have their own privacy policies.">Emailing me is optional. I use Gmail to reply and keep your address and message until I’ve resolved your enquiry. External sites have their own privacy policies.</p>
+    </section>
+    <section>
+      <h3 data-copy="Legal basis and data transfers">Legal basis and data transfers</h3>
+      <p data-copy="My legitimate interests are running a secure portfolio and responding to enquiries (Article 6(1)(f) GDPR).">My legitimate interests are running a secure portfolio and responding to enquiries (Article 6(1)(f) GDPR).</p>
+      <p><span data-copy="Providers may process data outside the EEA, including in the US. Safeguards include adequacy decisions or standard contractual clauses. For details, see">Providers may process data outside the EEA, including in the US. Safeguards include adequacy decisions or standard contractual clauses. For details, see</span>
+        <a href="https://www.cloudflare.com/cloudflare-customer-dpa/" target="_blank" rel="noopener noreferrer">Cloudflare</a>
+        <span data-copy="and">and</span> <a href="https://policies.google.com/privacy/frameworks" target="_blank" rel="noopener noreferrer">Google</a>.</p>
+    </section>
+    <section>
+      <h3 data-copy="Your rights">Your rights</h3>
+      <p data-copy="You can request access, correction, erasure or restriction of processing by email. You can also lodge a complaint with a supervisory authority, such as the President of the Polish Data Protection Office (UODO).">You can request access, correction, erasure or restriction of processing by email. You can also lodge a complaint with a supervisory authority, such as the President of the Polish Data Protection Office (UODO).</p>
+      <p><strong><span data-copy="You can object to processing based on legitimate interests on grounds relating to your particular situation.">You can object to processing based on legitimate interests on grounds relating to your particular situation.</span></strong></p>
+    </section>
+  </div>
+</dialog>
 <template id="case-template">
   <section class="panel project project-case" inert>
     <div class="project-bar">
