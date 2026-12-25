@@ -191,9 +191,6 @@
   border-width: calc(2 * var(--unit));
   mask-image: linear-gradient(black, #0003 20% 75%, black);
 }
-body:has(.bookcase-panel:not([inert])) .signature-label {
-  background: var(--museum-capital);
-}
 .bookcase-panel .project-bar button {
   /* Two-line labels still fit the original 38px button on narrow phones. */
   padding-block: 4px;

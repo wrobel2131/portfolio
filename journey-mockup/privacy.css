@@ -36,7 +36,8 @@ body:has(.project:not(.bookcase-panel, [inert])) .signature { pointer-events: no
   gap: 8px;
   height: min(34px, var(--signature-row) - 5px);
   padding-inline: 10px 6px;
-  background: color-mix(in srgb, var(--edge) 62%, var(--surface));
+  /* The fixed label follows the theme, independent of the moving panels. */
+  background: color-mix(in srgb, var(--paper) 62%, var(--surface));
   border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
   box-shadow: 2px 2px var(--bar-line);
 }
