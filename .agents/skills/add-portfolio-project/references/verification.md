@@ -19,6 +19,7 @@ Wykonaj sprawdzenia dotyczące danego projektu i wspólnych elementów. Napraw z
 - W sklepie sprawdź wyśrodkowanie strzałek względem całych kroków i kolejność podświetleń na każdej szerokości. Sprzęt sprawdź myszą, dotykiem, klawiaturą i po zmianie szerokości.
 - Na stronie głównej, w Muzeum, Kontakcie i w sekcji sprzętu przeciągnij widżet do krawędzi widocznej strony, także poza obszar początkowej grupy. Sprawdź dostęp do nawigacji, podglądy oraz powrót z projektu do miejsca, z którego został otwarty.
 - Upuść kolejno widżety „O mnie” i „Kontakt” na środku przycisku „Zobacz wszystkie projekty”. Sprawdź na telefonie i komputerze, czy przycisk pozostaje widoczny i otwiera `#projects`.
+- Przy 320 × 480, 390 × 590 i 600 × 800 px sprawdź odstęp między narożnikami środkowej ikony a parapetami, także po najechaniu i przytrzymaniu ikony w miejscu.
 - Sprawdź podpisy podglądów w Muzeum przy 568 × 320 px. W Dogklejki przesuń sprzęt do prawej krawędzi, przewiń do początku projektu i zmniejsz szerokość okna z 1440 do 700 px. Po powrocie do sekcji sprzęt ma być widoczny bez poziomego przewijania.
 
 ## Z czystej kopii
