@@ -7,6 +7,8 @@
 /* The hall fills the canvas under the navigation. Its miniature on Home
    uses the same scene at the same layout dimensions before scaling. */
 .bookcase-panel {
+  height: 100%;
+  padding-bottom: var(--signature-height);
   display: flex;
   flex-direction: column;
   overflow: clip;
@@ -311,10 +313,13 @@ body:has(.bookcase-panel:not([inert]))::before { background: transparent; }
 
 /* Keep the projected floor flat in both the moving room and its scaled preview.
    A rotated 3D layer can cover the foreground during WebKit compositing. */
+.bookcase-panel .museum-floor { --extension: var(--signature-height); }
 .museum-floor {
-  position: absolute; inset: var(--horizon) 0 0;
+  /* Project the floor under the signature without moving the walls or rail. */
+  --corner: calc((100% - var(--extension, 0px)) * .25);
+  position: absolute; inset: var(--horizon) 0 calc(-1 * var(--extension, 0px));
   overflow: clip;
-  clip-path: polygon(8% 0,92% 0,100% 25%,100% 100%,0 100%,0 25%);
+  clip-path: polygon(8% 0,92% 0,100% var(--corner),100% 100%,0 100%,0 var(--corner));
   border-bottom: calc(3 * var(--unit)) solid var(--outline);
   background: var(--slab);
 }

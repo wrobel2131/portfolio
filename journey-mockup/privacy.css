@@ -1,4 +1,4 @@
-/* The camera and all scrollable panels end above the stationary footer. */
+/* Only the background extends behind the footer. Keep scrollable content above it. */
 :root {
   --screen-height: 100vh;
   --signature-row: clamp(40px, 5.5vh, 52px);
@@ -17,7 +17,7 @@
   inset: auto 0 0;
   height: var(--signature-height);
   padding-bottom: env(safe-area-inset-bottom, 0px);
-  background: var(--edge);
+  background: transparent;
   display: flex;
   gap: 8px;
   align-items: center;
@@ -25,10 +25,8 @@
   font: 600 clamp(12px, 1vw, 14px)/1.4 var(--mono);
   color: var(--subtle);
 }
-/* Separate moving text from the footer on long pages. */
-body:has(:is(.project-case, .about-panel):not([inert])) .signature {
-  border-top: 1px solid var(--line);
-}
+/* Keep the signature legible over both shades of the museum tiles. */
+body:has(.bookcase-panel:not([inert])) .signature { color: var(--ink); }
 .signature button {
   border: 0;
   height: 100%;
