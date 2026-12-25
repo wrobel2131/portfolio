@@ -1,5 +1,7 @@
 import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { transform } from 'esbuild';
 
 const source = new URL('../journey-mockup/', import.meta.url);
@@ -27,10 +29,21 @@ const bundle = `portfolio-${hash}.js`;
 html = html.replace('</head>', () =>
   `<style>${css.code}</style>\n<script defer src="${bundle}"></script>\n</head>`);
 
+// Only publish artwork used by the page. Case studies also construct
+// localized media paths at runtime, so keep each active project's media.
+const contents = [html, ...styles, ...scripts].join('\n');
+const sourcePath = fileURLToPath(source);
 rmSync(output, { recursive: true, force: true });
 cpSync(source, output, {
   recursive: true,
-  filter: path => !/\.(?:css|js|html)$/.test(path),
+  filter(path) {
+    const file = relative(sourcePath, path).replaceAll('\\', '/');
+    if (/(^|\/)\.|\.(css|js|html)$/.test(file)) return false;
+    const project = file.match(/^projects\/([^/]+)/);
+    if (project) return html.includes(`projects/${project[1]}/`);
+    if (/\.(png|svg|jpe?g|webp|gif|mp4|ico)$/i.test(file)) return contents.includes(file);
+    return true;
+  },
 });
 write('index.html', html);
 write(bundle, js.code);

@@ -14,6 +14,8 @@ W katalogu `deploy/` użyj Node.js 26 i wykonaj `npm ci --ignore-scripts`, a nas
 
 Uruchom `npm run preview`, aby obejrzeć lokalnie pliki przygotowane do publikacji. Po zmianach w źródłach uruchom ponownie `npm run build`. Skrypt łączy i minimalizuje style i skrypty w kolejności z HTML. Osadza style w dokumencie, a dla skryptu generuje nazwę zależną od treści i długi czas przechowywania w pamięci podręcznej. Plik źródłowy `journey-mockup/index.html` nadal można otworzyć bez serwera.
 
+Do `dist/` trafiają używane grafiki strony i pełne katalogi multimediów projektów z Muzeum. Ścieżki do grafik poza katalogiem `projects/` zapisuj w całości w HTML, CSS lub JS, także dla kolejnych klatek animacji. W układzie pionowym Muzeum mieści do dziewięciu projektów. Przed dodaniem dziesiątego rozszerz układ i jego kontrolę w `check.mjs`.
+
 ## Wydanie produkcyjne
 
 Po synchronizacji gałęzi main z GitHubem wybierz sprawdzony commit. Przykład pierwszego wydania z katalogu repozytorium poniżej. Wysłanie tagu uruchamia publikację.
