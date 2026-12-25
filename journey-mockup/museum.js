@@ -79,9 +79,8 @@ function createDirectory(seeAll) {
   const widgets = [...nav.querySelectorAll('.hotspot')];
   cards.append(...projects.map(projectPreview));
   scene.dataset.count = widgets.length;
-  const arrange = () => layoutMuseum(scene, widgets);
-  arrange();
-  new ResizeObserver(arrange).observe(scene);
+  // ResizeObserver also delivers the initial size before the first paint.
+  new ResizeObserver(() => layoutMuseum(scene, widgets)).observe(scene);
   directoryWidgets = installWidgetField(field, cards, reducedMotion, scene.querySelector('h2'));
   const miniature = document.createElement('section');
   miniature.className = 'hover-preview project-preview index-preview';

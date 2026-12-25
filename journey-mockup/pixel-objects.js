@@ -7,37 +7,19 @@ function pixelObject(id) {
   };
 }
 
+// Draw at the final size so neither email icon needs a canvas readback.
 const envelope = pixelObject('mail-art');
-envelope('#3a3230', 6, 7, 52, 35);
-envelope('#e9d8b7', 8, 9, 48, 31);
-envelope('#fff2d6', 9, 9, 46, 7);
-envelope('#ae8266', 9, 38, 46, 2);
+envelope('#3a3230', 0, 0, 52, 35);
+envelope('#e9d8b7', 2, 2, 48, 31);
+envelope('#fff2d6', 3, 2, 46, 7);
+envelope('#ae8266', 3, 31, 46, 2);
 for (let step = 0; step < 6; step++) {
-  envelope('#a37565', 9 + step * 4, 11 + step * 3, 5, 2);
-  envelope('#a37565', 50 - step * 4, 11 + step * 3, 5, 2);
+  envelope('#a37565', 3 + step * 4, 4 + step * 3, 5, 2);
+  envelope('#a37565', 44 - step * 4, 4 + step * 3, 5, 2);
 }
-envelope('#9b4c39', 26, 24, 12, 8);
-envelope('#b96049', 28, 22, 8, 12);
-envelope('#f29a70', 29, 24, 4, 2);
-
-for (const id of ['mail-art']) {
-  const canvas = document.getElementById(id);
-  const context = canvas.getContext('2d');
-  const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
-  let left = canvas.width, top = canvas.height, right = 0, bottom = 0;
-  for (let y = 0; y < canvas.height; y++) {
-    for (let x = 0; x < canvas.width; x++) {
-      if (!pixels.data[(y * canvas.width + x) * 4 + 3]) continue;
-      left = Math.min(left, x);
-      right = Math.max(right, x);
-      top = Math.min(top, y);
-      bottom = Math.max(bottom, y);
-    }
-  }
-  canvas.width = right - left + 1;
-  canvas.height = bottom - top + 1;
-  context.putImageData(pixels, -left, -top);
-}
+envelope('#9b4c39', 20, 17, 12, 8);
+envelope('#b96049', 22, 15, 8, 12);
+envelope('#f29a70', 23, 17, 4, 2);
 
 function paintContactSprites(field) {
   const mail = field.querySelector('[data-widget="email"] canvas');

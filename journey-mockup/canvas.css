@@ -34,7 +34,7 @@
 .about-panel { --project-paper: #e6ebdf }
 .contact-panel { --project-paper: #f5e8d7 }
 .pixel-cursor {
-  position: fixed; inset: 0 auto auto 0; z-index: 20;
+  position: fixed; inset: 0 auto auto 0; z-index: 26;
   width: 18px; height: 18px; border-radius: 50%;
   color: #252e23; pointer-events: none; opacity: 0;
   transition: opacity 130ms ease;
@@ -47,5 +47,5 @@
 .pixel-cursor.visible { opacity: .9; }
 .pixel-cursor.interactive::before { background: transparent; scale: 1.23; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .viewport.has-pixel-cursor, .viewport.has-pixel-cursor * { cursor: none !important; }
+  body.has-pixel-cursor, .has-pixel-cursor *, .has-pixel-cursor dialog::backdrop { cursor: none !important; }
 }

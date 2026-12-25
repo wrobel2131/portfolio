@@ -21,12 +21,13 @@ function createSectionScroll(reducedMotion) {
   return activate;
 }
 
-function installPixelCursor(viewport, reducedMotion) {
+function installPixelCursor(reducedMotion) {
+  const root = document.body;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const dot = document.createElement('span');
   dot.className = 'pixel-cursor';
   dot.setAttribute('aria-hidden', 'true');
-  document.body.append(dot);
+  root.append(dot);
   let frame = 0;
   let previousTime = 0;
   let x = 0;
@@ -40,7 +41,7 @@ function installPixelCursor(viewport, reducedMotion) {
     cancelAnimationFrame(frame);
     frame = 0;
     previousTime = 0;
-    viewport.classList.remove('has-pixel-cursor');
+    root.classList.remove('has-pixel-cursor');
     dot.classList.remove('visible', 'interactive');
   }
 
@@ -56,11 +57,14 @@ function installPixelCursor(viewport, reducedMotion) {
     else previousTime = 0;
   }
 
-  viewport.addEventListener('pointermove', event => {
+  function follow(event) {
     if (!finePointer.matches || reducedMotion.matches || event.pointerType !== 'mouse') {
       hide();
       return;
     }
+    // A modal lives in the browser's top layer, above any page z-index.
+    const layer = event.target.closest('dialog[open]') || root;
+    if (dot.parentElement !== layer) layer.append(dot);
     targetX = event.clientX;
     targetY = event.clientY;
     if (!visible) {
@@ -68,14 +72,19 @@ function installPixelCursor(viewport, reducedMotion) {
       y = targetY;
       dot.style.translate = (x - 9) + 'px ' + (y - 9) + 'px';
       visible = true;
-      viewport.classList.add('has-pixel-cursor');
+      root.classList.add('has-pixel-cursor');
       dot.classList.add('visible');
     }
-    dot.classList.toggle('interactive', Boolean(event.target.closest('button:not([disabled]), a')));
+    dot.classList.toggle('interactive', Boolean(event.target.closest('button:not([disabled]), a, summary')));
     if (!frame) frame = requestAnimationFrame(tick);
-  });
+  }
 
-  viewport.addEventListener('pointerleave', hide);
+  root.addEventListener('pointerover', follow);
+  root.addEventListener('pointermove', follow);
+  root.addEventListener('pointerleave', hide);
+  root.addEventListener('close', event => {
+    if (dot.parentElement === event.target) hide();
+  }, true);
   window.addEventListener('blur', hide);
   finePointer.addEventListener('change', hide);
   reducedMotion.addEventListener('change', hide);

@@ -25,7 +25,7 @@ panels.forEach((panel, index) => {
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const activateSectionScroll = createSectionScroll(reducedMotion);
-installPixelCursor(document.querySelector('.viewport'), reducedMotion);
+installPixelCursor(reducedMotion);
 const home = panels[0];
 const previews = document.querySelector('.previews');
 let active = 0;
