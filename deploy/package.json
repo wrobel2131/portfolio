@@ -2,10 +2,13 @@
   "name": "portfolio-deploy",
   "private": true,
   "devDependencies": {
+    "esbuild": "0.28.2",
     "wrangler": "4.177.0"
   },
   "scripts": {
-    "check": "node check.mjs && wrangler deploy --dry-run",
-    "deploy": "wrangler deploy"
+    "build": "node check.mjs && node build.mjs",
+    "check": "npm run build && wrangler deploy --dry-run",
+    "preview": "npm run build && wrangler dev --local --ip 127.0.0.1",
+    "deploy": "npm run build && wrangler deploy"
   }
 }

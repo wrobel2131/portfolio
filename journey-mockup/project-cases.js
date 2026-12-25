@@ -5,11 +5,12 @@ function makeCaseElement(tag, text, className) {
   return node;
 }
 
-function renderPhoneGroup(media, main) {
+function renderPhoneGroup(media, main, preview = false) {
   const group = makeCaseElement('div', null, 'case-phones');
   const sides = media.sides.map(src => {
     const image = new Image(media.width, media.height);
-    portfolioPreferences.setImage(image, src);
+    if (preview) image.dataset.previewSrc = src;
+    else portfolioPreferences.setImage(image, src);
     image.alt = '';
     return image;
   });

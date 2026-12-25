@@ -5,7 +5,7 @@ Wykonaj sprawdzenia dotyczące danego projektu i wspólnych elementów. Napraw z
 ## Przed commitem
 
 - Przejrzyj `git status --short`, różnice i listę nowych plików. Sprawdź, czy repozytorium zawiera wszystkie plakaty, klatki, filmy, ikony i tłumaczenia. Wyklucz pliki robocze, dane prywatne, klucze i adresy z tokenami.
-- Porównaj stronę główną z wersją wyjściową w obu motywach. Sprawdź położenie widżetów, logo, podglądy i kliknięcie każdego projektu. Nie zmieniaj globalnej palety przy dopasowaniu tła projektu.
+- Porównaj stronę główną z wersją wyjściową w obu motywach. Sprawdź podgląd Muzeum na przycisku projektów. W Muzeum sprawdź położenie widżetów, logo, podglądy i kliknięcie każdego projektu. Nie zmieniaj globalnej palety przy dopasowaniu tła projektu.
 - Otwórz adres z fragmentem, przewiń i odśwież. Początek projektu powinien być widoczny. Sprawdź powrót, Wstecz, Dalej, About i Contact. Oba spisy treści mają działać także klawiaturą, podświetlać aktywną pozycję i zachowywać adres projektu.
 - Sprawdź PL i EN, jasny i ciemny motyw, zmianę języka w trakcie pokazu oraz ograniczenie ruchu. Przetestuj telefon, tablet i desktop, np. szerokości 320, 390, 720, 768, 1024 i 1400 px. Sprawdź przełamanie spisu, tytuły, odstępy, tabelę i brak przewijania w poziomie.
 
@@ -16,7 +16,10 @@ Wykonaj sprawdzenia dotyczące danego projektu i wspólnych elementów. Napraw z
 - Przesuń palcem w lewo i w prawo w każdym przewodniku. Jeden gest zmienia wskazówkę o jedną pozycję, również na granicy listy. Sprawdź przyciski, zgodność grotu z opisem po zmianie języka, pionowe przewijanie i powiększanie. Sprawdź odstęp 44 px pod otwierającym materiałem na telefonie oraz powrót do koloru strony głównej w pasku statusu Safari po wyjściu z projektu.
 - Obejrzyj pełny cykl demonstracji wraz z przerwą i powrotem do początku. Wyjdź poza widok i wróć. Przy ograniczonym ruchu powinien zostać czytelny plakat i komplet kroków. Nie może być widocznych kontrolek odtwarzania ani zbędnych podpisów.
 - Przejdź także przez edycję, zapis, wszystkie opcje ustawień i różnice uprawnień, jeśli występują. Sprawdź zgodność z kodem. Dla API obejrzyj panel po zalogowaniu. Dla strony sprawdź pętlę, link i krótki tytuł w spisie i nagłówku.
-- W sklepie sprawdź wyśrodkowanie strzałek względem całych kroków i kolejność podświetleń na każdej szerokości. Sprzęt sprawdź myszą, dotykiem, klawiaturą i po zmianie szerokości. Widżety oraz podglądy muszą pozostać w sekcji.
+- W sklepie sprawdź wyśrodkowanie strzałek względem całych kroków i kolejność podświetleń na każdej szerokości. Sprzęt sprawdź myszą, dotykiem, klawiaturą i po zmianie szerokości.
+- Na stronie głównej, w Muzeum, Kontakcie i w sekcji sprzętu przeciągnij widżet do krawędzi widocznej strony, także poza obszar początkowej grupy. Sprawdź dostęp do nawigacji, podglądy oraz powrót z projektu do miejsca, z którego został otwarty.
+- Upuść kolejno widżety „O mnie” i „Kontakt” na środku przycisku „Zobacz wszystkie projekty”. Sprawdź na telefonie i komputerze, czy przycisk pozostaje widoczny i otwiera `#projects`.
+- Sprawdź podpisy podglądów w Muzeum przy 568 × 320 px. W Dogklejki przesuń sprzęt do prawej krawędzi, przewiń do początku projektu i zmniejsz szerokość okna z 1440 do 700 px. Po powrocie do sekcji sprzęt ma być widoczny bez poziomego przewijania.
 
 ## Z czystej kopii
 

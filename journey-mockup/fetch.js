@@ -94,12 +94,15 @@ function initializeFetch(panel) {
   const hint = panel.querySelector('.fetch-hint');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const sprites = {
-    player: 'fetch-david-idle',
-    aim: 'fetch-windup',
-    throw: 'fetch-release',
-    sit: 'fetch-dog-sit-chunky',
-    watch: 'fetch-dog-watch-chunky',
-    run: ['fetch-gallop-0-chunky', 'fetch-gallop-1-chunky', 'fetch-gallop-2-chunky', 'fetch-gallop-3-chunky'],
+    player: 'widgets/fetch-david-idle.png',
+    aim: 'widgets/fetch-windup.png',
+    throw: 'widgets/fetch-release.png',
+    sit: 'widgets/fetch-dog-sit-chunky.png',
+    watch: 'widgets/fetch-dog-watch-chunky.png',
+    run: [
+      'widgets/fetch-gallop-0-chunky.png', 'widgets/fetch-gallop-1-chunky.png',
+      'widgets/fetch-gallop-2-chunky.png', 'widgets/fetch-gallop-3-chunky.png',
+    ],
   };
 
   let pointer;
@@ -110,13 +113,12 @@ function initializeFetch(panel) {
   let looking = false;
   let releaseDirection = 1;
 
-  function sprite(element, name) {
-    const source = 'widgets/' + name + '.png';
+  function sprite(element, source) {
     if (element.getAttribute('src') !== source) element.src = source;
   }
-  for (const name of [sprites.aim, sprites.throw, sprites.sit, sprites.watch, ...sprites.run]) {
+  for (const source of [sprites.aim, sprites.throw, sprites.sit, sprites.watch, ...sprites.run]) {
     const image = new Image();
-    image.src = 'widgets/' + name + '.png';
+    image.src = source;
   }
 
   function place(element, x, y) {

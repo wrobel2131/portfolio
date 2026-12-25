@@ -34,9 +34,10 @@ Pomiń elementy, których produkt nie ma. Zachowaj kolejność wynikającą z ko
 
 ## Integracja
 
-- W `journey-mockup/<slug>-case.js` zapisz dane i słownik PL. Skrypt wczytaj w `index.html` przed `preferences.js`, słownik dołącz w `preferences.js`, obiekt projektu w tablicy `projects`. Uważaj na kolizje kluczy we wspólnym słowniku.
+- W `journey-mockup/<slug>-case.js` zapisz dane i słownik PL. Skrypt wczytaj z `defer` w `index.html` przed `portfolio.js`. Słownik dołącz w `initialize()` w `preferences.js`, a obiekt projektu w tablicy `projects` w `portfolio.js`. Uważaj na kolizje kluczy we wspólnym słowniku.
 - Korzystaj z `case-template`, `project-cases.js`, `case-visuals.js`, `case-process.js` i `project-cases.css`. Uzupełnij `slug`, `title`, `category`, `status`, `summary`, `logo`, `background.light`, `background.dark`, `media`, `links`, `facts`, `technologies`, `problem`, `solution`, `contribution` oraz `chapters`. Rozdział ma unikatowe `id`, `title` i potrzebne bloki. Kolejność rozdziałów i funkcji ustalaj w danych.
-- Przy dodaniu projektu dopasuj widżet, podgląd, `data-go`, `positions`, `sectionHashes` i indeksy About oraz Contact. Zachowaj adres główny bez fragmentu, `#about`, `#contact` i stabilny `#slug` w obu językach. Kliknięcie widżetu uruchamia kamerę. Spis przewija panel bez zmiany adresu. Makieta musi działać lokalnie z `index.html` bez serwera.
+- Dodaj w `index.html` do nawigacji Muzeum (`.case-items`) odnośnik projektu z logo, podpisem, `href="#slug"` i `data-go`. Utrzymaj kolejność zgodną z tablicą `projects`. Strona główna prowadzi do Muzeum przez przycisk z podglądem. Widżety projektów umieszczaj wyłącznie w Muzeum. Dopasuj pozycje na płótnie w `portfolio.js` i sprawdź indeksy sekcji w HTML, `portfolio.js` i `museum.js`.
+- Zachowaj adres główny bez fragmentu, `#about`, `#contact`, `#projects` i stabilny `#slug` w obu językach. Kliknięcie widżetu uruchamia kamerę. Spis przewija panel bez zmiany adresu. Grafiki podglądu wczytuj przy pierwszym podglądzie, a pełną treść przy wejściu w projekt. Makieta musi działać także lokalnie z `index.html` bez serwera.
 
 ## Kontrola i przekazanie
 

@@ -16,11 +16,33 @@ function checkFile(path) {
   return file;
 }
 
-for (const [, path] of html.matchAll(/<(?:script\b[^>]*?src|link\b[^>]*?href)="([^"]+)"/g)) {
+const canonical = 'https://dwrobel.dev/';
+if (!html.includes(`<link rel="canonical" href="${canonical}">`) || /\bnoindex\b/i.test(html)) {
+  throw new Error('Invalid canonical URL or indexing disabled');
+}
+checkFile('robots.txt');
+checkFile('sitemap.xml');
+JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+// Each portrait row fits three exhibits and the gallery defines three tiers.
+const gallery = html.match(/<nav class="[^"]*\bcase-items\b[^"]*"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
+const exhibits = [...gallery.matchAll(/href="#([\w-]+)"/g)];
+if (!exhibits.length || exhibits.length > 9) throw new Error('Review the museum layout for this project count');
+for (const [, slug] of exhibits) {
+  if (!gallery.includes(`src="projects/${slug}/`)) throw new Error('Missing museum artwork for ' + slug);
+}
+for (const [tag, path] of html.matchAll(/<(?:(?:script|img|video|source)\b[^>]*?\bsrc|link\b[^>]*?href)="([^"]+)"/g)) {
+  if (tag.includes('rel="canonical"')) continue;
   const file = checkFile(path);
-  if (path.endsWith('.js')) new Script(readFileSync(file, 'utf8'), { filename: path });
+  if (path.endsWith('.js')) {
+    const code = readFileSync(file, 'utf8');
+    new Script(code, { filename: path });
+    for (const [, sprite] of code.matchAll(/["'](widgets\/[\w.-]+\.png)["']/g)) checkFile(sprite);
+  }
+  if (path.endsWith('.css')) {
+    for (const [, asset] of readFileSync(file, 'utf8').matchAll(/url\(["']?([\w./-]+)["']?\)/g)) checkFile(asset);
+  }
 }
 for (const [, source] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
   new Script(source, { filename: 'index.html' });
 }
-console.log('Verified local scripts and stylesheets:', files.size);
+console.log('Verified local assets and SEO files:', files.size);
