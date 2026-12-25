@@ -1,26 +1,6 @@
-.cabinet {
-  --mark-height: clamp(38px, min(11cqw, 14dvh), 135px);
-  --label-size: clamp(11px, 1.35cqw, 19px);
-  --caption-gap: 10px;
-}
-.project-links .hotspot { gap: var(--caption-gap); }
-.project-links .hotspot .hotspot-art {
-  width: clamp(48px, min(13cqw, 18dvh), 175px);
-  height: var(--mark-height);
-}
-.project-links .hotspot strong { font-size: var(--label-size); }
-@media (max-width: 650px) {
-  .cabinet {
-    --mark-height: min(16cqw, 12dvh);
-    --label-size: clamp(9px, 2.85cqw, 13px);
-  }
-  .project-links .hotspot { padding-inline: 1px; }
-  .project-links .hotspot strong { letter-spacing: -.045em; }
-  .project-links .hotspot .hotspot-art { width: 17cqw; }
-}
-
+/* Keep the neighbouring panels out of the side margins while zooming out. */
+.track.museum-pan { overflow-x: clip; }
 /* Keep stationary pointers from opening previews as widgets pass by. */
-.track.museum-pan { transition-timing-function: cubic-bezier(.36, 0, .48, 1); }
 .track.museum-pan :is(.hotspot, .open-library) { pointer-events: none; }
 
 /* The hall fills the canvas under the navigation. Its miniature on Home
@@ -64,11 +44,15 @@
   --room: calc(100% - var(--frieze) - var(--clearance));
   --wall-height: calc(.48 * var(--room));
   --horizon: calc(var(--frieze) + var(--wall-height));
+  --mark-height: clamp(38px, min(11cqw, 14dvh), 135px);
+  --frame-size: calc(1.4 * var(--mark-height));
+}
+@media (max-width: 650px) {
+  .book-scene .cabinet { --mark-height: min(16cqw, 12dvh); }
 }
 .book-scene:not([data-count="3"]) .cabinet {
   --mark-height: min(11cqw, 16cqh, 126px);
-  --caption-gap: clamp(4px, min(1.7cqw, 1.1cqh), 10px);
-  --label-size: clamp(8px, min(2.7cqw, 2.5cqh), 18px);
+  --frame-size: calc(1.2 * var(--mark-height));
 }
 .book-scene[data-museum-rows="2"] .cabinet {
   --mark-height: min(10cqw, 12cqh, 104px);
@@ -84,15 +68,31 @@
   inset: var(--frieze) 0 var(--clearance);
 }
 .book-scene .case-items .hotspot {
-  color: inherit;
-  text-decoration: none;
+  padding: 0;
+  border-radius: 0;
   left: var(--museum-x);
-  top: calc(var(--museum-y) - (var(--mark-height) - var(--caption-gap) - 1.2 * var(--label-size) - 3px) / 2);
+  top: calc(var(--museum-y) - var(--frame-size) / 2 - var(--unit));
 }
-.book-scene:not([data-count="3"]) .case-items .hotspot .hotspot-art {
-  width: var(--mark-height);
+/* Keep the pixel corners inside the draggable area, including at the edges. */
+.project-links .hotspot-art {
+  width: var(--frame-size);
+  height: var(--frame-size);
 }
-.book-scene:not([data-count="3"]) .project-links .dogklejki img { max-width: 100%; left: 0; }
+.project-links .hotspot-art img {
+  position: absolute;
+  inset: 11%;
+  width: 78%;
+  height: 78%;
+  object-position: center;
+}
+.project-links .hotspot-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("art/museum-corners.svg") center / contain no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
 @container (orientation: portrait) {
   .book-scene[data-museum-rows="1"] .museum-windows {
     bottom: clamp(0px, 70cqw - 100%, var(--mark-height));
@@ -124,7 +124,7 @@
 }
 .book-scene .cabinet {
   --depth: min(2.45cqh, 1.8cqw, 23px);
-  --cap: calc(2 * var(--caption-gap) + 1.2 * var(--label-size));
+  --cap: clamp(8px, min(3cqw, 2.6cqh), 24px);
   --beam-base: min(7cqw, 9.5cqh, 81px);
   --rail: min(.17 * var(--room), 15cqw, 110px);
 }
@@ -255,9 +255,13 @@ body:has(.bookcase-panel:not([inert]))::before { background: transparent; }
 .museum-wall::after { inset: auto 0 0; height: calc(4 * var(--unit)); }
 .museum-windows { position: absolute; inset: 0 -9.52%; container-type: size; }
 .museum-windows i {
-  /* Fit the full arch between the lamps and inside the wall at its original ratio. */
-  position: absolute; top: 50%; transform: translate(-50%, -50%);
-  width: min(var(--span), 75cqh * 40 / 56);
+  /* Move the arch up only when necessary. Leave 8 pixels of its 40×56
+     artwork's scale above it when a short wall also requires shrinking. */
+  --arch-width: min(var(--span), 75cqh * 40 / 56, var(--sill, 100cqh) * 40 / 64);
+  position: absolute;
+  top: min(50%, var(--sill, 100cqh) - var(--arch-width) * 28 / 40);
+  transform: translate(-50%, -50%);
+  width: var(--arch-width);
   aspect-ratio: 40 / 56;
   background: url("art/museum-window.svg") center / 100% 100%, url("art/day.svg") center / cover;
   clip-path: polygon(0 100%,0 91%,5% 91%,5% 25%,10% 25%,10% 18%,15% 18%,15% 12.5%,22.5% 12.5%,22.5% 7%,32.5% 7%,32.5% 3.5%,42.5% 3.5%,42.5% 0,57.5% 0,57.5% 3.5%,67.5% 3.5%,67.5% 7%,77.5% 7%,77.5% 12.5%,85% 12.5%,85% 18%,90% 18%,90% 25%,95% 25%,95% 91%,100% 91%,100% 100%);
@@ -353,7 +357,7 @@ body:has(.bookcase-panel:not([inert]))::before { background: transparent; }
 }
 [data-theme=dark] .museum-beam { display: none; }
 
-/* The label sits on the front lip, leaving the raised top and fluting visible. */
+/* Raised top, fluted shaft and base of the plinth. */
 .museum-plinths > div {
   position: absolute;
   transform: translateX(-50%);

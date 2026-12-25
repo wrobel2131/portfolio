@@ -20,7 +20,7 @@ function amedareSequence(label, ...steps) {
 const amedareProject = {
   slug: 'amedare',
   title: 'Amedare',
-  category: amedareText('Digital journal', 'Cyfrowy zeszyt'),
+  category: 'Mobile app',
   status: amedareText('Submitted for App Store distribution', 'Przekazana do dystrybucji w App Store'),
   summary: amedareText(
     'A digital notebook for tracking habits, sleep and mood, and reflecting at the end of the month.',

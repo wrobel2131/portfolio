@@ -79,13 +79,20 @@ function moveTo(index, { instant = false } = {}) {
   // Home and the museum fit the viewport. Neither needs a scroll animation loop.
   activateSectionScroll(index === 0 || index === 6 ? null : destination);
   const [x, y] = positions[index];
-  if (!instant && !reducedMotion.matches && !museumPan) {
+  if (instant) track.style.transition = 'none';
+  track.style.transform = 'translate3d(' + (-100 * x) + '%, ' + (-100 * y) + '%, 0)';
+  if (museumPan && camera.getAnimations().length) {
+    // A quick reversal shortens the CSS slide. Ease back from the current zoom
+    // before the side panels become visible again.
+    const duration = track.getAnimations()[0]?.effect.getComputedTiming().duration ?? 0;
+    const scale = getComputedStyle(camera).scale;
+    for (const zoom of camera.getAnimations()) zoom.cancel();
+    camera.animate([{ scale }, { scale: 1 }], { duration, easing: 'ease-out' });
+  } else if (!instant && !reducedMotion.matches) {
     camera.animate([{ scale: 1 }, { scale: .963, offset: .36 }, { scale: 1 }], {
       duration: 880, easing: 'ease-in-out',
     });
   }
-  if (instant) track.style.transition = 'none';
-  track.style.transform = 'translate3d(' + (-100 * x) + '%, ' + (-100 * y) + '%, 0)';
   if (museumPan) followMuseumPan();
   if (instant) {
     // Apply the starting position before restoring transitions for navigation.

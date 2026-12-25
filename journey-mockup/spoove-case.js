@@ -1,5 +1,4 @@
 const spoovePolish = {
-  'Mobile app': 'Aplikacja mobilna',
   'Founder and backend developer': 'Założyciel i programista backendu',
   'Around May 2026 – present': 'Około maja 2026 – obecnie',
   'iOS and Android': 'iOS i Android',

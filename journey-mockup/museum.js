@@ -181,11 +181,13 @@ function layoutMuseum(scene, widgets) {
   // In a single portrait row the arches sit above the icons. Elsewhere,
   // leave a small gap on each side of the icon at its actual rendered size.
   const above = rows === 1 && scene.clientHeight >= scene.clientWidth;
-  const clearance = above ? 0 : widgets[0].querySelector('.hotspot-art').clientHeight + 8;
+  const frame = widgets[0].querySelector('.hotspot-art').clientHeight;
+  const clearance = above ? 0 : frame * 1.12 + 8;
   const frontCount = count - Math.round(count * (rows - 1) / rows);
   const spans = Math.max(frontCount, Math.round(barrier.clientWidth / (4.4 * Math.max(1, barrier.clientHeight))));
-  const tall = stands.clientHeight > scene.clientWidth * 1.3;
-  const shallow = stands.clientHeight < 250;
+  const roomHeight = stands.clientHeight;
+  const tall = roomHeight > scene.clientWidth * 1.3;
+  const shallow = roomHeight < 250;
   layoutFloor(art.querySelector('.museum-floor'), scene.clientHeight);
   windows.replaceChildren();
   stands.replaceChildren();
@@ -208,6 +210,9 @@ function layoutMuseum(scene, widgets) {
     const n = Math.round(count * (row + 1) / rows) - index;
     const front = row === rows - 1;
     const stride = (front ? 90 : 80 + row * 5) / n;
+    // A held icon grows by 12% around its center and lifts by 12px.
+    // Keep the sill above its top edge with a little room for the plinth rim.
+    const sill = roomHeight * (level - spread) / 100 - frame * 1.06 - 18;
     for (let col = 0; col < n; col++) {
       const x = 50 + (col - (n - 1) / 2) * stride;
       const shape = profiles[n][row % 2 ? n - 1 - col : col];
@@ -242,7 +247,8 @@ function layoutMuseum(scene, widgets) {
       if (!row && col) {
         const arch = document.createElement('i');
         arch.style.left = (x - stride / 2) + '%';
-        arch.style.setProperty('--span', `min(${stride * .6}%, ${stride}% - ${clearance}px)`);
+        if (above) arch.style.setProperty('--sill', sill + 'px');
+        arch.style.setProperty('--span', `min(${stride * .6}cqw, ${stride}cqw - ${clearance}px)`);
         windows.append(arch);
       }
     }
