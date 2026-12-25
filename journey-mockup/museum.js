@@ -109,11 +109,10 @@ function createDirectory(seeAll) {
 
       // Size the copy off-DOM so its first layout already matches the room.
       const copy = scene.cloneNode(true);
-      for (const element of copy.querySelectorAll('[id], [href], [data-go], [data-widget]')) {
+      for (const element of copy.querySelectorAll('[id], [href], [data-go]')) {
         element.removeAttribute('id');
         element.removeAttribute('href');
         element.removeAttribute('data-go');
-        element.removeAttribute('data-widget');
       }
       copy.querySelector('nav')?.removeAttribute('aria-labelledby');
       Object.assign(copy.style, {

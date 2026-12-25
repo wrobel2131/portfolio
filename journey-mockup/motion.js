@@ -413,14 +413,19 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
 
   window.addEventListener('resize', () => {
     hidePreview();
+    // Hidden cards still contribute to scroll width at their old coordinates.
+    for (const card of previews.children) card.style.removeProperty('translate');
     if (drag || !hotspots.some(widget => widget.style.left)) return;
     const field = visibleArea();
     for (const object of hotspots) {
       if (!object.style.left) continue;
       const bounds = object.getBoundingClientRect();
-      // Scrolling may have taken this part of the article off screen.
-      if (bounds.bottom <= field.top || bounds.top >= field.bottom) continue;
-      if (bounds.left < field.left || bounds.right > field.right || bounds.top < field.top || bounds.bottom > field.bottom) {
+      const outsideX = bounds.left < field.left || bounds.right > field.right;
+      const scrolledAway = bounds.bottom <= field.top || bounds.top >= field.bottom;
+      // Keep equipment beside its chapter even when resizing from another chapter.
+      if (scrolledAway) {
+        if (outsideX) settleWidget(object, { ...field, top: bounds.top, bottom: bounds.bottom }, bounds, 0, 0);
+      } else if (outsideX || bounds.top < field.top || bounds.bottom > field.bottom) {
         settleWidget(object, field, bounds, 0, 0);
       }
     }

@@ -42,7 +42,7 @@
 .directory > .previews { pointer-events: none; }
 .home .index-preview {
   background: var(--paper);
-  padding: 0; overflow: hidden; max-height: none;
+  padding: 0; overflow: hidden;
   width: min(45cqw, 460px);
 }
 .index-preview > * { position: absolute; top: 0; transform-origin: top left; margin: 0; }

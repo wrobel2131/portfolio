@@ -26,7 +26,6 @@ const portfolioPreferences = (() => {
     '← Home': '← Strona główna',
     'Contact ↗': 'Kontakt ↗',
     'About me ↗': 'O mnie ↗',
-    'Sample project': 'Przykładowy projekt',
     'The problem': 'Problem',
     'How it works': 'Jak to działa',
     'What comes next': 'Co dalej',
@@ -111,7 +110,6 @@ const portfolioPreferences = (() => {
     'Sticker catalog': 'Katalog naklejek',
     'Checkout and order summary': 'Kasa i podsumowanie zamówienia',
     'Sticker sets ready to pack': 'Zestawy gotowe do pakowania',
-    'Workshop photo coming later': 'Miejsce na zdjęcie z pracowni',
     'Product imagery is provisional while the shop is in development.':
       'Zdjęcia produktowe w sklepie są na razie poglądowe.',
     'Shop development and operations': 'Tworzenie i prowadzenie sklepu',

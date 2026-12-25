@@ -1,8 +1,9 @@
 .home .introduction {
   position: absolute;
   left: 8.5%;
-  top: 50%;
-  transform: translateY(-50%);
+  inset-block: 0;
+  margin-block: auto;
+  height: fit-content;
   width: max-content;
   max-width: 46%;
 }
@@ -20,6 +21,9 @@
   line-height: 1.35;
 }
 .open-library {
+  /* Keep the only link to the museum clickable under a dropped widget. */
+  position: relative;
+  z-index: 5;
   width: fit-content;
   margin: clamp(24px, 5cqh, 56px) 0 0 3px;
   font: 600 clamp(13px, 1.25cqw, 18px)/1.2 var(--mono);
@@ -153,7 +157,7 @@
   box-shadow: 5px 5px 0 #34372d, inset 0 0 0 3px #ffffff42;
 }
 .project-preview {
-  width: min(41cqw, 440px); max-height: 41cqh;
+  width: min(41cqw, 440px);
   padding: clamp(5px, 1cqw, 14px);
 }
 .preview-caption {
