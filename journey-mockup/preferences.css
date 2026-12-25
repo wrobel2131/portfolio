@@ -27,7 +27,7 @@ html { --edge: var(--edge-light, var(--paper)); background: var(--edge); }
 html[data-theme='dark'] { --edge: var(--edge-dark, var(--paper)); }
 body { background: var(--edge); color: var(--ink); }
 @supports (-webkit-touch-callout: none) {
-  body::before {
+  body:has(.home:not([inert]))::before {
     content: ""; position: fixed; inset: 0 0 auto; height: 5px;
     z-index: 24; pointer-events: none; background: var(--edge);
   }
@@ -35,8 +35,7 @@ body { background: var(--edge); color: var(--ink); }
 .viewport,
 .track::before,
 .home,
-.project,
-.project-bar { background: var(--paper); }
+.project { background: var(--paper); }
 .project { scrollbar-color: var(--line) var(--paper); }
 .hero h1,
 .hotspot strong { color: var(--ink); }

@@ -3,7 +3,7 @@ function initializeCareer(panel) {
 
   function position() {
     if (!active) return;
-    const panelHeight = panel.clientHeight;
+    const panelHeight = panelContentHeight(panel);
     const row = active.closest('li').getBoundingClientRect();
     const anchor = active.getBoundingClientRect();
     // Keep the entire card visible even in a short landscape viewport.

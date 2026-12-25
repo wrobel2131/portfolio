@@ -133,10 +133,13 @@ function previewOffset(point, midX, midY) {
   };
 }
 
+// Content can scroll under the signature, but previews and drag targets should stay clear.
+function panelContentHeight(panel) {
+  return panel.clientHeight - parseFloat(getComputedStyle(panel).paddingBottom);
+}
+
 function installWidgetField(fieldElement, previews, reducedMotion, heading) {
   const panel = fieldElement.closest('.panel');
-  // The museum floor continues behind the footer, but its draggable area ends above it.
-  const dragArea = fieldElement.matches('.directory') ? fieldElement : panel;
   const toolbar = panel.querySelector(':scope > .project-bar');
   const hotspots = [...fieldElement.querySelectorAll('.hotspot')];
   let hoverTarget;
@@ -146,11 +149,11 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
   // The navigation group sets the initial positions, not the limits of a drag.
   // Use the visible panel even for equipment partway down a scrolled case study.
   function visibleArea() {
-    const bounds = dragArea.getBoundingClientRect();
+    const bounds = panel.getBoundingClientRect();
     return {
-      left: bounds.left, right: bounds.left + dragArea.clientWidth,
+      left: bounds.left, right: bounds.left + panel.clientWidth,
       top: toolbar ? toolbar.getBoundingClientRect().bottom : bounds.top,
-      bottom: bounds.top + dragArea.clientHeight,
+      bottom: bounds.top + panelContentHeight(panel),
     };
   }
 

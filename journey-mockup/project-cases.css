@@ -1,10 +1,6 @@
-/* Carry each project's own colour through the footer during camera moves. */
-.project-case {
-  --case-paper: var(--case-background-light, var(--paper));
-  box-shadow: 0 var(--signature-height) var(--case-paper);
-}
+.project-case { --case-paper: var(--case-background-light, var(--paper)); }
 :root[data-theme='dark'] .project-case { --case-paper: var(--case-background-dark, var(--paper)); }
-.project.project-case, .project-case .project-bar { background: var(--case-paper); }
+.project.project-case { background: var(--case-paper); }
 .project-case .project-bar { z-index: 8; border: 0; }
 .case-layout {
   --chapter-gap: clamp(96px, 11vw, 156px);
