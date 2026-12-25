@@ -1,5 +1,6 @@
-/* Keep the neighbouring panels out of the side margins while zooming out. */
-.track.museum-pan { overflow-x: clip; }
+/* The museum sits below the track's own box. Clipping the moving track
+   can hide that entire row in WebKit. Hide just the neighbours while zoomed. */
+.track.museum-pan > .panel:not(.home, .bookcase-panel) { visibility: hidden; }
 /* Keep stationary pointers from opening previews as widgets pass by. */
 .track.museum-pan :is(.hotspot, .open-library) { pointer-events: none; }
 
@@ -74,10 +75,12 @@
   top: calc(var(--museum-y) - var(--frame-size) / 2 - var(--unit));
 }
 /* Keep the pixel corners inside the draggable area, including at the edges. */
-.project-links .hotspot-art {
+.project-links .hotspot .hotspot-art {
   width: var(--frame-size);
   height: var(--frame-size);
+  filter: none;
 }
+.project-links .hotspot-art::before { content: none; }
 .project-links .hotspot-art img {
   position: absolute;
   inset: 11%;
