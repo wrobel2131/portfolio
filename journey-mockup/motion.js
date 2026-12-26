@@ -477,7 +477,7 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
       const outsideX = bounds.left < field.left || bounds.right > field.right;
       const scrolledAway = bounds.bottom <= field.top || bounds.top >= field.bottom;
       // Keep equipment beside its chapter even when resizing from another chapter.
-      if (scrolledAway) {
+      if (scrolledAway && !panel.classList.contains('home')) {
         if (outsideX) settleWidget(object, { ...field, top: bounds.top, bottom: bounds.bottom }, bounds, 0, 0);
       } else if (outsideX || bounds.top < field.top || bounds.bottom > field.bottom) {
         settleWidget(object, field, bounds, 0, 0);

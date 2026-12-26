@@ -51,7 +51,7 @@
   .home .index-preview { width: min(65cqw, 265px); }
 }
 @media (max-height: 520px) {
-  .bookcase-panel .project-bar { padding-block: 0; }
+  .bookcase-panel .project-bar { padding-block: 4px; }
 }
 .book-scene .cabinet {
   position: relative;
@@ -123,7 +123,7 @@
   }
 }
 @media (max-height: 520px) {
-  body:has(.bookcase-panel:not([inert])) .site-settings { translate: 0 -8px; }
+  body:has(.bookcase-panel:not([inert])) .site-settings { translate: 0 -4px; }
   body:has(.museum-pan) .site-settings { transition: translate 220ms ease-out; }
 }
 

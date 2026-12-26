@@ -1,100 +1,131 @@
-.home { --home-bar-height: 55px; }
-.home .project-bar { height: var(--home-bar-height); border: 0; }
-.home .introduction {
-  position: absolute;
-  left: 8.5%;
-  inset-block: 0;
-  margin-block: auto;
-  height: fit-content;
-  width: max-content;
-  max-width: 46%;
+.home {
+  --home-bar-height: 55px;
+  display: grid;
+  grid-template-columns: 8.5% 43% 40% 8.5%;
+  grid-template-rows: var(--home-bar-height) minmax(0, 1fr);
 }
+.home .project-bar { grid-area: 1 / 1 / 2 / -1; height: var(--home-bar-height); border: 0; }
+.home .introduction { grid-area: 2 / 2; align-self: center; }
 .hero h1 {
   margin: 0;
-  font-size: min(10.2cqw, 17cqh, 184px);
+  font-size: min(9.2cqw, 14cqh, 168px);
   letter-spacing: -.09em;
   font-weight: 600;
   line-height: .96;
   white-space: nowrap;
 }
-.hero p {
-  margin: clamp(12px, 2.4cqh, 26px) 0 0 3px;
-  font-size: clamp(12px, 1.85cqw, 28px);
+.hero h1:where(:lang(pl)) { font-size: min(8.3cqw, 14cqh, 168px); }
+.hero .greeting-subtitle {
+  margin: clamp(10px, 2cqh, 20px) 0 0 3px;
+  font-size: clamp(16px, 1.8cqw, 28px);
   line-height: 1.35;
+  color: var(--accent);
 }
+.hero .tagline {
+  margin: 6px 0 0 3px;
+  font: 400 clamp(14px, 1.24cqw, 21px)/1.45 var(--mono);
+  text-wrap: balance;
+}
+.tagline span { display: inline-block; }
 .open-library {
   /* Keep the only link to the museum clickable under a dropped widget. */
-  position: relative;
   z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 14px;
   width: fit-content;
-  margin: clamp(24px, 5cqh, 56px) 0 0 3px;
-  font: 600 clamp(13px, 1.25cqw, 18px)/1.2 var(--mono);
-  white-space: nowrap;
-  min-height: clamp(40px, 3.6cqw, 52px);
-  display: grid;
-  place-items: center;
+  min-height: clamp(44px, 5.9cqh, 54px);
+  margin: clamp(16px, 2.8cqh, 32px) 0 0 3px;
   padding: 0 1em;
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--paper));
-  box-shadow: 2px 2px var(--line);
+  font: 600 clamp(13px, 1.17cqw, 19px)/1.2 var(--mono);
+  white-space: nowrap;
+  color: var(--surface);
+  background: var(--action);
+  border: 2px solid var(--button-edge);
   text-decoration: none;
 }
-.open-library:is(:hover, :focus-visible:not(.pointer-input *)) {
-  border-color: var(--ink);
-  box-shadow: 2px 2px var(--ink);
-}
-.open-library:active { translate: 1px 1px; box-shadow: 1px 1px var(--ink); }
 
 /* The two captions share a baseline until a widget is picked up. */
-.home-links {
-  inset: 0;
-  --figure: min(22cqw, 36cqh, 390px);
-  --letter: min(11cqw, 18cqh, 195px);
+.home .home-links {
+  position: relative;
+  grid-area: 2 / 3;
+  --figure: min(21cqw, 34cqh, 380px);
+  --letter: calc(var(--figure) * .5);
   --center: 50%;
 }
 .home-links .hotspot strong { font-size: clamp(12px, 1.5cqw, 23px); }
-.home-links .david { top: var(--center); left: 64%; }
+.home-links .david { top: var(--center); left: 25%; }
 .home-links .david .hotspot-art { height: var(--figure); width: calc(.73 * var(--figure)); }
 .home-links .mail {
   top: calc(var(--center) + (var(--figure) - var(--letter)) / 2);
-  left: 84%;
+  left: 76%;
 }
 .home-links .mail .hotspot-art { height: var(--letter); width: calc(64 / 49 * var(--letter)); }
 
-@media (orientation: landscape) {
-  .hero h1:lang(pl) { font-size: min(9.4cqw, 17cqh, 184px); }
-}
-@media (orientation: portrait), (max-width: 720px) and (max-aspect-ratio: 11/10) {
-  .home .introduction { display: contents; }
-  .home .hero { position: absolute; top: max(12%, var(--home-bar-height)); left: 9%; width: 82%; }
-  .home .hero h1 { font-size: min(16.4cqw, 11.6cqh, 148px); }
-  .hero p { margin-top: 1.7cqh; font-size: clamp(13px, 3.7cqw, 24px); }
-  .home-links {
-    --figure: min(40cqw, 23cqh, 290px);
-    --letter: min(19cqw, 11cqh, 138px);
-    --center: 58%;
+/* Stack the introduction above the sprites on phones and near-square screens. */
+@media (orientation: portrait), (max-width: 720px) and (max-aspect-ratio: 11/10), (max-width: 480px) {
+  .home {
+    grid-template-columns: 8% 84% 8%;
+    grid-template-rows: var(--home-bar-height) auto minmax(0, 1fr);
   }
-  .home-links .david { left: 29%; }
-  .home-links .mail { left: 71%; }
-  .home-links .hotspot strong { font-size: clamp(13px, 3.4cqw, 21px); }
-  .home .open-library {
-    position: absolute; left: 50%; top: 84%;
-    transform: translate(-50%, -50%);
-    margin: 0;
-    font-size: clamp(13px, 3.3cqw, 18px);
-    min-height: clamp(42px, 6cqh, 54px);
+  .home .introduction { padding-top: 7cqh; }
+  .hero h1 { font-size: min(16cqw, 8.5cqh, 148px); }
+  .hero .greeting-subtitle { margin: 1.4cqh 0 0; font-size: clamp(16px, 4.4cqw, 25px); }
+  .hero .tagline { margin: 5px 0 0; font-size: clamp(13px, 3.65cqw, 19px); }
+  .open-library { margin: clamp(14px, 2cqh, 24px) 0 0; font-size: clamp(13px, 3.5cqw, 18px); }
+  .home .home-links {
+    grid-area: 3 / 2;
+    container-type: size;
+    --figure: min(40vw, 24dvh, 290px, 100cqh - 65px);
+    --letter: calc(var(--figure) * .47);
+    --center: 46%;
+  }
+  .home-links .david { left: 23%; }
+  .home-links .mail { left: 77%; }
+  .home-links .hotspot strong { font-size: clamp(13px, 3.6vw, 19px); }
+  @media (max-height: 650px) {
+    .hero h1 { font-size: 7.6cqh; }
+  }
+  @media (max-height: 520px) {
+    .home .introduction { padding-top: 8px; }
+    .home .hero .greeting-part { display: inline-block; }
+    .hero h1 { font-size: min(10cqw, 8.5cqh); }
+    .home .home-links { --figure: min(24dvh, 100cqh - 53px); --center: 53%; }
   }
 }
-@media (max-height: 440px) and (max-aspect-ratio: 11/10) {
-  .home .hero h1 { font-size: 8.5cqh; }
-  .home-links { --figure: 17cqh; --letter: 9cqh; --center: 59%; }
+@media (max-height: 784px) and (orientation: portrait), (max-width: 900px) and (orientation: landscape), (max-height: 530px) {
+  .home-links .hotspot { gap: 6px; }
 }
-@media (orientation: landscape) and (max-height: 450px) {
-  /* Make room for the bar as the height available for the greeting shrinks. */
-  .home .introduction { left: 7%; top: clamp(0px, 320px - 100cqh, var(--home-bar-height)); }
-  .hero p { margin-top: 10px; }
-  .open-library { min-height: 34px; margin-top: 18px; }
+@media (max-height: 650px) and (max-aspect-ratio: 3/2), (max-height: 540px) {
+  .hero .greeting-subtitle { margin-top: 8px; font-size: 16px; }
+  .hero .tagline { font-size: 13px; line-height: 1.3; }
+  .open-library { min-height: 40px; margin-top: 12px; font-size: 13px; }
+}
+@media (max-height: 360px) {
+  .hero .greeting-subtitle { margin-top: 4px; }
+  .open-library { min-height: 35px; margin-top: 8px; }
+}
+/* Short landscape windows keep both columns. */
+@media (width > 480px) and (aspect-ratio > 11/10) {
+  @media (max-height: 650px) and (max-aspect-ratio: 3/2), (max-height: 540px) {
+    .hero h1 { font-size: min(8cqw, 10.2cqh); }
+  }
+  @media (max-height: 510px) {
+    .home { grid-template-columns: 5% 49% 41% 5%; }
+    .hero h1 { font-size: 8cqh; }
+    .open-library { margin-top: 8px; min-height: 35px; }
+    .home .home-links { --figure: min(19cqw, 32cqh); }
+  }
+  @media (max-height: 360px) {
+    .home .hero .greeting-part { display: inline-block; }
+    .hero h1 { font-size: min(5.2cqw, 9cqh); }
+  }
+  @media (max-width: 640px) {
+    .home { grid-template-columns: 4% 52% 40% 4%; }
+    .open-library { padding-inline: 8px; gap: 7px; font-size: 12px; }
+    .hero .greeting-subtitle { font-size: 14px; }
+    .home-links .hotspot strong { font-size: 12px; }
+  }
 }
 
 .hotspots { position: absolute; pointer-events: none; }
