@@ -92,14 +92,8 @@ body {
 .language-switch button::after { inset: -6px 0; }
 .language-switch button:first-child::after { left: -6px; }
 .language-switch button:last-child::after { right: -6px; }
-@media (hover: hover) {
-  .open-library:hover {
-    translate: -1px -1px;
-    box-shadow: 4px 4px var(--ink);
-  }
-}
 .pixel-key:active:where(:not(.dragging)) {
-  translate: var(--press, 2px 2px);
+  translate: 2px 2px;
   box-shadow: none;
 }
 
@@ -212,5 +206,5 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .entry-loader, .loader-track span { transition: none; }
   .typing-active::after { animation: none; }
-  .pixel-key:is(:hover, :active) { translate: none; }
+  .pixel-key:active { translate: none; }
 }
