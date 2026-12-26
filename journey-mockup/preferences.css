@@ -111,7 +111,7 @@ body {
 }
 .site-settings .pixel-key:focus-visible:not(.pointer-input *) { outline-offset: 1px; }
 .language-switch {
-  display: flex; padding: 2px;
+  display: flex; align-items: center; padding: 2px;
   font: 700 12px/1 var(--mono);
   user-select: none;
   isolation: isolate;
