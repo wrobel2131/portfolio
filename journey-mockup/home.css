@@ -30,8 +30,7 @@
 .open-library {
   /* Keep the only link to the museum clickable under a dropped widget. */
   z-index: 5;
-  --depth: 3px;
-  --key-shadow: var(--ink);
+  --press: 3px 3px;
   display: flex;
   align-items: center;
   gap: 14px;
