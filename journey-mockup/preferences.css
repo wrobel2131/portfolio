@@ -78,32 +78,29 @@ body {
   box-shadow: 3px 3px var(--ink);
 }
 .pixel-key svg { shape-rendering: crispEdges; }
-.pixel-key:focus-visible:not(.pointer-input *),
-.language-switch button:focus-visible:not(.pointer-input *) {
+.pixel-key:focus-visible:not(.pointer-input *) {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
 /* Include the shadow in the pointer target, even while the key moves. */
-.theme-switch::after, .open-library::after, .language-switch button::after {
+.pixel-key::after {
   content: "";
   position: absolute;
   inset: -5px;
 }
-/* Keep a 44px tall touch target around the compact controls. */
-.theme-switch::after { inset: -6px; }
-.language-switch button::after { inset: -8px 0; }
-.language-switch button:first-child::after { left: -6px; }
-.language-switch button:last-child::after { right: -6px; }
-.pixel-key:active:where(:not(.dragging)) {
+/* Keep the compact controls easy to tap without overlapping their targets. */
+.site-settings .pixel-key::after { inset: -7px; }
+.site-settings .language-switch::after { inset-inline: -5px; }
+.pixel-key:active {
   translate: 2px 2px;
   box-shadow: none;
 }
 
 .site-settings {
-  --key-size: 36px;
-  position: fixed; top: 8px; right: max(12px, calc((100vw - 1120px) / 2));
+  --key-size: 34px;
+  position: fixed; top: 9px; right: max(12px, calc((100vw - 1120px) / 2));
   z-index: 25;
-  display: flex; align-items: center; gap: 12px;
+  display: flex; align-items: center; gap: 14px;
   color: var(--ink);
 }
 .language-switch, .theme-switch {
@@ -112,36 +109,31 @@ body {
   border-radius: 0;
   background: var(--paper);
 }
-.theme-switch:focus-visible:not(.pointer-input *) { outline-offset: 1px; }
+.site-settings .pixel-key:focus-visible:not(.pointer-input *) { outline-offset: 1px; }
 .language-switch {
   display: flex; padding: 2px;
-  touch-action: none; user-select: none;
+  font: 700 12px/1 var(--mono);
+  user-select: none;
   isolation: isolate;
+}
+.language-switch span {
+  display: grid; place-items: center;
+  min-width: 30px;
 }
 .language-switch::before {
   content: ""; position: absolute; inset: 2px auto 2px 2px;
   width: calc(50% - 2px); z-index: -1;
   background: var(--ink);
-  transform: translateX(var(--language-thumb, 0%));
   transition: transform 120ms steps(4);
 }
-[lang='pl'] .language-switch { --language-thumb: 100%; }
-.language-switch.dragging::before { transition: none; }
-.language-switch button {
-  position: relative;
-  border: 0; background: transparent; padding: 4px;
-  font: 700 12px/1 var(--mono);
-  min-width: 32px;
-}
-.language-switch button[aria-pressed='true'] { color: var(--surface); }
-.language-switch.dragging button { color: var(--ink); }
-.language-switch[data-drag-language='en'] [data-language='en'],
-.language-switch[data-drag-language='pl'] [data-language='pl'] { color: var(--surface); }
+.language-switch:lang(pl)::before { transform: translateX(100%); }
+.language-switch:lang(en) [lang="en"],
+.language-switch:lang(pl) [lang="pl"] { color: var(--surface); }
 .theme-switch {
   width: var(--key-size); padding: 0;
   display: grid; place-items: center;
 }
-.theme-switch svg { width: 20px; height: 20px; }
+.theme-switch svg { width: 18px; height: 18px; }
 .theme-light, [data-theme='dark'] .theme-dark { display: none; }
 [data-theme='dark'] .theme-light { display: block; }
 
@@ -163,12 +155,12 @@ body {
 .project-bar {
   background: var(--case-paper, var(--paper));
   box-shadow: inset 0 -1px var(--bar-line);
-  padding-right: calc(max(12px, (100% - 1120px) / 2) + 136px);
+  padding-right: calc(max(12px, (100% - 1120px) / 2) + 132px);
 }
 /* Reserve the full language and theme switch width in compact navigation. */
 @media (max-width: 400px) {
-  .site-settings { right: 9px; gap: 8px; }
-  .project-bar { padding-inline: 8px 132px; gap: 4px; }
+  .site-settings { right: 9px; gap: 10px; }
+  .project-bar { padding-inline: 8px 128px; gap: 4px; }
   .project-bar button { padding: 4px 3px; }
   .personal .project-bar button:last-child { white-space: nowrap; }
 }
