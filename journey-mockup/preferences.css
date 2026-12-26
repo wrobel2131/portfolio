@@ -10,6 +10,9 @@
   --identity: #303030;
   --frame-ink: #353535;
   --pixel-shadow: #0002;
+  --accent: #13644e;
+  --action: #185e4c;
+  --button-edge: #17362e;
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
@@ -22,6 +25,9 @@
   --identity: #e2e2e0;
   --frame-ink: #929292;
   --pixel-shadow: #0008;
+  --accent: #96e5c4;
+  --action: #a4e7ca;
+  --button-edge: #b7ffe0;
 }
 html { --edge: var(--edge-light, var(--paper)); background: var(--edge); }
 html[data-theme='dark'] { --edge: var(--edge-dark, var(--paper)); }
@@ -66,55 +72,82 @@ body {
   filter: drop-shadow(0 1px 0 #ffffff2d);
 }
 
+/* Keep the lower right edge fixed as a key rises or is pressed. */
+.pixel-key {
+  position: relative;
+  box-shadow: var(--depth) var(--depth) var(--key-shadow);
+}
+.pixel-key svg { shape-rendering: crispEdges; }
+.pixel-key:focus-visible:not(.pointer-input *),
+.language-switch button:focus-visible:not(.pointer-input *) {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+/* Include the shadow in the pointer target, even while the key moves. */
+.theme-switch::after, .open-library::after, .language-switch button::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+.language-switch button::after { inset: -7px 0; }
+.language-switch button:first-child::after { left: -6px; }
+.language-switch button:last-child::after { right: -6px; }
+@media (hover: hover) {
+  .pixel-key:hover {
+    translate: -1px -1px;
+    box-shadow: calc(var(--depth) + 1px) calc(var(--depth) + 1px) var(--key-shadow);
+  }
+}
+.pixel-key:active:where(:not(.dragging)) {
+  translate: var(--depth) var(--depth);
+  box-shadow: none;
+}
+
 .site-settings {
-  position: fixed; top: 10px; right: max(12px, calc((100vw - 1120px) / 2));
+  --depth: 2px;
+  --key-shadow: color-mix(in srgb, var(--ink) 90%, var(--paper));
+  position: fixed; top: 8px; right: max(12px, calc((100vw - 1120px) / 2));
   z-index: 25;
-  display: flex; align-items: center; gap: 7px;
+  display: flex; align-items: center; gap: 12px;
   color: var(--ink);
 }
+.language-switch, .theme-switch {
+  border: 2px solid var(--ink);
+  border-radius: 0;
+  background: var(--surface);
+}
 .language-switch {
-  position: relative; display: flex; padding: 2px;
-  border: 1px solid var(--line); border-radius: 999px;
-  background: var(--surface); touch-action: none; user-select: none;
+  display: flex; padding: 2px;
+  touch-action: none; user-select: none;
   isolation: isolate;
 }
 .language-switch::before {
   content: ""; position: absolute; inset: 2px auto 2px 2px;
   width: calc(50% - 2px); z-index: -1;
-  background: var(--ink); border-radius: 999px;
+  background: var(--ink);
   transform: translateX(var(--language-thumb, 0%));
-  transition: transform 230ms cubic-bezier(.2,.8,.2,1);
+  transition: transform 120ms steps(4);
 }
 [lang='pl'] .language-switch { --language-thumb: 100%; }
-.language-switch.dragging::before { transition-duration: 0s; }
-.language-switch button,
-.theme-switch {
-  border: 0; background: transparent; color: inherit;
-  font: 600 11px/1 var(--mono);
-  min-height: 28px;
-}
+.language-switch.dragging::before { transition: none; }
 .language-switch button {
-  min-width: 31px; padding: 4px; border-radius: 999px;
-  transition: scale 170ms;
+  position: relative;
+  border: 0; background: transparent; padding: 4px;
+  font: 600 13px/1 var(--mono);
+  min-width: 36px; min-height: 30px;
 }
 .language-switch button[aria-pressed='true'] { color: var(--surface); }
 .language-switch.dragging button { color: var(--ink); }
 .language-switch[data-drag-language='en'] [data-language='en'],
 .language-switch[data-drag-language='pl'] [data-language='pl'] { color: var(--surface); }
-.language-switch button:active { scale: .9; }
 .theme-switch {
-  width: 34px; min-height: 34px; border-radius: 50%; border: 1px solid var(--line);
-  display: grid; place-items: center; background: var(--surface);
-  font-size: 19px; transition: scale 180ms;
+  width: 38px; height: 38px; padding: 0;
+  display: grid; place-items: center;
 }
-.theme-switch:hover { scale: 1.07; }
-.theme-light, .theme-dark {
-  grid-area: 1 / 1;
-}
-.theme-light { opacity: 0; transform: rotate(-22deg) scale(.72); }
-.theme-dark { opacity: 1; transform: rotate(0) scale(1); }
-[data-theme='dark'] .theme-light { opacity: 1; transform: rotate(0) scale(1); }
-[data-theme='dark'] .theme-dark { opacity: 0; transform: rotate(22deg) scale(.72); }
+.theme-switch svg { width: 22px; height: 22px; }
+.theme-light, [data-theme='dark'] .theme-dark { display: none; }
+[data-theme='dark'] .theme-light { display: block; }
+
 /* A single crossfade includes text, controls and every layer of the room.
    Avoid a second colour tween underneath it. Without view transitions or
    with reduced motion, the same elements switch together in one frame. */
@@ -133,12 +166,14 @@ body {
 .project-bar {
   background: var(--case-paper, var(--paper));
   box-shadow: inset 0 -1px var(--bar-line);
-  padding-right: calc(max(12px, (100% - 1120px) / 2) + 115px);
+  padding-right: calc(max(12px, (100% - 1120px) / 2) + 146px);
 }
 /* Reserve the full language and theme switch width in compact navigation. */
 @media (max-width: 400px) {
-  .project-bar { padding-inline: 8px 127px; gap: 4px; }
-  .project-bar button { padding-inline: 6px; }
+  .site-settings { right: 9px; gap: 8px; }
+  .project-bar { padding-inline: 8px 140px; gap: 4px; }
+  .project-bar button { padding: 4px 3px; }
+  .personal .project-bar button:last-child { white-space: nowrap; }
 }
 
 .hero .greeting-part { display: block; position: relative; width: fit-content; }
@@ -173,5 +208,5 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .entry-loader, .loader-track span { transition: none; }
   .typing-active::after { animation: none; }
-  .language-switch::before, .language-switch button, .theme-switch, .theme-light, .theme-dark { transition: none; }
+  .pixel-key:is(:hover, :active) { translate: none; }
 }
