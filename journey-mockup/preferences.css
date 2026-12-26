@@ -89,7 +89,9 @@ body {
   position: absolute;
   inset: -5px;
 }
-.language-switch button::after { inset: -6px 0; }
+/* Keep a 44px tall touch target around the compact controls. */
+.theme-switch::after { inset: -6px; }
+.language-switch button::after { inset: -8px 0; }
 .language-switch button:first-child::after { left: -6px; }
 .language-switch button:last-child::after { right: -6px; }
 .pixel-key:active:where(:not(.dragging)) {
@@ -98,14 +100,11 @@ body {
 }
 
 .site-settings {
-  --key-size: 44px;
-  position: fixed; top: 4px; right: max(12px, calc((100vw - 1120px) / 2));
+  --key-size: 36px;
+  position: fixed; top: 8px; right: max(12px, calc((100vw - 1120px) / 2));
   z-index: 25;
   display: flex; align-items: center; gap: 12px;
   color: var(--ink);
-}
-@media (max-height: 520px) {
-  .site-settings { --key-size: 38px; top: 8px; }
 }
 .language-switch, .theme-switch {
   height: var(--key-size);
@@ -131,8 +130,8 @@ body {
 .language-switch button {
   position: relative;
   border: 0; background: transparent; padding: 4px;
-  font: 700 14px/1 var(--mono);
-  min-width: 36px;
+  font: 700 12px/1 var(--mono);
+  min-width: 32px;
 }
 .language-switch button[aria-pressed='true'] { color: var(--surface); }
 .language-switch.dragging button { color: var(--ink); }
@@ -142,7 +141,7 @@ body {
   width: var(--key-size); padding: 0;
   display: grid; place-items: center;
 }
-.theme-switch svg { width: 24px; height: 24px; }
+.theme-switch svg { width: 20px; height: 20px; }
 .theme-light, [data-theme='dark'] .theme-dark { display: none; }
 [data-theme='dark'] .theme-light { display: block; }
 
@@ -164,12 +163,12 @@ body {
 .project-bar {
   background: var(--case-paper, var(--paper));
   box-shadow: inset 0 -1px var(--bar-line);
-  padding-right: calc(max(12px, (100% - 1120px) / 2) + 152px);
+  padding-right: calc(max(12px, (100% - 1120px) / 2) + 136px);
 }
 /* Reserve the full language and theme switch width in compact navigation. */
 @media (max-width: 400px) {
   .site-settings { right: 9px; gap: 8px; }
-  .project-bar { padding-inline: 8px 148px; gap: 4px; }
+  .project-bar { padding-inline: 8px 132px; gap: 4px; }
   .project-bar button { padding: 4px 3px; }
   .personal .project-bar button:last-child { white-space: nowrap; }
 }
