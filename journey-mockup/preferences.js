@@ -8,7 +8,7 @@ const portfolioPreferences = (() => {
     'Play video': 'Odtwórz film',
     'Replay video': 'Odtwórz film ponownie',
     'Portfolio settings': 'Ustawienia portfolio',
-    'Language': 'Język',
+    'EN PL — Switch to Polish': 'EN PL — Przełącz na angielski',
     'Dark mode': 'Tryb ciemny',
     'Loading portfolio': 'Ładowanie portfolio',
     'Hi, I’m': 'Cześć, tu',
@@ -221,7 +221,6 @@ const portfolioPreferences = (() => {
       ? 'Poznaj projekty Dawida Wróbla. Zobacz, jak powstawały sklep internetowy Dogklejki oraz aplikacje Spoove i Amedare.'
       : englishDescription;
     localize(document);
-    for (const button of document.querySelectorAll('[data-language]')) button.setAttribute('aria-pressed', String(button.dataset.language === language));
   }
 
   function renderTheme() {
@@ -342,60 +341,13 @@ const portfolioPreferences = (() => {
   }
 
   function setupLanguageSwitch() {
-    const group = document.querySelector('.language-switch');
-    const buttons = [...group.querySelectorAll('[data-language]')];
-    let pointer;
-    let suppressClick = false;
-
-    for (const button of buttons) {
-      button.addEventListener('click', event => {
-        if (suppressClick && event.detail !== 0) {
-          suppressClick = false;
-          return;
-        }
-        changeLanguage(button.dataset.language);
-      });
-      button.addEventListener('keydown', event => {
-        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-        event.preventDefault();
-        const index = event.key === 'ArrowLeft' ? 0 : 1;
-        changeLanguage(buttons[index].dataset.language);
-        buttons[index].focus();
-      });
-    }
-
-    group.addEventListener('pointerdown', event => {
-      const button = event.target.closest('[data-language]');
-      if (!button || pointer || event.button !== 0) return;
-      suppressClick = false;
-      pointer = { id: event.pointerId, x: event.clientX, moved: false };
-      button.setPointerCapture(event.pointerId);
+    const button = document.querySelector('.language-switch');
+    button.addEventListener('click', () => changeLanguage(language === 'en' ? 'pl' : 'en'));
+    button.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      changeLanguage(event.key === 'ArrowLeft' ? 'en' : 'pl');
     });
-    group.addEventListener('pointermove', event => {
-      if (!pointer || pointer.id !== event.pointerId) return;
-      if (!pointer.moved && Math.abs(event.clientX - pointer.x) < 4) return;
-      pointer.moved = true;
-      group.classList.add('dragging');
-      const bounds = group.getBoundingClientRect();
-      const position = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width * 2 - .5));
-      group.style.setProperty('--language-thumb', (position * 100) + '%');
-      group.dataset.dragLanguage = position < .5 ? 'en' : 'pl';
-    });
-    function finish(event) {
-      if (!pointer || pointer.id !== event.pointerId) return;
-      if (pointer.moved) {
-        suppressClick = true;
-        if (event.type === 'pointerup') {
-          const bounds = group.getBoundingClientRect();
-          changeLanguage(event.clientX < bounds.left + bounds.width / 2 ? 'en' : 'pl');
-        }
-      }
-      group.classList.remove('dragging');
-      group.style.removeProperty('--language-thumb');
-      delete group.dataset.dragLanguage;
-      pointer = null;
-    }
-    for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) group.addEventListener(event, finish);
   }
 
   function initialize() {
