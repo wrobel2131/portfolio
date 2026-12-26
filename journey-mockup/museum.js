@@ -79,9 +79,15 @@ function createDirectory(seeAll) {
   const widgets = [...nav.querySelectorAll('.hotspot')];
   cards.append(...projects.map(projectPreview));
   scene.dataset.count = widgets.length;
-  // ResizeObserver also delivers the initial size before the first paint.
-  new ResizeObserver(() => layoutMuseum(scene, widgets)).observe(scene);
   directoryWidgets = installWidgetField(field, cards, reducedMotion, scene.querySelector('h2'));
+  new ResizeObserver(() => {
+    layoutMuseum(scene, widgets);
+    directoryWidgets.refreshPreview();
+  }).observe(scene);
+  // Escape restores focus before the camera has arrived at the museum.
+  track.addEventListener('transitionend', event => {
+    if (event.target === track && event.propertyName === 'transform') directoryWidgets.refreshPreview();
+  });
   const miniature = document.createElement('section');
   miniature.className = 'hover-preview project-preview index-preview';
   miniature.dataset.preview = seeAll.dataset.go;

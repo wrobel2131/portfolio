@@ -21,6 +21,25 @@
 .book-scene, .directory > .previews { position: absolute; inset: 0; container-type: size; }
 .book-scene { display: grid; place-items: center; }
 .directory > .previews { pointer-events: none; }
+.directory .case-preview { padding: clamp(5px, min(1cqw, 1.2cqh), 14px); }
+.directory .preview-caption { padding-top: min(9px, 1cqh); }
+/* Leave a strip below the exhibits for the preview on short screens. */
+@container (max-height: 520px) {
+  .directory .case-preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 4px;
+  }
+  .directory .case-preview-image { height: clamp(42px, 21cqh, 96px); }
+  .directory .preview-caption {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 0 4px;
+    text-align: center;
+  }
+}
 .home .index-preview {
   background: var(--paper);
   padding: 0; overflow: hidden;

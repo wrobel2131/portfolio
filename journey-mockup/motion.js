@@ -149,6 +149,7 @@ function panelContentHeight(panel) {
 
 function installWidgetField(fieldElement, previews, reducedMotion, heading) {
   const panel = fieldElement.closest('.panel');
+  const isDirectory = fieldElement.classList.contains('directory');
   const toolbar = panel.querySelector(':scope > .project-bar');
   const hotspots = [...fieldElement.querySelectorAll('.hotspot')];
   let hoverTarget;
@@ -190,9 +191,10 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
     } else state.time = 0;
   }
 
-  function movePreview(widget, target, point) {
+  function movePreview(widget, target, point, remeasure = false) {
     if (panel.inert) return;
     const fresh = previewState?.widget !== widget;
+    const measure = fresh || remeasure;
     if (fresh) {
       hidePreview();
       const element = [...previews.children].find(card => card.dataset.preview === (widget.dataset.widget || widget.dataset.go));
@@ -201,53 +203,78 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
         portfolioPreferences.setImage(image, image.dataset.previewSrc);
         delete image.dataset.previewSrc;
       }
-      previewState = { widget, element, field: visibleArea(), origin: previews.getBoundingClientRect(),
-        heading: heading?.getBoundingClientRect(), width: element.offsetWidth, height: element.offsetHeight,
-        neighbors: hotspots.filter(item => item !== widget).map(item => item.getBoundingClientRect()), time: 0 };
+      previewState = { widget, element };
     }
     const state = previewState;
+    state.point = point;
+    if (measure) {
+      cancelAnimationFrame(previewFrame);
+      previewFrame = 0;
+      state.time = 0;
+      state.side = null;
+      state.field = visibleArea();
+      state.origin = previews.getBoundingClientRect();
+      state.heading = heading?.getBoundingClientRect();
+      state.width = state.element.offsetWidth;
+      state.height = state.element.offsetHeight;
+      state.neighbors = hotspots.filter(item => item !== widget).map(item => item.getBoundingClientRect());
+    }
     const { field, heading: headingBounds, width, height, neighbors } = state;
     const inset = 9;
     const gap = 9;
     const midX = (target.left + target.right) / 2;
     const midY = (target.top + target.bottom) / 2;
     const { offsetX, offsetY } = previewOffset(point, midX, midY);
+    const minY = (isDirectory ? headingBounds.bottom : field.top) + inset;
+    const maxY = field.bottom - height - inset;
+    const clampX = x => Math.max(field.left + inset, Math.min(field.right - width - inset, x));
+    const centerX = clampX(midX - width / 2 + offsetX);
+    let above = target.top - height - gap + offsetY;
+    let below = target.bottom + gap + offsetY;
+    if (isDirectory) {
+      // An adjacent exhibit can still be raised by keyboard focus.
+      // Reserve the maximum lift (12px at 112%) across the card's span.
+      const lift = 12 + (target.bottom - target.top) * .06;
+      const row = neighbors.filter(item => item.right + gap > centerX && item.left < centerX + width + gap);
+      above = Math.min(target.top, ...row.map(item => item.top)) - lift - height - gap + Math.min(0, offsetY);
+      below = Math.max(target.bottom, ...row.map(item => item.bottom)) + gap + Math.max(0, offsetY);
+    }
     const options = [
-      ['right', target.right + gap, midY - height / 2],
-      ['left', target.left - width - gap, midY - height / 2],
-      ['above', midX - width / 2, target.top - height - gap],
-      ['below', widget.dataset.previewSide === 'below' ? target.left : midX - width / 2, target.bottom + gap],
+      ['right', target.right + gap + offsetX, midY - height / 2 + offsetY],
+      ['left', target.left - width - gap + offsetX, midY - height / 2 + offsetY],
+      ['above', centerX, above],
+      ['below', widget.dataset.previewSide === 'below' ? target.left + offsetX : centerX, below],
     ];
     let best;
     let current;
     let preferred;
     const preferredSide = widget.dataset.previewSide || 'above';
-    for (const [side, left, top] of options) {
-      const proposedX = left + offsetX;
-      const proposedY = top + offsetY;
-      const x = Math.max(field.left + inset, Math.min(field.right - width - inset, proposedX));
-      const y = Math.max(field.top + inset, Math.min(field.bottom - height - inset, proposedY));
+    for (const [side, proposedX, proposedY] of options) {
+      const x = clampX(proposedX);
+      const y = Math.max(minY, Math.min(maxY, proposedY));
       const rect = { left: x, right: x + width, top: y, bottom: y + height };
       const primaryShift = side === 'right' || side === 'left' ? Math.abs(x - proposedX) : Math.abs(y - proposedY);
       const headingCover = headingBounds ? intersectionArea(rect, headingBounds) : 0;
       const widgetCover = intersectionArea(rect, target);
       const obstruction = headingCover * .035 + widgetCover * .07;
       const crowding = neighbors.reduce((total, item) => total + intersectionArea(rect, item), 0);
-      const score = primaryShift * 2 + obstruction + crowding * .002 + Math.hypot(x + width / 2 - midX, y + height / 2 - midY) * .12;
-      const candidate = { side, x, y, score, primaryShift, headingCover };
+      const score = primaryShift * 2 + obstruction + crowding * (isDirectory ? .07 : .002) +
+        Math.hypot(x + width / 2 - midX, y + height / 2 - midY) * .12;
+      const clear = !isDirectory || (!crowding && !widgetCover && !headingCover);
+      const candidate = { side, x, y, score, primaryShift, headingCover, clear };
       if (side === state.side) current = candidate;
-      if (side === preferredSide && primaryShift < 12 && headingCover < 250 && widgetCover === 0) {
+      if (clear && side === preferredSide && primaryShift < 12 && headingCover < 250 && widgetCover === 0) {
         preferred = candidate;
       }
-      if (!best || score < best.score) best = candidate;
+      if (!best || (clear !== best.clear ? clear : score < best.score)) best = candidate;
     }
-    if (fresh && preferred) best = preferred;
+    if (measure && preferred) best = preferred;
     // Hold on to the chosen side through small movements and borderline fits.
-    if (current && ((current.primaryShift < 23 && current.headingCover < 700) || current.score < best.score + 34)) best = current;
+    if (current?.clear && ((current.primaryShift < 23 && current.headingCover < 700) || current.score < best.score + 34)) best = current;
     state.side = best.side;
     state.toX = best.x - state.origin.left;
     state.toY = best.y - state.origin.top;
-    if (fresh) {
+    if (measure) {
       state.x = state.toX;
       state.y = state.toY;
       state.element.dataset.enterFrom = best.side;
@@ -257,6 +284,16 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
       paintPreview(0);
     } else if (!previewFrame) previewFrame = requestAnimationFrame(paintPreview);
     hoverTarget = widget;
+  }
+
+  function refreshPreview() {
+    if (!previewState || drag) return;
+    const { widget, point } = previewState;
+    const hovered = widget.matches(':hover');
+    if (panel.inert || (!hovered && !widget.matches(keyboardFocus))) return hidePreview();
+    const bounds = widget.getBoundingClientRect();
+    const center = { x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 };
+    movePreview(widget, bounds, hovered ? point : center, true);
   }
 
   let drag;
@@ -419,16 +456,19 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
       object.style.removeProperty('left');
       object.style.removeProperty('top');
     }
-    hidePreview();
+    if (!isDirectory) hidePreview();
   });
   panel.addEventListener('scroll', () => {
     if (!drag) hidePreview();
   }, { passive: true });
 
   window.addEventListener('resize', () => {
-    hidePreview();
+    // The museum repositions its open card once the exhibits have been laid out.
+    if (!isDirectory) hidePreview();
     // Hidden cards still contribute to scroll width at their old coordinates.
-    for (const card of previews.children) card.style.removeProperty('translate');
+    for (const card of previews.children) {
+      if (card !== previewState?.element) card.style.removeProperty('translate');
+    }
     if (drag || !hotspots.some(widget => widget.style.left)) return;
     const field = visibleArea();
     for (const object of hotspots) {
@@ -445,5 +485,5 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
     }
   });
 
-  return { hidePreview, movePreview };
+  return { hidePreview, movePreview, refreshPreview };
 }
