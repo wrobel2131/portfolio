@@ -190,12 +190,12 @@ body {
 .loader-content { width: min(226px, calc(100vw - 40px)); display: grid; gap: 10px; }
 .loader-track { height: 14px; padding: 2px; border: 2px solid currentColor; }
 .loader-track span {
-  display: block; width: 0%; height: 100%; background: var(--identity);
-  transition: width 150ms ease;
+  display: block; height: 100%; background: var(--identity);
+  transform-origin: left; transform: scaleX(0);
 }
 .loader-caption { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; }
 @media (prefers-reduced-motion: reduce) {
-  .entry-loader, .loader-track span { transition: none; }
+  .entry-loader { transition: none; }
   .typing-active::after { animation: none; }
   .pixel-key:active { translate: none; }
 }

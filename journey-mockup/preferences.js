@@ -312,23 +312,29 @@ const portfolioPreferences = (() => {
     const assets = [document.fonts.ready, ...Array.from(
       document.querySelectorAll('.panel:not([inert]) .hotspot img'), image => image.decode()
     )];
-    const deadline = setTimeout(enter, 1240);
-    let loaded = 0;
-    for (const asset of assets) {
-      const advance = () => {
-        if (entered) return;
-        const progress = Math.round(++loaded / assets.length * 100);
-        bar.style.width = progress + '%';
-        percent.textContent = progress + '%';
-        if (loaded === assets.length) {
-          clearTimeout(deadline);
-          enter();
-        }
-      };
-      asset.then(advance, advance);
+    const minimum = 1160;
+    const deadline = 1240;
+    let assetsReady = false;
+    Promise.allSettled(assets).then(() => { assetsReady = true; });
+
+    // Keep the bar and counter on the same timeline even on a cache hit.
+    const start = performance.now();
+    function paint() {
+      if (reducedMotion.matches) {
+        enter();
+        return;
+      }
+      const elapsed = performance.now() - start;
+      const done = elapsed >= minimum && (assetsReady || elapsed >= deadline);
+      const progress = done ? 100 : Math.min(99, Math.floor(elapsed / minimum * 100));
+      bar.style.transform = `scaleX(${progress / 100})`;
+      percent.textContent = progress + '%';
+      if (done) setTimeout(enter, 75);
+      else requestAnimationFrame(paint);
     }
     viewport.inert = true;
     document.removeEventListener('DOMContentLoaded', dismissLoader);
+    paint();
   }
 
   function changeLanguage(next) {
