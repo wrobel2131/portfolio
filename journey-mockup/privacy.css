@@ -16,7 +16,6 @@
   padding-bottom: var(--signature-height);
   scroll-padding-block: 4rem var(--signature-height);
 }
-.entry-loader { bottom: var(--signature-height); }
 .signature {
   position: fixed;
   inset: auto 0 0;
