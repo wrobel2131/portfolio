@@ -226,7 +226,9 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
       // On phones the card spans most of the row. Only the active icon needs clearance.
       state.neighbors = followPointer ? [] : hotspots.filter(item => item !== widget).map(item => item.getBoundingClientRect());
     }
-    const { field, heading: headingBounds, width, height, neighbors } = state;
+    const { field, heading: headingBounds, width, height } = state;
+    // Hover may precede pickup, so ignore cached neighbors only while dragging.
+    const neighbors = drag?.moved ? [] : state.neighbors;
     const inset = 9;
     const gap = 9;
     const midX = (target.left + target.right) / 2;
