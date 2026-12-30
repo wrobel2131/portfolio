@@ -150,6 +150,7 @@ function panelContentHeight(panel) {
 function installWidgetField(fieldElement, previews, reducedMotion, heading) {
   const panel = fieldElement.closest('.panel');
   const isDirectory = fieldElement.classList.contains('directory');
+  const narrowScreen = matchMedia('(max-width: 650px)');
   const toolbar = panel.querySelector(':scope > .project-bar');
   const hotspots = [...fieldElement.querySelectorAll('.hotspot')];
   let hoverTarget;
@@ -194,7 +195,10 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
   function movePreview(widget, target, point, remeasure = false) {
     if (panel.inert) return;
     const fresh = previewState?.widget !== widget;
-    const measure = fresh || remeasure;
+    // Keep the same card geometry from pointer hover through pickup and release.
+    const followPointer = isDirectory && narrowScreen.matches &&
+      (drag?.object === widget || !widget.matches(keyboardFocus));
+    const measure = fresh || remeasure || previewState?.followPointer !== followPointer;
     if (fresh) {
       hidePreview();
       const element = [...previews.children].find(card => card.dataset.preview === (widget.dataset.widget || widget.dataset.go));
@@ -208,6 +212,8 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
     const state = previewState;
     state.point = point;
     if (measure) {
+      state.followPointer = followPointer;
+      state.element.classList.toggle('pointer-preview', followPointer);
       cancelAnimationFrame(previewFrame);
       previewFrame = 0;
       state.time = 0;
@@ -217,7 +223,8 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
       state.heading = heading?.getBoundingClientRect();
       state.width = state.element.offsetWidth;
       state.height = state.element.offsetHeight;
-      state.neighbors = hotspots.filter(item => item !== widget).map(item => item.getBoundingClientRect());
+      // On phones the card spans most of the row. Only the active icon needs clearance.
+      state.neighbors = followPointer ? [] : hotspots.filter(item => item !== widget).map(item => item.getBoundingClientRect());
     }
     const { field, heading: headingBounds, width, height, neighbors } = state;
     const inset = 9;
@@ -270,7 +277,11 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
     }
     if (measure && preferred) best = preferred;
     // Hold on to the chosen side through small movements and borderline fits.
-    if (current?.clear && ((current.primaryShift < 23 && current.headingCover < 700) || current.score < best.score + 34)) best = current;
+    if (followPointer) {
+      // Leave space for the lifted icon and avoid flipping at the boundary.
+      if (preferred && above >= minY + (state.side === 'below' ? 12 : 0)) best = preferred;
+      else if (current?.clear && current.primaryShift === 0) best = current;
+    } else if (current?.clear && ((current.primaryShift < 23 && current.headingCover < 700) || current.score < best.score + 34)) best = current;
     state.side = best.side;
     state.toX = best.x - state.origin.left;
     state.toY = best.y - state.origin.top;
@@ -372,7 +383,9 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
       if (drag?.object !== object) return;
       drag.moved = true;
       object.classList.add('dragging');
-      showCenteredPreview();
+      if (isDirectory && narrowScreen.matches) {
+        movePreview(object, drag.bounds, { x: drag.startX, y: drag.startY });
+      } else showCenteredPreview();
     });
     object.addEventListener('pointerdown', event => {
       if (event.button !== 0 || drag) return;
@@ -451,7 +464,7 @@ function installWidgetField(fieldElement, previews, reducedMotion, heading) {
     });
   }
 
-  matchMedia('(max-width: 650px)').addEventListener('change', () => {
+  narrowScreen.addEventListener('change', () => {
     for (const object of hotspots) {
       object.style.removeProperty('left');
       object.style.removeProperty('top');

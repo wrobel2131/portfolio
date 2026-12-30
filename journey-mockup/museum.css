@@ -23,6 +23,10 @@
 .directory > .previews { pointer-events: none; }
 .directory .case-preview { padding: clamp(5px, min(1cqw, 1.2cqh), 14px); }
 .directory .preview-caption { padding-top: min(9px, 1cqh); }
+.directory .case-preview.pointer-preview { width: min(65cqw, 365px); }
+@container (height > 520px) {
+  .directory .pointer-preview .case-preview-image { height: clamp(73px, 17cqh, 176px); }
+}
 /* Leave a strip below the exhibits for the preview on short screens. */
 @container (max-height: 520px) {
   .directory .case-preview {
