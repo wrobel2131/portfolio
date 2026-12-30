@@ -74,10 +74,18 @@ function installDemo(container, image, item) {
     const duration = durations?.[index] ?? (last ? 2300 : 1550);
     const point = taps?.[index];
     if (point) {
-      const [x, y] = point;
+      const [x, y, gesture] = point;
       tap.style.left = image.offsetLeft + image.offsetWidth * x / 100 + 'px';
       tap.style.top = image.offsetTop + image.offsetHeight * y / 100 + 'px';
-      tap.animate([
+      if (gesture === 'hold') {
+        const hold = Math.min(duration, 1000);
+        tap.animate([
+          { opacity: 0, scale: 1.4 },
+          { opacity: 1, scale: .9, '--case-hold': '0turn', offset: .15 },
+          { opacity: 1, scale: .9, '--case-hold': '1turn', offset: .9 },
+          { opacity: 0, scale: 1.2, '--case-hold': '1turn' },
+        ], { duration: hold, delay: duration - hold });
+      } else tap.animate([
         { opacity: 0, scale: 1.4 },
         { opacity: 1, scale: .8, offset: .48 },
         { opacity: 0, scale: 1.6 },
