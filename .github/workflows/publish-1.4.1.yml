@@ -8,7 +8,7 @@ concurrency:
   group: portfolio-website-production
   cancel-in-progress: false
 env:
-  TARGET: '70e8b329da04d82247fda8f2022f5c559c79e0d4'
+  TARGET: '9129e80b85640123d9649a97a396a08ef76f23f0'
   TAG: website-v1.4.1
 jobs:
   audit:
@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 70e8b329da04d82247fda8f2022f5c559c79e0d4
+          ref: 9129e80b85640123d9649a97a396a08ef76f23f0
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
@@ -77,7 +77,7 @@ jobs:
           JS
   tag:
     needs: audit
-    if: github.event.created && !github.event.deleted
+    if: github.event.after == github.sha && !github.event.deleted
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -89,7 +89,7 @@ jobs:
           set -euo pipefail
           repo="repos/$GITHUB_REPOSITORY"
           test "$(gh api "$repo/git/ref/heads/main" --jq .object.sha)" = "6f1dcee6e2506d7f68b92e876596d78e598e2794"
-          test "$(gh api "$repo/git/commits/$TARGET" --jq .tree.sha)" = "54294dee330ed56122562d7275bb2dcc432a3d45"
+          test "$(gh api "$repo/git/commits/$TARGET" --jq .tree.sha)" = "f152f54acbfd58dfbe0e3fba4d9a403e1955b363"
           test "$(gh api "$repo/git/matching-refs/tags/$TAG" --jq length)" = 0
           gh api --method PATCH "$repo/git/refs/heads/main" -f sha="$TARGET" -F force=false --jq .object.sha
           test "$(gh api "$repo/git/ref/heads/main" --jq .object.sha)" = "$TARGET"

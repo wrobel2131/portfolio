@@ -20,6 +20,8 @@
 }
 .book-scene, .directory > .previews { position: absolute; inset: 0; container-type: size; }
 .book-scene { display: grid; place-items: center; }
+/* The first ResizeObserver pass positions the exhibits and sets the horizon. */
+.book-scene:not([data-museum-rows]) .cabinet { visibility: hidden; }
 .directory > .previews { pointer-events: none; }
 .directory .case-preview { padding: clamp(5px, min(1cqw, 1.2cqh), 14px); }
 .directory .preview-caption { padding-top: min(9px, 1cqh); }
