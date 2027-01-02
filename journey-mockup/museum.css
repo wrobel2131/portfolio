@@ -102,7 +102,6 @@
   height: var(--frame-size);
   filter: none;
 }
-.project-links .hotspot-art::before { content: none; }
 .project-links .hotspot-art img {
   position: absolute;
   inset: 11%;
@@ -110,9 +109,36 @@
   height: 78%;
   object-position: center;
 }
+/* Pikomo already has a bevel and a 24px transparent margin on its 256px canvas. */
+.project-links .pikomo .hotspot-art img {
+  inset: 2%;
+  width: 96%;
+  height: 96%;
+}
+.project-links .pikomo .hotspot-art::before { content: none; }
+.project-links .hotspot:not(.pikomo) .hotspot-art img {
+  border-radius: 22%;
+  image-rendering: auto;
+}
+.project-links .hotspot:not(.pikomo) .hotspot-art::before {
+  --rim: max(1px, calc(var(--frame-size) * .016));
+  inset: 11%;
+  width: auto;
+  height: auto;
+  z-index: 1;
+  filter: none;
+  border-radius: 22%;
+  background: linear-gradient(#ffffff26, transparent 47%, #00000014);
+  box-shadow:
+    inset 0 0 0 var(--rim) #10121988,
+    inset 0 calc(2 * var(--rim)) 0 #ffffff66,
+    inset 0 calc(-2.5 * var(--rim)) 0 #00000035;
+  pointer-events: none;
+}
 .project-links .hotspot-art::after {
   content: "";
   position: absolute;
+  z-index: 2;
   inset: 0;
   background: url("art/museum-corners.svg") center / contain no-repeat;
   image-rendering: pixelated;
