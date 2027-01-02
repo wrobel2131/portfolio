@@ -22,7 +22,24 @@ jobs:
           npm run check
       - name: Compare mobile and desktop scores
         run: |
-          python3 -m http.server 8080 --bind 127.0.0.1 --directory deploy/dist >/dev/null 2>&1 &
+          node <<'SERVER' &
+          const fs=require('node:fs'),path=require('node:path'),zlib=require('node:zlib');
+          const root=path.resolve('deploy/dist');
+          const types={html:'text/html',js:'application/javascript',txt:'text/plain',png:'image/png',ico:'image/x-icon',webp:'image/webp',svg:'image/svg+xml',jpg:'image/jpeg',woff2:'font/woff2'};
+          require('node:http').createServer((req,res)=>{
+            const url=new URL(req.url,'http://127.0.0.1:8080');
+            const file=path.resolve(root,'.'+(url.pathname==='/'?'/index.html':url.pathname));
+            if(!file.startsWith(root+'/')||!fs.statSync(file,{throwIfNoEntry:false})?.isFile()){res.writeHead(404);res.end();return}
+            const ext=path.extname(file).slice(1);
+            let body=fs.readFileSync(file);
+            res.setHeader('Content-Type',types[ext]||'application/octet-stream');
+            if(['html','js','svg','txt'].includes(ext)&&req.headers['accept-encoding']?.includes('zstd')){
+              res.setHeader('Content-Encoding','zstd');body=zlib.zstdCompressSync(body);
+            }
+            if(ext==='html')console.log('HTML bytes',body.length);
+            res.setHeader('Content-Length',body.length);res.end(body);
+          }).listen(8080,'127.0.0.1');
+          SERVER
           for mode in mobile desktop; do
             flags=()
             if [ "$mode" = desktop ]; then flags+=(--preset=desktop); fi
@@ -31,6 +48,7 @@ jobs:
           node <<'JS'
           for (const mode of ['mobile','desktop']) {
             const report = require('./'+mode+'.json');
+            console.log(mode,report.audits['first-contentful-paint'].displayValue,report.audits['largest-contentful-paint'].displayValue);
             for (const [id,cat] of Object.entries(report.categories)) {
               console.log(mode,id,cat.score);
               if(cat.score!==1) {
