@@ -137,14 +137,21 @@ function installDemo(container, image, item) {
   }
 }
 
-function renderGuide({src, label, points}) {
+function frameMacBook(image, desktop = true) {
+  const shell = makeCaseElement('div', null, 'case-macbook');
+  if (desktop) shell.classList.add('mac-desktop');
+  shell.append(image);
+  return shell;
+}
+
+function renderGuide({src, label, points, macbook}) {
   const guide = makeCaseElement('figure', null, 'case-guide');
   const image = new Image();
   image.loading = 'lazy';
   image.alt = label;
   image.dataset.copyAlt = label;
   portfolioPreferences.setImage(image, src);
-  const device = framePhone(image);
+  const device = macbook ? frameMacBook(image) : framePhone(image);
   const arrows = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   arrows.setAttribute('aria-hidden', 'true');
   guide.append(device, arrows);
@@ -208,8 +215,8 @@ function renderGuide({src, label, points}) {
     const width = guide.clientWidth;
     if (!width) return;
     const compact = controls.offsetWidth > 0;
-    const left = device.offsetLeft + image.offsetLeft;
-    const top = device.offsetTop + image.offsetTop;
+    const left = device.offsetLeft + device.clientLeft + image.offsetLeft;
+    const top = device.offsetTop + device.clientTop + image.offsetTop;
     const height = image.offsetHeight;
     const phoneWidth = image.offsetWidth;
     if (compact) {
@@ -241,7 +248,8 @@ function renderGuide({src, label, points}) {
         const x = Math.round(left + phoneWidth * point.x / 100);
         const y = Math.round(top + height * point.y / 100);
         const edge = right ? left + phoneWidth : left;
-        const rail = edge - sign * (compact ? 23 : 27);
+        const bezel = device.offsetLeft + (right ? device.offsetWidth : 0);
+        const rail = macbook ? bezel - sign * Math.min(20, device.offsetLeft - 3) : edge - sign * (compact ? 23 : 27);
         // On mobile the caption sits below the phone. Start directly above
         // its first line, then turn towards the outer edge of the device.
         const startX = compact ? Math.round(status.offsetLeft + status.offsetWidth / 2)
@@ -255,7 +263,6 @@ function renderGuide({src, label, points}) {
         const entryY = vertical ? (compact ? Math.round(top + height * point.at / 100) : startY) : y;
         const dx = vertical ? 0 : sign;
         const dy = vertical ? Math.sign(y - entryY) : 0;
-        const bezel = device.offsetLeft + (right ? device.offsetWidth : 0);
         path.setAttribute('d', `${origin}H${rail}V${entryY}H${bezel}`);
         let line = `M${bezel} ${entryY}H${x - dx * 6}`;
         if (vertical) line += 'V' + (y - dy * 6);
@@ -270,6 +277,7 @@ function renderGuide({src, label, points}) {
   }
   const resize = new ResizeObserver(draw);
   resize.observe(device);
+  resize.observe(image);
   resize.observe(guide);
   for (const {note} of notes) resize.observe(note);
   // The text may change without changing the note's height.

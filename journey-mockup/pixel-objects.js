@@ -1,33 +1,4 @@
-function pixelObject(id) {
-  const canvas = document.getElementById(id);
-  const context = canvas.getContext('2d');
-  return (color, x, y, width, height) => {
-    context.fillStyle = color;
-    context.fillRect(x, y, width, height);
-  };
-}
-
-// Draw at the final size so neither email icon needs a canvas readback.
-const envelope = pixelObject('mail-art');
-envelope('#3a3230', 0, 0, 52, 35);
-envelope('#e9d8b7', 2, 2, 48, 31);
-envelope('#fff2d6', 3, 2, 46, 7);
-envelope('#ae8266', 3, 31, 46, 2);
-for (let step = 0; step < 6; step++) {
-  envelope('#a37565', 3 + step * 4, 4 + step * 3, 5, 2);
-  envelope('#a37565', 44 - step * 4, 4 + step * 3, 5, 2);
-}
-envelope('#9b4c39', 20, 17, 12, 8);
-envelope('#b96049', 22, 15, 8, 12);
-envelope('#f29a70', 23, 17, 4, 2);
-
 function paintContactSprites(field) {
-  const mail = field.querySelector('[data-widget="email"] canvas');
-  const original = document.getElementById('mail-art');
-  mail.width = original.width;
-  mail.height = original.height;
-  mail.getContext('2d').drawImage(original, 0, 0);
-
   const tiles = {
     linkedin: {
       colors: ['#142735', '#25475c', '#4785a5', '#74acc5', '#ecf5f8'],

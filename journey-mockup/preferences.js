@@ -21,6 +21,7 @@ const portfolioPreferences = (() => {
     'About me': 'O mnie',
     'About me.': 'O mnie.',
     'Contact': 'Kontakt',
+    '← Projects': '← Projekty',
     'My Projects': 'Moje projekty',
     'Meet Dawid': 'Poznaj Dawida',
     'Get in touch': 'Skontaktuj się',
@@ -218,7 +219,7 @@ const portfolioPreferences = (() => {
     root.lang = language;
     document.title = language === 'pl' ? 'Dawid Wróbel — Inżynier oprogramowania' : englishTitle;
     description.content = language === 'pl'
-      ? 'Poznaj projekty Dawida Wróbla. Zobacz, jak powstawały sklep internetowy Dogklejki oraz aplikacje Spoove i Amedare.'
+      ? 'Poznaj projekty Dawida Wróbla. Zobacz, jak powstawały sklep internetowy Dogklejki oraz aplikacje Spoove, Amedare i Pikomo na Maca.'
       : englishDescription;
     localize(document);
   }
@@ -357,7 +358,7 @@ const portfolioPreferences = (() => {
   }
 
   function initialize() {
-    Object.assign(polish, dogklejkiPolish, spoovePolish, amedarePolish);
+    Object.assign(polish, dogklejkiPolish, spoovePolish, amedarePolish, pikomoPolish);
     renderLanguage();
     renderTheme();
     setupLanguageSwitch();

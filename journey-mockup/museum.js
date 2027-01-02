@@ -5,7 +5,7 @@ let directoryTrigger;
 // Home and the museum directly adjoin each other. A straight pan keeps the
 // neighbouring case studies outside the frame throughout the movement.
 function prepareMuseumPan(from, to, instant) {
-  const vertical = (from === 0 && to === 6) || (from === 6 && to === 0);
+  const vertical = (from === 0 && to === museumIndex) || (from === museumIndex && to === 0);
   const pan = vertical && !instant && !reducedMotion.matches;
   track.classList.toggle('museum-pan', pan);
   return pan;
@@ -23,7 +23,7 @@ function followMuseumPan() {
 }
 
 function caseReturnIndex(index) {
-  return index > 0 && index <= projects.length && history.state?.fromProjects ? 6 : 0;
+  return index > 0 && index <= projects.length && history.state?.fromProjects ? museumIndex : 0;
 }
 
 function prepareDirectoryMove(index) {
@@ -31,10 +31,9 @@ function prepareDirectoryMove(index) {
   if (index < 1 || index > projects.length) return;
   const back = panels[index].querySelector('.project-bar button');
   back.dataset.go = caseReturnIndex(index);
-  if (back.dataset.go === '6') {
-    back.removeAttribute('data-copy');
-    back.textContent = document.documentElement.lang === 'pl' ? '← Projekty' : '← Projects';
-    directoryTrigger = panels[6].querySelector('.case-items [data-go="' + index + '"]');
+  if (back.dataset.go === String(museumIndex)) {
+    portfolioPreferences.copy(back, '← Projects');
+    directoryTrigger = panels[museumIndex].querySelector('.case-items [data-go="' + index + '"]');
   } else {
     portfolioPreferences.copy(back, '← Home');
     directoryTrigger = null;
@@ -42,11 +41,11 @@ function prepareDirectoryMove(index) {
 }
 
 function directoryFocus(index) {
-  if (index !== 6) return;
+  if (index !== museumIndex) return;
   const target = directoryTrigger;
   directoryTrigger = null;
   if (target?.getClientRects().length) return target;
-  return panels[6].querySelector('.book-scene h2');
+  return panels[museumIndex].querySelector('.book-scene h2');
 }
 
 function projectPreview(project, index) {
@@ -57,8 +56,14 @@ function projectPreview(project, index) {
   image.dataset.previewSrc = project.media.poster ?? project.media.src;
   image.alt = '';
   const visual = project.media.sides ? renderPhoneGroup(project.media, image, true) : image;
-  visual.classList.add('case-preview-image');
-  preview.append(visual);
+  if (project.media.macbook) {
+    const previewFrame = makeCaseElement('div', null, 'case-preview-image mac-preview');
+    previewFrame.append(frameMacBook(image));
+    preview.append(previewFrame);
+  } else {
+    visual.classList.add('case-preview-image');
+    preview.append(visual);
+  }
   const caption = document.createElement('div');
   caption.className = 'preview-caption';
   const title = document.createElement('strong');
@@ -71,7 +76,7 @@ function projectPreview(project, index) {
 }
 
 function createDirectory(seeAll) {
-  const panel = panels[6];
+  const panel = panels[museumIndex];
   const field = panel.querySelector('.directory');
   const scene = field.querySelector('.book-scene');
   const nav = scene.querySelector('.case-items');

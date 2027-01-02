@@ -211,7 +211,7 @@
 }
 .portrait-preview strong, .contact-preview strong { display: block; margin: 6px 3px 3px; font-size: clamp(11px, 1.2cqw, 16px); }
 .contact-preview span { display: block; margin: 0 3px 5px; color: #454d3e; font-size: clamp(9px, 1cqw, 13px); }
-.contact-preview[data-preview="5"] span { word-spacing: .45em; }
+.contact-preview[data-preview="contact"] span { word-spacing: .45em; }
 
 @media (max-width: 650px) {
   .hotspot-art { width: min(19cqw, 16cqh); height: min(16cqw, 12cqh); }
