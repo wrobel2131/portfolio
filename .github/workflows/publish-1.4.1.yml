@@ -18,6 +18,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           ref: 9129e80b85640123d9649a97a396a08ef76f23f0
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
         with:
@@ -49,6 +50,14 @@ jobs:
           SERVER
           server=$!
           trap 'kill "$server"' EXIT
+          test "$(git diff --name-only HEAD^ HEAD)" = "journey-mockup/museum.css"
+          npx --yes lighthouse@13.6.0 --version
+          git show HEAD^:journey-mockup/museum.css > journey-mockup/museum.css
+          npm --prefix deploy run build
+          npx --yes lighthouse@13.6.0 http://127.0.0.1:8080/ --chrome-flags="--headless" --only-categories=performance,accessibility,best-practices,seo --quiet --output=json --output-path=baseline.json
+          git show HEAD:journey-mockup/museum.css > journey-mockup/museum.css
+          git diff --exit-code
+          npm --prefix deploy run build
           for route in home projects; do
             url=http://127.0.0.1:8080/
             if [ "$route" = projects ]; then url="$url#projects"; fi
@@ -59,9 +68,12 @@ jobs:
             done
           done
           node <<'JS'
-          for (const mode of ['home-mobile','home-desktop','projects-mobile','projects-desktop']) {
+          for (const mode of ['baseline','home-mobile','home-desktop','projects-mobile','projects-desktop']) {
             const report = require('./'+mode+'.json');
             console.log(mode,report.finalDisplayedUrl,report.audits['first-contentful-paint'].displayValue,report.audits['largest-contentful-paint'].displayValue);
+            console.log(mode, 'TBT', report.audits['total-blocking-time'].numericValue, 'performance', report.categories.performance.score);
+            for(const task of report.audits['long-tasks']?.details?.items?.slice(0,6)||[])console.log(mode,'task',task.url, task.startTime,task.duration);
+            if(mode==='baseline') continue;
             if(report.runtimeError || Object.keys(report.categories).length!==4 || !report.finalDisplayedUrl.endsWith(mode.startsWith('projects')?'#projects':'/'))process.exitCode=1;
             for (const [id,cat] of Object.entries(report.categories)) {
               console.log(mode,id,cat.score);
