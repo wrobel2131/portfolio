@@ -1,0 +1,45 @@
+name: Pikomo Lighthouse review
+on:
+  push:
+    branches: [review/pikomo-lighthouse]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '26'
+      - name: Check production build
+        working-directory: deploy
+        run: |
+          npm ci --ignore-scripts
+          npm run check
+      - name: Compare mobile and desktop scores
+        run: |
+          python3 -m http.server 8080 --bind 127.0.0.1 --directory deploy/dist >/dev/null 2>&1 &
+          for mode in mobile desktop; do
+            flags=()
+            if [ "$mode" = desktop ]; then flags+=(--preset=desktop); fi
+            npx --yes lighthouse@13.6.0 http://127.0.0.1:8080/ "${flags[@]}" --chrome-flags="--headless" --only-categories=performance,accessibility,best-practices,seo --quiet --output=json --output-path="$mode.json"
+          done
+          node <<'JS'
+          for (const mode of ['mobile','desktop']) {
+            const report = require('./'+mode+'.json');
+            for (const [id,cat] of Object.entries(report.categories)) {
+              console.log(mode,id,cat.score);
+              if(cat.score!==1) {
+                process.exitCode = 1;
+                for (const ref of cat.auditRefs) {
+                  const a = report.audits[ref.id];
+                  if (ref.weight && a.score != null && a.score < 1) console.log(a.title,a.displayValue);
+                }
+              }
+            }
+          }
+          JS

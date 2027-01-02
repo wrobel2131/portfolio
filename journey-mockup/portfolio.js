@@ -1,11 +1,12 @@
-const projects = [dogklejkiProject, spooveProject, amedareProject];
+const projects = [dogklejkiProject, spooveProject, amedareProject, pikomoProject];
+const museumIndex = projects.length + 3;
 const track = document.querySelector('.track');
 const camera = document.querySelector('.camera');
 
 // Keep the entire canvas in place without fetching galleries for unopened pages.
 const lazyPanels = new Map(projects.map((project, index) => [index + 1, () => renderProjectCase(project)]));
 const clonePanel = id => document.getElementById(id).content.firstElementChild.cloneNode(true);
-lazyPanels.set(4, () => clonePanel('about-template'));
+lazyPanels.set(projects.length + 1, () => clonePanel('about-template'));
 for (let index = 0; index < lazyPanels.size; index++) {
   const placeholder = document.createElement('section');
   placeholder.className = 'panel project';
@@ -14,8 +15,8 @@ for (let index = 0; index < lazyPanels.size; index++) {
 }
 track.append(clonePanel('contact-template'), clonePanel('bookcase-template'));
 const panels = [...track.children];
-const positions = [[0, 0], [0, -1], [-1, 0], [1, 0], [-1, 1], [1, 1], [0, 1]];
-const sectionHashes = new Map([[0, ''], [4, '#about'], [5, '#contact'], [6, '#projects']]);
+const positions = [[0, 0], [0, -1], [-1, 0], [1, 0], [0, 2], [-1, 1], [1, 1], [0, 1]];
+const sectionHashes = new Map([[0, ''], [projects.length + 1, '#about'], [projects.length + 2, '#contact'], [museumIndex, '#projects']]);
 projects.forEach((project, index) => sectionHashes.set(index + 1, '#' + project.slug));
 panels.forEach((panel, index) => {
   const [x, y] = positions[index];
@@ -90,7 +91,7 @@ function moveTo(index, { instant = false } = {}) {
   if (animation) animation.src = animation.dataset.caseAnimation;
   destination.scrollTop = 0;
   // Home and the museum fit the viewport. Neither needs a scroll animation loop.
-  activateSectionScroll(index === 0 || index === 6 ? null : destination);
+  activateSectionScroll(index === 0 || index === museumIndex ? null : destination);
   const [x, y] = positions[index];
   if (instant) track.style.transition = 'none';
   track.style.transform = 'translate3d(' + (-100 * x) + '%, ' + (-100 * y) + '%, 0)';
@@ -129,7 +130,7 @@ function navigateTo(index) {
   if (location.hash !== hash) {
     const url = new URL(location.href);
     url.hash = hash;
-    history.pushState({ fromProjects: active === 6 }, '', url);
+    history.pushState({ fromProjects: active === museumIndex }, '', url);
   }
   moveTo(index);
 }

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dawid Wróbel — Software Engineer</title>
-<meta name="description" content="Explore Dawid Wróbel’s software engineering portfolio, from building the Dogklejki online store to developing Spoove and Amedare.">
+<meta name="description" content="Explore Dawid Wróbel’s software engineering portfolio, from building the Dogklejki online store to developing Spoove, Amedare and Pikomo for Mac.">
 <link rel="canonical" href="https://dwrobel.dev/">
 <meta name="author" content="Dawid Wróbel">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dwrobel.dev/">
 <meta property="og:title" content="Dawid Wróbel — Software Engineer">
-<meta property="og:description" content="Explore Dawid Wróbel’s software engineering portfolio, from building the Dogklejki online store to developing Spoove and Amedare.">
+<meta property="og:description" content="Explore Dawid Wróbel’s software engineering portfolio, from building the Dogklejki online store to developing Spoove, Amedare and Pikomo for Mac.">
 <meta property="og:image" content="https://dwrobel.dev/about-david.jpg">
 <meta property="og:image:alt" content="Portrait of Dawid Wróbel">
 <meta name="twitter:card" content="summary">
@@ -71,6 +71,7 @@
 <script defer src="dogklejki-case.js"></script>
 <script defer src="spoove-case.js"></script>
 <script defer src="amedare-case.js"></script>
+<script defer src="pikomo-case.js"></script>
 <script defer src="vendor/lenis-1.3.30.min.js"></script>
 <script defer src="touch-hold.js"></script>
 <script defer src="motion.js"></script>
@@ -108,7 +109,7 @@
   function dismissLoader() { loader.hidden = true; }
   document.addEventListener('DOMContentLoaded', dismissLoader, { once: true });
 </script>
-<div class="site-settings" role="group" aria-label="Portfolio settings" data-copy-label="Portfolio settings">
+<div class="site-settings" role="region" aria-label="Portfolio settings" data-copy-label="Portfolio settings">
   <button type="button" class="language-switch pixel-key" aria-label="EN PL — Switch to Polish" data-copy-label="EN PL — Switch to Polish">
     <span lang="en">EN</span>
     <span lang="pl">PL</span>
@@ -143,7 +144,7 @@
             <span data-copy="And apparently at home, too.">And apparently at home, too.</span>
           </p>
         </div>
-        <a class="open-library pixel-key" href="#projects" data-go="6">
+        <a class="open-library pixel-key" href="#projects" data-go="7">
           <span data-copy="See all projects">See all projects</span>
           <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14">
             <path fill="currentColor" d="M6 0h2v10h2V8h2V6h2v2h-2v2h-2v2H8v2H6v-2H4v-2H2V8H0V6h2v2h2v2h2z"/>
@@ -151,15 +152,15 @@
         </a>
       </div>
       <nav class="hotspots home-links" aria-label="About and contact" data-copy-label="About and contact">
-        <a class="hotspot david" href="#about" draggable="false" data-go="4" data-preview-side="right"><span class="hotspot-art"><img class="david-idle" src="widgets/flat-david.png" alt="" fetchpriority="high" draggable="false"><span class="david-greeting" aria-hidden="true"></span></span><strong data-copy="About me">About me</strong></a>
-        <a class="hotspot mail" href="#contact" draggable="false" data-go="5"><span class="hotspot-art"><canvas id="mail-art" width="52" height="35" aria-hidden="true"></canvas></span><strong data-copy="Contact">Contact</strong></a>
+        <a class="hotspot david" href="#about" data-widget="about" draggable="false" data-go="5" data-preview-side="right"><span class="hotspot-art"><img class="david-idle" src="widgets/flat-david.png" alt="" fetchpriority="high" draggable="false"><span class="david-greeting" aria-hidden="true"></span></span><strong data-copy="About me">About me</strong></a>
+        <a class="hotspot mail" href="#contact" data-widget="contact" draggable="false" data-go="6"><span class="hotspot-art"><canvas id="mail-art" width="52" height="35" aria-hidden="true"></canvas></span><strong data-copy="Contact">Contact</strong></a>
       </nav>
       <div class="previews" aria-hidden="true">
-        <section class="hover-preview portrait-preview" data-preview="4">
+        <section class="hover-preview portrait-preview" data-preview="about">
           <img data-preview-src="about-david.jpg" alt="" width="1440" height="1920">
           <strong data-copy="Meet Dawid">Meet Dawid</strong>
         </section>
-        <section class="hover-preview contact-preview" data-preview="5">
+        <section class="hover-preview contact-preview" data-preview="contact">
           <strong data-copy="Get in touch">Get in touch</strong>
           <span data-copy="Email LinkedIn GitHub Instagram">Email LinkedIn GitHub Instagram</span>
         </section>
@@ -241,7 +242,7 @@
 </template>
 <template id="about-template">
   <section class="panel project personal about-panel" inert aria-labelledby="about-title">
-    <div class="project-bar"><button data-go="0" data-copy="← Home">← Home</button><button data-go="5" data-copy="Contact ↗">Contact ↗</button></div>
+    <div class="project-bar"><button data-go="0" data-copy="← Home">← Home</button><button data-go="6" data-copy="Contact ↗">Contact ↗</button></div>
     <article class="article personal-article">
       <header class="about-header">
         <h2 tabindex="-1" id="about-title" data-copy="About me.">About me.</h2>
@@ -423,6 +424,7 @@
             <a class="hotspot dogklejki" href="#dogklejki" draggable="false" data-go="1"><span class="hotspot-art"><img alt="Dogklejki" src="projects/dogklejki/logo.png" draggable="false"></span></a>
             <a class="hotspot spoove" href="#spoove" draggable="false" data-go="2"><span class="hotspot-art"><img alt="Spoove" src="projects/spoove/logo.png" draggable="false"></span></a>
             <a class="hotspot amedare" href="#amedare" draggable="false" data-go="3"><span class="hotspot-art"><img alt="Amedare" src="projects/amedare/logo.png" draggable="false"></span></a>
+            <a class="hotspot pikomo" href="#pikomo" draggable="false" data-go="4"><span class="hotspot-art"><img alt="Pikomo" src="projects/pikomo/logo.png" draggable="false"></span></a>
           </nav>
         </div>
       </div>
@@ -432,7 +434,7 @@
 </template>
 <template id="contact-template">
   <section class="panel project personal contact-panel" inert aria-labelledby="contact-title">
-    <div class="project-bar"><button data-go="0" data-copy="← Home">← Home</button><button data-go="4" data-copy="About me ↗">About me ↗</button></div>
+    <div class="project-bar"><button data-go="0" data-copy="← Home">← Home</button><button data-go="5" data-copy="About me ↗">About me ↗</button></div>
     <article class="article personal-article">
       <h2 tabindex="-1" id="contact-title" data-copy="Say hello.">Say hello.</h2>
       <div class="contact-field">

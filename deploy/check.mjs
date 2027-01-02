@@ -27,7 +27,17 @@ JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>
 const gallery = html.match(/<nav class="[^"]*\bcase-items\b[^"]*"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
 const exhibits = [...gallery.matchAll(/<a\b[^>]*href="#([\w-]+)"[^>]*>([\s\S]*?)<\/a>/g)];
 if (!exhibits.length || exhibits.length > 9) throw new Error('Review the museum layout for this project count');
-for (const [, slug, content] of exhibits) {
+// Preview keys must stay paired even when a new project shifts the panel indices.
+for (const [offset, key] of ['about', 'contact', 'projects'].entries()) {
+  const link = html.match(new RegExp('<a\\b[^>]*href="#' + key + '"[^>]*>'))?.[0];
+  if (!link?.includes(`data-go="${exhibits.length + offset + 1}"`)) throw new Error('Invalid panel for ' + key);
+  // The museum preview is built dynamically from the link in museum.js.
+  if (key !== 'projects' && (!link.includes(`data-widget="${key}"`) || !html.includes(`data-preview="${key}"`))) {
+    throw new Error('Missing home preview for ' + key);
+  }
+}
+for (const [index, [anchor, slug, content]] of exhibits.entries()) {
+  if (!anchor.includes(`data-go="${index + 1}"`)) throw new Error('Invalid museum panel for ' + slug);
   const logo = content.match(/<img\b[^>]*>/)?.[0];
   if (!logo?.includes(`src="projects/${slug}/`)) throw new Error('Missing museum artwork for ' + slug);
   if (!logo.match(/\balt="([^"]*)"/)?.[1].trim()) throw new Error('Missing museum link name for ' + slug);

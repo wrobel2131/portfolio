@@ -27,7 +27,12 @@ function renderCaseMedia(media) {
   image.alt = media.alt;
   image.dataset.copyAlt = media.alt;
   image.decoding = 'async';
-  if (media.poster) {
+  let demoContainer = frame;
+  if (media.macbook) {
+    const laptop = frameMacBook(image, media.macbook !== 'website');
+    frame.append(laptop);
+    demoContainer = laptop;
+  } else if (media.poster) {
     image.dataset.caseAnimation = media.src;
     image.dataset.casePoster = media.poster;
     const picture = document.createElement('picture');
@@ -37,7 +42,7 @@ function renderCaseMedia(media) {
     picture.append(fallback, image);
     frame.append(picture);
   } else frame.append(media.sides ? renderPhoneGroup(media, image) : image);
-  if (media.video || media.frames?.length > 1) installDemo(frame, image, media);
+  if (media.video || media.frames?.length > 1) installDemo(demoContainer, image, media);
   figure.append(frame);
   if (media.caption) figure.append(makeCaseElement('figcaption', media.caption));
   return figure;
